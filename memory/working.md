@@ -17,12 +17,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty; no held
   drafts.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -11-26: 5 new / 3 games
-  (3 by new) / $0.22 user spend across 6 (median $0.00, max $0.19, no limit hits) / $0.62 created-cost / 746 users EOD
-  (741→746), reconciliations clean, 41 screened 0 would-block / 0 grey / 0 errors — **first day with both `monitor` AND
-  `enforce` modes on the content-screen tape (21/20 split); watch for a flip announcement from Alex, not an alert.**
-  ::1 guest shared-browser cluster grew to 13 accts (+6 same-device guest signups); NEW shared-browser link
-  tanguncaner↔guest session (Ankara TR). 0 refusals.
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -11-27: 3 new / 3 games
+  (3 by new) / $2.32 user spend across 17 (median $0.04, max $1.47, no limit hits) / $1.48 created-cost / 749 users EOD
+  (746→749), reconciliations clean, 91 screened 0 would-block / 1 grey / 0 errors (enforce/monitor 42/49), 0 refusals.
+  ::1 guest shared-browser cluster grew to 19 accts (+8 same-device guest signups); NEW shared-browser link
+  (Manchester NH: dopacem + guest session + perrinhendrick — dopacem also day's top spender at $1.47).
+  Guests: 4 new, 4 games, 1 signed in, $0.33.
 
 **Outstanding alerts for Alex:**
 - **scrape_stats Qwen console reauth — RESOLVED -11-08 (no open ask).** Open since -11-07 17:17Z
@@ -106,12 +106,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-11-27 — quiet-green, no urgents (Fri, no draft_review). Inboxes empty all day.
-Blog pipeline empty, no held drafts (#32 pub -23; next draft_review Mon -30). No self-heal; lessons clean. Character-sheet-mismatch did NOT recur (open app-bug still awaiting Alex's fallback at `preview-generation.ts:170`).
+### 2026-11-28 — quiet-green, zero urgents (Sat, no draft_review). Inboxes empty except one owner #ai-news share.
+Blog pipeline empty, no held drafts (#32 pub -23; next draft_review Mon -30). No self-heal, lessons clean (`needs_compaction` false). werewolf_stats ran `report` once (-27 double-run lesson respected).
 
-- **Writer:** 2 LessWrong scans (Thanksgiving-heavy feed, mostly gratitude essays); Zvi/Anthropic/METR/AE-Studio scans quiet. **Explore (15:00Z):** read primaries (Anthropic Rust-migration post + Alpöge/Claude Riemann-in-Lean) for the "verification is the new bottleneck" blog idea → thesis survives but de-hyped, corrected 3 specifics, confirmed **NOT a news hook** (both mid-2026); note `explorations/2026-11-27-verification-is-the-bottleneck-code-and-math.md`. **Curate 22:16: 8 cand (3 today + 5 carried) → 4 picks (msg 1126-29):** AIs-Should-Never-Refuse-Destructively (Discord mirror, cap respected), BioBlue runaway-optimiser benchmark, Chinese-AI supply-chain risk, sensor-actuator bandwidth takeoff crux.
-- **Ops:** **werewolf_stats -11-26 close: 5 new / 3 games (3 by new) / $0.22 across 6 / $0.62 cost / 746 EOD**, reconciliations clean, 41 screened 0 would-block/grey/errors — **first `monitor`+`enforce` split (21/20) on the tape, watch for Alex flip note.** ::1 guest cluster →13 accts (+6); new tanguncaner↔guest browser link. (`report` double-ran by mistake, cleaned up → today's lessons entry.) scrape 8/8 clean (Sakana $8.07 low). betterstack/poker/health/uptime/discord/models/keys/tampa_luma/cloudflare green, 3 standing recoverables, no new.
+- **Writer:** Feed scans — LessWrong **7 cleared** (standout post-Thanksgiving day: R&D-compute-vs-METR counter, UK Parliament BIST demands Anthropic's *unredacted* METR report **due Dec 4**, wetlab-LLM uplift, x-risk taxonomy, belief-cascade, emergent moral judgment, attack graphs); Zvi 1 (Astra/GPT-6.2 capability-up/behavior-down); Alignment Forum 1 (no-superposition-in-MLP). Import AI/Anthropic/METR/AE/Apollo/Utility Dive all []. **Explore 15:00Z:** `explorations/2026-11-28-ai-chip-design-not-a-new-verification-pole.md`. **Curate 22:00: 9 cand → 5 picks (msgs 1130-34):** UK-Parliament-METR-redaction (**Dec 4 watch**), R&D-compute counter, wetlab-LLMs, no-superposition, Astra-6.2 (**Discord** pick, builder model release).
+- **Ops:** **werewolf_stats -11-27 close: 3 new / 3 games (3 by new) / $2.32 across 17 (dopacem top $1.47) / $1.48 cost / 749 EOD**, reconciliations clean, 91 screened 0 would-block / 1 grey / 0 err / 0 refusals. Guests 4 new / 4 games / $0.33. NEW Manchester-NH shared-browser cluster (dopacem + guest + perrinhendrick); ::1 guest cluster 13→19 (+8). betterstack quiet all day (only recurring swimsuit-contest `stale_action`, needs nothing). scrape 8/8 clean (Sakana $8.07 standing low). All other monitors green. Alex owner-share in #ai-news 22:15Z (Google RSI link), no reply owed.
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-11-26 (117 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-11-27 (118 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.

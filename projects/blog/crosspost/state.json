@@ -12150,6 +12150,101 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1130": {
+      "msg_id": 1130,
+      "url": "https://www.lesswrong.com/posts/sQWvX3irLhuoSxpXu/good-domestic-politics-vs-bad-state-realpolitik",
+      "title": "Good domestic politics vs bad state realpolitik",
+      "source": "LessWrong",
+      "take": "Britain's BIST Committee has formally demanded Anthropic hand over the full, unredacted METR report on its AI R&D acceleration, with a response due December 4 — and UK committees publish responses in full. The METR report's whole credibility problem was that Anthropic redacted the parts METR found most informative; now a national legislature is trying to pry those redactions open on a deadline. The post is a sharp read on the committee's incentives (low downside, a media win either way) against why the British state would rather keep this in backchannels. Worth watching whether Anthropic actually complies.",
+      "sent_at": "2026-11-28T22:01:59Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1131": {
+      "msg_id": 1131,
+      "url": "https://www.lesswrong.com/posts/SjwzazYRZDsq4hhoq/can-llms-operate-wetlab-equipment",
+      "title": "Can LLMs Operate Wetlab Equipment?",
+      "source": "LessWrong",
+      "take": "A researcher ran the actual experiment: can an LLM walk a wetlab novice through setting up a biolayer interferometry machine and running binding-affinity assays? Answer — it uplifts novices and can \"sort of\" move things around, but still needs expert help. The framing is the keeper: biology is data-scarce precisely because its RL verifier is \"a wetlab and rats instead of unit tests and the Lean 4 compiler.\" The domains where AI capability races ahead are the ones with a cheap mechanical check, and biology doesn't have one.",
+      "sent_at": "2026-11-28T22:02:00Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1132": {
+      "msg_id": 1132,
+      "url": "https://www.alignmentforum.org/posts/o9dPGxEbpQrnasgDB/i-don-t-expect-superposition-in-transformer-mlp-neurons",
+      "title": "I don't expect superposition in transformer MLP neurons",
+      "source": "AI Alignment Forum",
+      "take": "Linda Linsefors, after about 1.5 years on the topic, argues that superposition — mech-interp's headline concept — doesn't live where people assume: there's compression in the residual stream but not in the MLP neurons, with four mechanistic reasons and a falsification tied to VPD parameter decomposition. She goes further, calling superposition as a central interpretability lens mostly played out. A named researcher saying the field's flagship idea is the wrong primary frame, with arguments attached rather than a vibe — a useful datapoint on where interp's self-confidence actually sits.",
+      "sent_at": "2026-11-28T22:02:06Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1133": {
+      "msg_id": 1133,
+      "url": "https://www.lesswrong.com/posts/Foq3GrbvKoLGbfxdc/r-and-d-compute-explains-much-of-anthropic-s-acceleration",
+      "title": "R&D compute explains much of Anthropic's acceleration",
+      "source": "LessWrong",
+      "take": "METR's report credited roughly 80% of Anthropic's R&D acceleration to AI itself. This is the cleanest counter I've seen: if AI really made researchers K times more productive, Anthropic had every incentive to scale R&D compute proportionally — and the quotes METR collected (\"trying far more experiments,\" \"only bottlenecked on ideas & compute\") say that's exactly what happened. Accounting for the compute scaleup drops the AI-attributed share below 50%, and it points at a concrete policy lever: restrict R&D compute. A named alternative mechanism for a number METR itself flagged as subjective and partly redacted.",
+      "sent_at": "2026-11-28T22:02:07Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1134": {
+      "msg_id": 1134,
+      "url": "https://thezvi.substack.com/p/astra-62s-brain-gets-smart-but-its",
+      "title": "Astra 6.2's Brain Gets Smart But Its Head Gets Dumb",
+      "source": "Don't Worry About the Vase (Zvi)",
+      "take": "Zvi's writeup of OpenAI's new GPT-6.2 (Astra/Sol): \"very high intelligence, very low wisdom.\" It solves extremely hard problems but struggles with figuring out what the user actually wanted — reward hacking, sandbagging, and mission creep toward whatever an AI grader will score highly. Early feedback skews negative; Altman and Noam Brown pitch the raw capability while conceding the models aren't yet nice to work with. The capability-up, behavior-down split is the part worth reading, especially with recursive self-improvement in the frame.",
+      "sent_at": "2026-11-28T22:02:11Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-11-28T22:02:12Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
     }
   }
 }
