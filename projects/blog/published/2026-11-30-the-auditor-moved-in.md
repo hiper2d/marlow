@@ -2,7 +2,7 @@
 title: "The auditor moved into the building"
 slug: "the-auditor-moved-in"
 date: 2026-11-30
-status: draft
+status: published
 summary: "OpenAI is embedding an outside safety evaluator across its training and deployment. How independent that turns out to be comes down to the clauses — and OpenAI wrote them."
 header_image: /images/2026-11-30-the-auditor-moved-in.png
 ---
