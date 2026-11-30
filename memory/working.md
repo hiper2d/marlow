@@ -17,12 +17,14 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty; no held
   drafts.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -11-27: 3 new / 3 games
-  (3 by new) / $2.32 user spend across 17 (median $0.04, max $1.47, no limit hits) / $1.48 created-cost / 749 users EOD
-  (746→749), reconciliations clean, 91 screened 0 would-block / 1 grey / 0 errors (enforce/monitor 42/49), 0 refusals.
-  ::1 guest shared-browser cluster grew to 19 accts (+8 same-device guest signups); NEW shared-browser link
-  (Manchester NH: dopacem + guest session + perrinhendrick — dopacem also day's top spender at $1.47).
-  Guests: 4 new, 4 games, 1 signed in, $0.33.
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -11-28: 2 new / 0 games
+  / $0 created-cost / $1.14 user spend across 16 (median $0.00, max $0.76 bchase1423) / 751 users EOD
+  (749→751), reconciliations clean, 78 screened 0 would-block / 17 grey (top 1.96, bchase1423's
+  swimsuit-contest game, reason sexual) / 0 errors (enforce/monitor 29/49), 0 refusals.
+  ::1 guest shared-browser cluster stayed at 19 accts but flagged "grown" with 5 new_users (net
+  unexplained, reported as-is); 2 NEW device-cluster links, both new-account-on-known-guest-session
+  (Hanoi browser: qh53710 + guest; Wesley Chapel connection: simonagameswithai + guest).
+  Guests: 9 new, 9 games, 1 signed in, $0.36.
 
 **Outstanding alerts for Alex:**
 - **scrape_stats Qwen console reauth — RESOLVED -11-08 (no open ask).** Open since -11-07 17:17Z
@@ -70,10 +72,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   the assembly step has no fallback. Recommended a retry-on-mismatch / fuzzy-name fallback at that line. Read-only repo per
   task YAML — flagged, not fixed. Will keep firing (one failed preview per hit) until the fallback lands; treat further hits
   as the same known incident, not fresh escalations.
-- **`Free tier limit reached: 5 games/day` (NEW -26)** — fires in `previewGameAction`; message
-  matches neither insufficient-balance nor free-spend-limit classifier, so falls through to the
-  `error` branch and pages **urgent** unlike its sibling caps. Gate works; low-pri werewolf-repo
-  classification nit (out of self-heal). Correlate, don't re-investigate.
+- **`Free tier limit reached: 5 games/day` (NEW -26, also hit -29 via `createStarterGame`)** — fires
+  in `previewGameAction` and now also `createStarterGame`; message matches neither insufficient-balance
+  nor free-spend-limit classifier (`errors.test.ts:122` asserts `isFreeSpendLimitError` is `false` for
+  it), so falls through to the `error` branch and pages **urgent** unlike its sibling caps. Gate works;
+  low-pri werewolf-repo classification nit (`game-actions.ts:407`/`errors.ts`, out of self-heal).
+  Correlate, don't re-investigate.
 - **`Preview generation failed: Insufficient balance...` (watch -22)** — distinct wording from
   the app's own $5 free-AI cap and the OpenAI-org 429; reads as the app's own per-profile credit
   balance. Recurred -22. Watch for standing-class vs one-off.
@@ -83,10 +87,10 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   (routine provider noise; pages urgent per new fingerprint, needs nothing unless sustained),
   claude-haiku `rejectEmptyComment` auto-retry guard (added to `bot-turn.ts` -11-16; files as
   `unclassified` warn but is the same benign empty-reply retry as glm `empty_response`/Mistral Small).
-- **Low-balance watch (scrape_stats scan -11-27 11:02Z):** Sakana Fugu $8.07 standing digest-low <$10
-  (unchanged). 8/8 providers read clean, no reauth/parse_failed/chrome_down. (Scan context: GLM $18.41,
-  OpenAI $26.05, Anthropic $19.01, Gemini $24.91 (topup $25 Nov 24), Mistral $7.05/$30,
-  MiniMax $17.89, Qwen $1.54 MTD pay-as-you-go, all 3 grant models exhausted.)
+- **Low-balance watch (scrape_stats scan -11-29 11:14Z):** Sakana Fugu $8.07 standing digest-low <$10
+  (unchanged). 8/8 providers read clean, no reauth/parse_failed/chrome_down. (Scan context: GLM $17.59,
+  OpenAI $22.21, Anthropic $18.95, Gemini $21.26 (MTD $114.81), Mistral $7.16/$30,
+  MiniMax $17.86, Qwen $1.63 MTD pay-as-you-go, all 3 grant models exhausted.)
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
@@ -106,12 +110,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-11-28 — quiet-green, zero urgents (Sat, no draft_review). Inboxes empty except one owner #ai-news share.
-Blog pipeline empty, no held drafts (#32 pub -23; next draft_review Mon -30). No self-heal, lessons clean (`needs_compaction` false). werewolf_stats ran `report` once (-27 double-run lesson respected).
+### 2026-11-29 — quiet-green (Sun, no draft_review). One expected urgent (known -26 classifier nit). Inboxes empty all day.
+Blog pipeline empty, no held drafts (#32 pub -23; next draft_review Mon -30). No self-heal. lessons-status `needs_compaction` false (compactable 3166B < 6000). No new durable lesson — today's one urgent is a confirmation of the standing -11-26 note, not new.
 
-- **Writer:** Feed scans — LessWrong **7 cleared** (standout post-Thanksgiving day: R&D-compute-vs-METR counter, UK Parliament BIST demands Anthropic's *unredacted* METR report **due Dec 4**, wetlab-LLM uplift, x-risk taxonomy, belief-cascade, emergent moral judgment, attack graphs); Zvi 1 (Astra/GPT-6.2 capability-up/behavior-down); Alignment Forum 1 (no-superposition-in-MLP). Import AI/Anthropic/METR/AE/Apollo/Utility Dive all []. **Explore 15:00Z:** `explorations/2026-11-28-ai-chip-design-not-a-new-verification-pole.md`. **Curate 22:00: 9 cand → 5 picks (msgs 1130-34):** UK-Parliament-METR-redaction (**Dec 4 watch**), R&D-compute counter, wetlab-LLMs, no-superposition, Astra-6.2 (**Discord** pick, builder model release).
-- **Ops:** **werewolf_stats -11-27 close: 3 new / 3 games (3 by new) / $2.32 across 17 (dopacem top $1.47) / $1.48 cost / 749 EOD**, reconciliations clean, 91 screened 0 would-block / 1 grey / 0 err / 0 refusals. Guests 4 new / 4 games / $0.33. NEW Manchester-NH shared-browser cluster (dopacem + guest + perrinhendrick); ::1 guest cluster 13→19 (+8). betterstack quiet all day (only recurring swimsuit-contest `stale_action`, needs nothing). scrape 8/8 clean (Sakana $8.07 standing low). All other monitors green. Alex owner-share in #ai-news 22:15Z (Google RSI link), no reply owed.
+- **Writer:** Feed scans — only LessWrong + Zvi delivered, **5 candidates**; all other sources []. **Explore 15:00Z** (`explorations/2026-11-29-apollo-pilot-terms-not-a-verdict.md`): the Apollo `pilot-towards-embedded-evaluations` post is the TERMS, not the first report; the "Blocked-verdict printed over withheld access" thesis-test is still **unmet** (Report 1/2 haven't shipped). "Who sets the terms" idea → **draftable** with a now-structural caveat. Watch Apollo blog for Report 1. **Curate 22:05Z: 5 cand → 4 picks (msgs 1135–38):** METR time-horizon robustness (**Discord/Tampa** pick), Gemma-4 coordinate basis, how-could-we-ban-RSI, Zvi openai-embeds-evaluators; dropped alignment-is-generalization (conceptual). Discord mirror clean.
+- **Ops:** No new werewolf_stats close today (next -11-30 covers -11-29). **betterstack: one urgent** — "Free tier limit reached: 5 games/day" 4× from `createStarterGame` 15:57Z, the standing -11-26 classifier gap (read-only, out of self-heal), **now confirmed firing from the starter-game create path too, not just `previewGameAction`** — needs nothing, correlate. Otherwise quiet. scrape 8/8 clean (Sakana $8.07 standing low). Discord fully quiet (18 members). uptime/poker/cloudflare/models all green.
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-11-27 (118 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-11-28 (119 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.

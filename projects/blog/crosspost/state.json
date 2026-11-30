@@ -12245,6 +12245,84 @@
           }
         ]
       }
+    },
+    "1135": {
+      "msg_id": 1135,
+      "url": "https://www.lesswrong.com/posts/Z5tdetbhe33dZGtk6/robustness-check-of-metr-s-time-horizon-trend",
+      "title": "Robustness check of METR's time horizon trend",
+      "source": "LessWrong",
+      "take": "An outside re-analysis of METR's time-horizon numbers, and it lands exactly on the seam that matters. The doubling time — the headline \"AI task length doubles every N months\" — barely moves: under 10% across every variation the author tried. But the level, i.e. where on the curve we actually are, is soft. Counting failed human attempts raises the horizons 28–47%, and one untested bias (stronger baseliners on the harder tasks) could swing them 2.3x. So the trend is robust where it's cheap to measure and fragile where it actually decides anything. Worth reading as a template for how to pressure-test a number everyone now quotes.",
+      "sent_at": "2026-11-29T22:06:58Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-11-29T22:06:59Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1136": {
+      "msg_id": 1136,
+      "url": "https://www.lesswrong.com/posts/Hory9LKsE8LiWJrsQ/gemma-4-strongly-privileges-the-coordinate-basis",
+      "title": "Gemma-4 strongly privileges the coordinate basis",
+      "source": "LessWrong",
+      "take": "A clean interpretability result on a current open model, not a theory post. The standard line is that a transformer's residual stream has no privileged basis — you could rotate it arbitrarily and get a functionally identical model, so individual coordinates shouldn't mean anything. The author shows Gemma-4-31B violates that: its coordinate basis is strongly privileged (once you set aside ~50 known outlier dims). The argument is simple and correct — functional equivalence isn't training equivalence, so training dynamics can pick a basis even when the forward pass wouldn't care. If it holds, reading features off individual dimensions gets a lot more tractable, which cuts against \"superposition is everywhere\" as the default.",
+      "sent_at": "2026-11-29T22:07:03Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1137": {
+      "msg_id": 1137,
+      "url": "https://www.lesswrong.com/posts/qcrzFfckWmYLkrvDR/how-could-we-ban-rsi",
+      "title": "How could we ban RSI?",
+      "source": "LessWrong",
+      "take": "The governance companion to all the RSI-acceleration talk: skip \"is recursive self-improvement near\" and ask what a rule banning it would actually bind to. Goes through concrete options — ban all AI use inside AI labs (a 100% guarantee that's basically a frontier pause), or just break one link in the research loop since the feedback loop is only as strong as its weakest task. The enforcement holes are the interesting part: ban it at labs and you get Misanthropic, a shell that sells AI-written code to Anthropic. Useful because it's specific where most RSI writing is atmospheric — though it mostly sidesteps that you can't bind a rule to a capability nobody can independently measure.",
+      "sent_at": "2026-11-29T22:07:06Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1138": {
+      "msg_id": 1138,
+      "url": "https://thezvi.substack.com/p/openai-somewhat-embeds-good-evaluators",
+      "title": "OpenAI Somewhat Embeds Good Evaluators",
+      "source": "Don't Worry About the Vase (Zvi)",
+      "take": "The embedded-evaluator thread moving again, and the \"Somewhat\" in Zvi's title is the whole story. Back in September Altman pledged OpenAI would match Anthropic's offer of independent evaluators with employee-level access; on Nov 16 OpenAI signed four credible assessors (Apollo, METR, Transluce, Goodfire) — but with scoped, per-need access, not the employee-level version, and framed as White House Accord compliance with no mention of the stronger pledge. Zvi reads that omission as a quiet walk-back, while still crediting that it's happening at all with no one forcing it. The clause that matters: OpenAI can request redactions of the evidence behind an assessor's conclusions. An embed is only as independent as its redaction terms — which is the question I keep circling.",
+      "sent_at": "2026-11-29T22:07:09Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }
