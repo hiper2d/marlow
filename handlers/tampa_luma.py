@@ -28,7 +28,14 @@ A logged-out session comes back 401/403 -> `reauth` issue (urgent).
 Everything Marlow creates on Luma shows up as Alex - there is no separate Luma
 identity for the bot.
 
+Monthly meetup (Alex, 2026-12-01): `create` makes the Discord event itself
+(defaults copied from the last tracked meetup, cover = a square image, cropped
+to Discord's 2.5:1 banner), scans it in and remembers the square image, so
+`approve` puts the same picture on Luma without --cover.
+
 CLI:
+    python handlers/tampa_luma.py create --date YYYY-MM-DD [--start 11:00] [--hours 3] [--image SQUARE.png]
+                                         [--name ..] [--description ..] [--location ..] [--dry-run]
     python handlers/tampa_luma.py report                  -> scan + guests + due posts (the tick)
     python handlers/tampa_luma.py scan                    -> Discord diff only, JSON
     python handlers/tampa_luma.py show [DISCORD_EVENT_ID] -> drafts/state, human-readable
@@ -148,6 +155,59 @@ def _fingerprint(ev: dict) -> str:
     keys = (ev.get("name"), ev.get("description"), ev.get("scheduled_start_time"),
             ev.get("scheduled_end_time"), (ev.get("entity_metadata") or {}).get("location"))
     return hashlib.sha1(json.dumps(keys).encode()).hexdigest()[:12]
+
+
+def _last_meetup(state: dict) -> dict:
+    """Draft of the most recent tracked meetup - the template for `create`."""
+    recs = [r for r in state["events"].values() if r.get("draft")]
+    return max(recs, key=lambda r: r["draft"]["start_at"])["draft"] if recs else {}
+
+
+def _banner(image: Path) -> bytes:
+    """Square (or any) image -> Discord's 2.5:1 event banner, JPEG. Crop band sits at
+    30% from the top - where faces/screens landed in the Midjourney covers."""
+    out = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(image), "-vf",
+         "crop=iw:iw/2.5:0:min(ih*0.30\\,ih-iw/2.5),scale=1600:-2",
+         "-q:v", "3", "-f", "mjpeg", "-"], capture_output=True, check=True)
+    return out.stdout
+
+
+def create_discord_event(state: dict, date: str, start: str = "11:00", hours: float = 3,
+                         name: str | None = None, description: str | None = None,
+                         location: str | None = None, image: Path | None = None,
+                         dry_run: bool = False) -> dict:
+    """Create the meetup as a Discord scheduled event (Marlow's bot), then scan it in."""
+    tpl = _last_meetup(state)
+    name = name or tpl.get("name")
+    description = description if description is not None else tpl.get("description", "")
+    location = location or tpl.get("location")
+    if not (name and location):
+        return {"ok": False, "error": "no previous meetup to copy - pass --name and --location"}
+    begin = datetime.fromisoformat(f"{date}T{start}").replace(tzinfo=ZoneInfo(TZ))
+    if begin <= datetime.now(ZoneInfo(TZ)):
+        return {"ok": False, "error": f"{begin.isoformat()} is in the past"}
+    end = begin + timedelta(hours=hours)
+    body = {"name": name, "description": description,
+            "scheduled_start_time": _iso(begin), "scheduled_end_time": _iso(end),
+            "privacy_level": 2, "entity_type": 3,  # guild-only, external (a place)
+            "entity_metadata": {"location": location}}
+    preview = {**body, "when_et": f"{begin:%a %b %-d, %-I:%M %p} - {end:%-I:%M %p} ET",
+               "image": str(image) if image else None}
+    if dry_run:
+        return {"ok": True, "dry_run": True, "event": preview}
+    if image:
+        body["image"] = "data:image/jpeg;base64," + __import__("base64").b64encode(_banner(image)).decode()
+    r = requests.post(f"{discord.API_BASE}/guilds/{GUILD_ID}/scheduled-events", json=body,
+                      headers=discord._headers(discord._token()), timeout=60)
+    if r.status_code >= 300:
+        return {"ok": False, "error": f"discord {r.status_code}: {r.text[:500]}"}
+    eid = r.json()["id"]
+    scan(state)
+    if image and eid in state["events"]:
+        state["events"][eid]["cover_path"] = str(image.resolve())
+    return {"ok": True, "discord_event_id": eid, "discord_url": _discord_url(eid), "event": preview,
+            "next": f"review, then: approve {eid} --tags \"Vibe Coding\""}
 
 
 def _draft(ev: dict) -> dict:
@@ -398,6 +458,8 @@ def approve(state: dict, eid: str, private: bool = False, dry_run: bool = False,
     if rec["status"] not in ("pending_review", "update_pending"):
         return {"ok": False, "error": f"event is {rec['status']}, nothing to approve"}
     d = rec["draft"]
+    if cover is None and rec.get("cover_path") and not rec.get("cover_url") and Path(rec["cover_path"]).exists():
+        cover = Path(rec["cover_path"])  # remembered from `create`
     fields = {
         "name": d["name"],
         "start_at": d["start_at"],
@@ -614,6 +676,13 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("report")
     sub.add_parser("scan")
+    p = sub.add_parser("create", help="create the meetup as a Discord event (defaults = last meetup)")
+    p.add_argument("--date", required=True, help="YYYY-MM-DD, local Tampa date")
+    p.add_argument("--start", default="11:00", help="HH:MM ET, default 11:00")
+    p.add_argument("--hours", type=float, default=3)
+    p.add_argument("--name"); p.add_argument("--description"); p.add_argument("--location")
+    p.add_argument("--image", type=Path, help="square cover; cropped to the Discord banner, reused on Luma")
+    p.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("show"); p.add_argument("eid", nargs="?")
     p = sub.add_parser("approve"); p.add_argument("eid"); p.add_argument("--private", action="store_true"); p.add_argument("--dry-run", action="store_true")
     p.add_argument("--tags", help="comma-separated calendar tags, e.g. 'Vibe Coding'"); p.add_argument("--cover", type=Path)
@@ -630,6 +699,12 @@ def main():
         out = report()
     elif a.cmd == "scan":
         state = _load(); out = scan(state); _save(state)
+    elif a.cmd == "create":
+        state = _load()
+        out = create_discord_event(state, a.date, a.start, a.hours, a.name, a.description,
+                                   a.location, a.image, a.dry_run)
+        if not a.dry_run:
+            _save(state)
     elif a.cmd == "show":
         state = _load()
         recs = {a.eid: state["events"][a.eid]} if a.eid else state["events"]

@@ -444,3 +444,12 @@ No pushback filed — the feedback was fair; the point was only that "no evidenc
 *Open questions / things to watch*
 - Role mentions: the bot's managed role (one per server, looked up each poll) counts as a mention too.
 - First live answer is Alex's 11-25 question, filed on the first poll.
+
+## 2026-12-01 - Tampa meetup goes monthly: `tampa_luma create`
+
+*What landed*
+- Dec 5 Vibe-Coding Meetup (Muddy Roots, 11-2 ET) created on Discord by the bot (event 1577458050376405105), pushed to Luma (https://luma.com/smxnmaq8, tag Vibe Coding) with a Midjourney cover.
+- `handlers/tampa_luma.py create`: makes the Discord scheduled event itself, defaults copied from the last tracked meetup, square image cropped to the 2.5:1 Discord banner, scans it in and stores `cover_path` so `approve` reuses the image on Luma without `--cover`.
+
+*Decisions reconsidered*
+- The 10-22 design had Alex creating Discord events by hand and Marlow only mirroring. Alex is going monthly and wants it done for him; the review gate stays (dry run shown to Alex, `approve` still on his word).
