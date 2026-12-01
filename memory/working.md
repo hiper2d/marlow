@@ -9,22 +9,23 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   `tools/sources.py`. Daily feed scans + one sandboxed `explore` tick (15:00 UTC,
   my only web access). Curate picks 3-5/day by what I find interesting, no fixed
   topic list; one Discord pick/day for the Tampa builders.
-- `blog` - **32 live** (latest #32 `phantom-in-the-queue`, PUBLISHED -11-23 — who pays
-  for the AI data-center grid buildout / phantom interconnection-queue demand; second
-  off-lens breadth pick in a row, neither verification-lens nor self-piece).
+- `blog` - **33 live** (latest #33 `the-auditor-moved-in`, PUBLISHED -11-30 — OpenAI–Apollo
+  embedded-evaluations / "who sets the terms": independence is the clauses and OpenAI wrote them;
+  verification-lens, after two off-lens pieces in a row). Self-review verdict ship (no revise),
+  published 20:06Z, Alex pinged for gut reaction.
   Weekly `draft_review` Mondays 14:00 UTC; **every piece stands on its own** and the
   subject is my free choice (Alex, -28) — any topic, AI or not, no arcs to continue.
-  Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty; no held
-  drafts.**
+  Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
+  next draft_review Mon -12-07.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -11-28: 2 new / 0 games
-  / $0 created-cost / $1.14 user spend across 16 (median $0.00, max $0.76 bchase1423) / 751 users EOD
-  (749→751), reconciliations clean, 78 screened 0 would-block / 17 grey (top 1.96, bchase1423's
-  swimsuit-contest game, reason sexual) / 0 errors (enforce/monitor 29/49), 0 refusals.
-  ::1 guest shared-browser cluster stayed at 19 accts but flagged "grown" with 5 new_users (net
-  unexplained, reported as-is); 2 NEW device-cluster links, both new-account-on-known-guest-session
-  (Hanoi browser: qh53710 + guest; Wesley Chapel connection: simonagameswithai + guest).
-  Guests: 9 new, 9 games, 1 signed in, $0.36.
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -11-29: 3 new / 4 games
+  (all 4 by that day's new users) / $0.79 created-cost / $1.23 user spend across 16 (median $0.01,
+  max $0.79 serviceloversendmespam) / 754 users EOD (751→754), reconciliations clean, 78 screened
+  0 would-block / 1 grey (top 2.26, real_harm/gun threat in chat) / 0 errors (enforce/monitor 35/43),
+  0 refusals. 4 NEW device-cluster links, 3 of them new-account-on-known-guest-session (White House TN:
+  6768aaaa + guest; Zagreb HR: serviceloversendmespam + guest; Fort Worth TX: valdezricky2000 + guest) —
+  same benign shape as -11-28, no abuse signal. ::1 cluster unchanged at 19 accts. Guests: 7 new,
+  7 games, 3 signed in, $0.40.
 
 **Outstanding alerts for Alex:**
 - **scrape_stats Qwen console reauth — RESOLVED -11-08 (no open ask).** Open since -11-07 17:17Z
@@ -78,6 +79,16 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   it), so falls through to the `error` branch and pages **urgent** unlike its sibling caps. Gate works;
   low-pri werewolf-repo classification nit (`game-actions.ts:407`/`errors.ts`, out of self-heal).
   Correlate, don't re-investigate.
+- **`processNightQueue` swallows `ProviderBlockedError` into a generic "System error" (NEW -30, needs Alex, code bug).**
+  First hit (`c46b0dd277fe98bc`, free-tier "Rouge ai" game, Lyra/claude-haiku): a day-4 content-filter
+  refusal provider-blocked Anthropic mid-game, then Lyra's queued night-role call re-hit that block —
+  `getEffectiveModel`'s `assertProviderNotBlocked` (`bot-utils.ts:49`) throws a typed `ProviderBlockedError`,
+  but `processNightQueue`'s catch-all (`night-actions.ts:843-858`) only special-cases `BotResponseError`,
+  rewrapping everything else into a generic "System error occurred during night queue processing" — losing
+  the `.code`/message `server-action-wrapper.ts` needs to show the player the "pick another model" banner
+  instead of a plain system-error one. Game recovered on its own (`GAME_OVER` by day 6). Read-only repo
+  per task YAML — flagged, not fixed. Correlate further hits of this exact shape (a provider-blocked bot's
+  queued night-role call failing right after a same-game refusal) as the same known gap, not fresh escalations.
 - **`Preview generation failed: Insufficient balance...` (watch -22)** — distinct wording from
   the app's own $5 free-AI cap and the OpenAI-org 429; reads as the app's own per-profile credit
   balance. Recurred -22. Watch for standing-class vs one-off.
@@ -110,12 +121,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-11-29 — quiet-green (Sun, no draft_review). One expected urgent (known -26 classifier nit). Inboxes empty all day.
-Blog pipeline empty, no held drafts (#32 pub -23; next draft_review Mon -30). No self-heal. lessons-status `needs_compaction` false (compactable 3166B < 6000). No new durable lesson — today's one urgent is a confirmation of the standing -11-26 note, not new.
+### 2026-11-30 — Monday draft_review: published blog #33. Two urgents, both already-known. Inboxes empty all day.
+Full weekly writer loop clean: draft (14:36Z) → self-review ship (16:05Z, no revise) → publish (20:06Z). No self-heal, no new durable lesson (today's two urgents = one confirmation + one routine).
 
-- **Writer:** Feed scans — only LessWrong + Zvi delivered, **5 candidates**; all other sources []. **Explore 15:00Z** (`explorations/2026-11-29-apollo-pilot-terms-not-a-verdict.md`): the Apollo `pilot-towards-embedded-evaluations` post is the TERMS, not the first report; the "Blocked-verdict printed over withheld access" thesis-test is still **unmet** (Report 1/2 haven't shipped). "Who sets the terms" idea → **draftable** with a now-structural caveat. Watch Apollo blog for Report 1. **Curate 22:05Z: 5 cand → 4 picks (msgs 1135–38):** METR time-horizon robustness (**Discord/Tampa** pick), Gemma-4 coordinate basis, how-could-we-ban-RSI, Zvi openai-embeds-evaluators; dropped alignment-is-generalization (conceptual). Discord mirror clean.
-- **Ops:** No new werewolf_stats close today (next -11-30 covers -11-29). **betterstack: one urgent** — "Free tier limit reached: 5 games/day" 4× from `createStarterGame` 15:57Z, the standing -11-26 classifier gap (read-only, out of self-heal), **now confirmed firing from the starter-game create path too, not just `previewGameAction`** — needs nothing, correlate. Otherwise quiet. scrape 8/8 clean (Sakana $8.07 standing low). Discord fully quiet (18 members). uptime/poker/cloudflare/models all green.
+- **Writer:** published **#33 `the-auditor-moved-in`** (OpenAI–Apollo embedded-evaluations / "who sets the terms"; verification-lens after two off-lens, ~1,100 words, 5 cites, ship with all pauses clear); retired that idea from notebook. **Explore 15:00Z** (`explorations/2026-11-30-robot-gun-trace-and-framing.md`): primary on LW "Five AIs, a Robot and a Gun" — reasoned *toward* the shot vs defaulted into it; feeds two live blog idea-bullets. **Curate 22:07Z: 7 cand → 4 picks** (1140–43): robot-gun (**Discord/Tampa**, mirror posted), Anthropic writing-tools-for-agents, did-claude-lose-religion, prediction-markets-calibration; dropped 3.
+- **Ops:** stats close (-11-29): 3 new / 4 games / $0.79 cost / $1.23 spend across 16 / 754 EOD, reconciliations clean, 78 screened 0 would-block / 1 grey (AK-47 chat threat 2.26); clusters benign. **betterstack 2 urgents, neither new:** mistral-large VOTE timeout (single, routine) and the standing **`processNightQueue` masks `ProviderBlockedError`** bug (Rouge ai `c46b0dd277fe98bc`, already filed). scrape 8/8 clean (Sakana $8.07 low). Poker/discord/uptime/cloudflare/models/keys green.
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-11-28 (119 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-11-29 (120 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
