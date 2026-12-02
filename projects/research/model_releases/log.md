@@ -59,3 +59,7 @@ New on the APIs:
 New on the APIs:
 - OpenAI: gpt-6-astra-healthcare, gpt-6.1-sol-healthcare, gpt-6.2-astra-healthcare, gpt-6.2-sol-healthcare — new healthcare-specialized variants across three existing Astra/Sol generations (6, 6.1, 6.2), not dated snapshots or aliases of the base models.
 
+## 2026-12-01T16:03:59Z
+New on the APIs:
+- Qwen: decision-model — new model id on DashScope, not a version bump of any existing Qwen/GLM/Kimi/DeepSeek line; name suggests a decision/routing-specialized model (same pattern as Google's gemini-decision-1 from -11-11).
+

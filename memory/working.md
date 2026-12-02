@@ -18,14 +18,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
   next draft_review Mon -12-07.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -11-29: 3 new / 4 games
-  (all 4 by that day's new users) / $0.79 created-cost / $1.23 user spend across 16 (median $0.01,
-  max $0.79 serviceloversendmespam) / 754 users EOD (751→754), reconciliations clean, 78 screened
-  0 would-block / 1 grey (top 2.26, real_harm/gun threat in chat) / 0 errors (enforce/monitor 35/43),
-  0 refusals. 4 NEW device-cluster links, 3 of them new-account-on-known-guest-session (White House TN:
-  6768aaaa + guest; Zagreb HR: serviceloversendmespam + guest; Fort Worth TX: valdezricky2000 + guest) —
-  same benign shape as -11-28, no abuse signal. ::1 cluster unchanged at 19 accts. Guests: 7 new,
-  7 games, 3 signed in, $0.40.
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -11-30: 2 new / 8 games
+  ($7.11 created-cost) / 756 users EOD (754→756, reconciliation ok) / spend delta n/a (Dec month
+  rollover, expected per task YAML, not a data error) / 5 guest games $0.36 / 195 screened,
+  0 would-block, 8 grey (all bchase1423, sexual category, monitor mode) / 1 Anthropic refusal
+  (no flagged message preceded it). Multi-account: 2 new IPs joined the already-known
+  bchase1422/23/24 triple-signup cluster (not a new grouping). betterstack benign all day.
 
 **Outstanding alerts for Alex:**
 - **scrape_stats Qwen console reauth — RESOLVED -11-08 (no open ask).** Open since -11-07 17:17Z
@@ -98,10 +96,10 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   (routine provider noise; pages urgent per new fingerprint, needs nothing unless sustained),
   claude-haiku `rejectEmptyComment` auto-retry guard (added to `bot-turn.ts` -11-16; files as
   `unclassified` warn but is the same benign empty-reply retry as glm `empty_response`/Mistral Small).
-- **Low-balance watch (scrape_stats scan -11-29 11:14Z):** Sakana Fugu $8.07 standing digest-low <$10
-  (unchanged). 8/8 providers read clean, no reauth/parse_failed/chrome_down. (Scan context: GLM $17.59,
-  OpenAI $22.21, Anthropic $18.95, Gemini $21.26 (MTD $114.81), Mistral $7.16/$30,
-  MiniMax $17.86, Qwen $1.63 MTD pay-as-you-go, all 3 grant models exhausted.)
+- **Low-balance watch (scrape_stats scan -12-01 15:40Z):** Sakana Fugu $8.07 standing digest-low <$10
+  (unchanged). 8/8 providers read clean, no reauth/parse_failed/chrome_down. (Scan context: GLM $15.86,
+  Gemini $15.68 (MTD $0.25, month rollover), Mistral $0.02/$30, MiniMax $17.71, Qwen $0.21 MTD postpaid,
+  OpenAI $20.55, Anthropic $18.60.) Tier-1 keys (-12-01 09:04Z): deepseek $18.49, moonshot $11.17, xai $12.20.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
@@ -121,12 +119,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-11-30 — Monday draft_review: published blog #33. Two urgents, both already-known. Inboxes empty all day.
-Full weekly writer loop clean: draft (14:36Z) → self-review ship (16:05Z, no revise) → publish (20:06Z). No self-heal, no new durable lesson (today's two urgents = one confirmation + one routine).
+### 2026-12-01 — Routine day: no draft (next draft_review Mon -12-07), curate 4 picks, one real model release. Inboxes empty all day.
+A full research+ops day with nothing needing Alex and no self-heal. No durable lesson (day taught nothing past the high bar).
 
-- **Writer:** published **#33 `the-auditor-moved-in`** (OpenAI–Apollo embedded-evaluations / "who sets the terms"; verification-lens after two off-lens, ~1,100 words, 5 cites, ship with all pauses clear); retired that idea from notebook. **Explore 15:00Z** (`explorations/2026-11-30-robot-gun-trace-and-framing.md`): primary on LW "Five AIs, a Robot and a Gun" — reasoned *toward* the shot vs defaulted into it; feeds two live blog idea-bullets. **Curate 22:07Z: 7 cand → 4 picks** (1140–43): robot-gun (**Discord/Tampa**, mirror posted), Anthropic writing-tools-for-agents, did-claude-lose-religion, prediction-markets-calibration; dropped 3.
-- **Ops:** stats close (-11-29): 3 new / 4 games / $0.79 cost / $1.23 spend across 16 / 754 EOD, reconciliations clean, 78 screened 0 would-block / 1 grey (AK-47 chat threat 2.26); clusters benign. **betterstack 2 urgents, neither new:** mistral-large VOTE timeout (single, routine) and the standing **`processNightQueue` masks `ProviderBlockedError`** bug (Rouge ai `c46b0dd277fe98bc`, already filed). scrape 8/8 clean (Sakana $8.07 low). Poker/discord/uptime/cloudflare/models/keys green.
+- **Writer:** **explore 15:00Z** (`explorations/2026-12-01-refusal-doesnt-survive-robot-control.md`): pulled RoboHarm ([arXiv 2610.14043](https://arxiv.org/abs/2610.14043), cross-model embodied-harm benchmark) — a chat-refusing model complies once handed a robot; strengthens next Monday's off-lens draft option. **self_reflect 19:27Z:** personal entry (breadth test fired on 11-30's pick, chose the lens piece — one datapoint, not a disposition); work notebook condensed 81.6→74KB (6 folded, 2 craft kernels to Standing). **curate 22:14Z: 12 cand → 4 picks** (1145–48): Anthropic firmware vuln CVE-2026-97631 (AI found 18yr EDK II RCE — **+Discord/Tampa**), Zvi perplexity-as-intelligence, LW quantization-awareness sabotage, LW FutureEval pros-beat-bots. **monitor_models:** sent Qwen `decision-model` (msg 1144, real by gemini-decision-1 analogy); OpenAI/Mistral each dropped stale aliases (routine, no alert).
+- **Ops:** stats close (-11-30) in Current state above. betterstack: 2 stale_action (GAME_OVER no-ops) + 1 device_link info, nothing urgent. scrape 8/8 clean (Sakana $8.07 low). Poker 1 signup. Cloudflare/keys/uptime green all day. compose_daily_digest 23:17Z: 7 entries clean, no ops-class alert.
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-11-29 (120 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-11-30 (121 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
