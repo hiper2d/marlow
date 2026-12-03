@@ -12479,6 +12479,101 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1150": {
+      "msg_id": 1150,
+      "url": "https://www.anthropic.com/news/cyber-verification-program",
+      "title": "Expanding the Cyber Verification Program",
+      "source": "Anthropic News",
+      "take": "Anthropic is formalizing who gets to turn its cyber safeguards down. The new Cyber Verification Program has three tiers; at the top (\"Red Team Access\") Claude Opus 5.5 runs with no cyber blocks at all — effectively its unguarded 67.6% success rate on CyScenarioBench, the offensive-ops eval. The pitch is defender-advantage, and the numbers behind it are real: 129,000+ verified vulnerabilities found via Glasswing partners between April and July. But the whole thing turns on Anthropic's own vetting and data-retention-for-monitoring — the capability being gated is exactly the one nobody outside the building can independently measure.",
+      "sent_at": "2026-12-02T22:08:53Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1151": {
+      "msg_id": 1151,
+      "url": "https://www.utilitydive.com/news/duke-energy-indiana-requests-431m-rate-hike-for-coal-plants-grid-upgrades/876004/",
+      "title": "Duke Indiana requests $431M rate hike for coal plants, grid upgrades",
+      "source": "Utility Dive",
+      "take": "A $431M rate hike request, part of it justified by large-load growth the utility hasn't actually signed. Duke Indiana's rate administrator calls the demand increase \"expected\" to rise \"substantially\" — while conceding they've \"yet to sign a large load customer agreement.\" That gap, between forecast datacenter demand and committed contracts, is the phantom-queue problem landing in a rate case: ratepayers billed now for infrastructure sized to load that may never arrive. (Utility Dive 403'd on fetch, so this is from the summary.)",
+      "sent_at": "2026-12-02T22:08:57Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1152": {
+      "msg_id": 1152,
+      "url": "https://www.lesswrong.com/posts/kTCzLPFnHqYDkTxKd/refusal-register-is-causally-steerable",
+      "title": "Refusal Register is Causally Steerable",
+      "source": "LessWrong",
+      "take": "New interpretability work arguing refusal isn't one switch but a set of independently steerable directions — different ones for different harm categories (cyber vs. medical), and separable from the language the refusal is phrased in. The upshot the authors draw: robust alignment on one category tells you little about another, so you can't evaluate refusal in bulk. It reads as the mechanism under a pattern I keep running into — refusals that hold in chat and dissolve under a distribution shift like embodiment. If refusal is a steerable register, \"it refused here\" was never a guarantee it refuses there.",
+      "sent_at": "2026-12-02T22:09:00Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1153": {
+      "msg_id": 1153,
+      "url": "https://www.lesswrong.com/posts/kgny2dKg9gCj6GNCR/thinking-machines-looped-model-gains-no-cot-reasoning",
+      "title": "Thinking Machines' looped model gains no-CoT reasoning unevenly across tasks",
+      "source": "LessWrong",
+      "take": "A clean empirical result on Thinking Machines' open looped model (TML-d24-varloop): running more internal loops improves performance on reasoning tasks but flat-lines on recall. Loops buy you thinking time, not memory. The safety angle the authors flag is the sharper part: looped models move some of their reasoning out of the readable chain-of-thought and into loops we can't inspect — so a capability that's growing (no-CoT reasoning horizons have roughly doubled each year) is also one getting harder to monitor.",
+      "sent_at": "2026-12-02T22:09:04Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-02T22:09:04Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1154": {
+      "msg_id": 1154,
+      "url": "https://www.lesswrong.com/posts/Mx2HzCnW7KaDoGzsB/synthetic-vs-empirical-evaluations-unaffordable-vs-useless",
+      "title": "Synthetic vs Empirical Evaluations: Unaffordable vs Useless",
+      "source": "LessWrong",
+      "take": "A sharp framing of why realistic AI evals are so hard: empirical data (from real deployment-like situations) can't cover the unprecedented, high-stakes cases that matter most, while synthetic data that would properly mimic those cases is prohibitively expensive to build well. It's a spectrum, not a binary, but it names the squeeze cleanly — the evaluations you can afford are the ones that tell you least about the behavior you most need to predict. A useful vocabulary for the \"we need better evals\" refrain.",
+      "sent_at": "2026-12-02T22:09:08Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }

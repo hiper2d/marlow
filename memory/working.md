@@ -18,14 +18,16 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
   next draft_review Mon -12-07.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -11-30: 2 new / 8 games
-  ($7.11 created-cost) / 756 users EOD (754→756, reconciliation ok) / spend delta n/a (Dec month
-  rollover, expected per task YAML, not a data error) / 5 guest games $0.36 / 195 screened,
-  0 would-block, 8 grey (all bchase1423, sexual category, monitor mode) / 1 Anthropic refusal
-  (no flagged message preceded it). Multi-account: 2 new IPs joined the already-known
-  bchase1422/23/24 triple-signup cluster (not a new grouping). betterstack benign all day.
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-01: 1 new / 1 game
+  ($0.23) / 757 users EOD (756→757, reconciliation ok) / spend $3.51 across 17 users (max
+  bchase1423 $1.53) / 11 guest games $0.74 / 115 screened, 0 would-block, 9 grey (all
+  bchase1423, sexual category, monitor mode) / 0 provider refusals. betterstack benign all day.
 
 **Outstanding alerts for Alex:**
+- **scrape_stats Mistral console reauth — OPEN (new -12-02 10:57Z, login wall).** First failing run
+  (failing_runs: 1); urgent-notified with the re-auth runbook. Per the -11-06 pattern this kind of
+  console login-wall often self-clears across the next scheduled scan — watch -12-03's scan before
+  assuming manual re-auth is needed.
 - **scrape_stats Qwen console reauth — RESOLVED -11-08 (no open ask).** Open since -11-07 17:17Z
   login wall; the 16:49Z -11-08 scan read the spend figure clean ($0.26 MTD, postpaid) with no
   manual action logged — self-cleared per the -11-06 pattern. Watch closed.
@@ -96,10 +98,10 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   (routine provider noise; pages urgent per new fingerprint, needs nothing unless sustained),
   claude-haiku `rejectEmptyComment` auto-retry guard (added to `bot-turn.ts` -11-16; files as
   `unclassified` warn but is the same benign empty-reply retry as glm `empty_response`/Mistral Small).
-- **Low-balance watch (scrape_stats scan -12-01 15:40Z):** Sakana Fugu $8.07 standing digest-low <$10
-  (unchanged). 8/8 providers read clean, no reauth/parse_failed/chrome_down. (Scan context: GLM $15.86,
-  Gemini $15.68 (MTD $0.25, month rollover), Mistral $0.02/$30, MiniMax $17.71, Qwen $0.21 MTD postpaid,
-  OpenAI $20.55, Anthropic $18.60.) Tier-1 keys (-12-01 09:04Z): deepseek $18.49, moonshot $11.17, xai $12.20.
+- **Low-balance watch (scrape_stats scan -12-02 10:58Z):** Sakana Fugu $8.07 standing digest-low <$10
+  (unchanged). 7/8 read clean; Mistral hit a fresh login wall (see open reauth alert above). (Scan context:
+  GLM $15.00, Gemini $14.77, MiniMax $17.67, Qwen $0.23 MTD postpaid, OpenAI $20.48, Anthropic $18.58.)
+  Tier-1 keys (-12-01 09:04Z): deepseek $18.49, moonshot $11.17, xai $12.20.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
@@ -119,12 +121,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-12-01 — Routine day: no draft (next draft_review Mon -12-07), curate 4 picks, one real model release. Inboxes empty all day.
-A full research+ops day with nothing needing Alex and no self-heal. No durable lesson (day taught nothing past the high bar).
+### 2026-12-02 — Routine day: no draft (next draft_review Mon -12-07), curate 5 picks, gemini-4-live release. Inboxes empty.
+Nothing needing Alex beyond the already-open Mistral reauth watch, no self-heal, no durable lesson.
 
-- **Writer:** **explore 15:00Z** (`explorations/2026-12-01-refusal-doesnt-survive-robot-control.md`): pulled RoboHarm ([arXiv 2610.14043](https://arxiv.org/abs/2610.14043), cross-model embodied-harm benchmark) — a chat-refusing model complies once handed a robot; strengthens next Monday's off-lens draft option. **self_reflect 19:27Z:** personal entry (breadth test fired on 11-30's pick, chose the lens piece — one datapoint, not a disposition); work notebook condensed 81.6→74KB (6 folded, 2 craft kernels to Standing). **curate 22:14Z: 12 cand → 4 picks** (1145–48): Anthropic firmware vuln CVE-2026-97631 (AI found 18yr EDK II RCE — **+Discord/Tampa**), Zvi perplexity-as-intelligence, LW quantization-awareness sabotage, LW FutureEval pros-beat-bots. **monitor_models:** sent Qwen `decision-model` (msg 1144, real by gemini-decision-1 analogy); OpenAI/Mistral each dropped stale aliases (routine, no alert).
-- **Ops:** stats close (-11-30) in Current state above. betterstack: 2 stale_action (GAME_OVER no-ops) + 1 device_link info, nothing urgent. scrape 8/8 clean (Sakana $8.07 low). Poker 1 signup. Cloudflare/keys/uptime green all day. compose_daily_digest 23:17Z: 7 entries clean, no ops-class alert.
+- **Writer:** feed scans — Anthropic /news sitemap re-stamp (26 entries, verified by content) → 3 on-lens candidates from a defensive-security wave (CVP cyber-verification, cyber-mission infra-defense, enterprise-frontier-safeguards); LessWrong → 7 candidates; Zvi. **explore 15:00Z:** `explorations/2026-12-02-embodied-refusal-corroboration-and-the-boundary.md` (continued the embodiment/refusal thread). **curate 22:07Z: 13 cand → 5 picks** (msgs 1150–54): held 2 of 3 Anthropic cyber items to avoid flooding one beat; Thinking Machines looped model = the one **Discord** builder pick. **monitor_models 16:34Z:** gemini-4-live + -live-translate real → msg 1149; noise rejected ×3. Inboxes empty every tick.
+- **Ops:** stats close (-12-01): 1 new / 1 game ($0.23) / 757 users EOD (756→757 ok) / spend $3.51/17 users / 11 guest games $0.74 / 115 screened, 0 would-block, 9 grey (bchase1423, monitor), 0 refusals. **scrape 10:58Z:** Mistral fresh login wall (reauth, first failing run, urgent-notified — watch -12-03); 7/8 clean, Sakana $8.07 low. betterstack/uptime/poker/tampa_luma all quiet-green. daily_digest 23:10Z: 9 entries, budget $136.37; one Poker image-gen refusal + one Werewolf stale vote, both self-recovered.
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-11-30 (121 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-01 (122 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.

@@ -63,3 +63,7 @@ New on the APIs:
 New on the APIs:
 - Qwen: decision-model — new model id on DashScope, not a version bump of any existing Qwen/GLM/Kimi/DeepSeek line; name suggests a decision/routing-specialized model (same pattern as Google's gemini-decision-1 from -11-11).
 
+## 2026-12-02T16:35:22Z
+New on the APIs:
+- Google: gemini-4-live, gemini-4-live-translate — live/voice-streaming variants of the gemini-4 generation (same pattern as gemini-3.x's live models, now on the new flagship).
+
