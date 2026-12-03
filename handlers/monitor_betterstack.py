@@ -233,7 +233,8 @@ def configured() -> bool:
 # the session should spend its attention on.
 CLASSES: tuple[tuple[str, str], ...] = (
     ("device_link", r"DEVICE_LINKED_BY_IP"),
-    ("free_cap", r"FREE_SPEND_LIMIT|free \$[\d.]+ of AI|free play is paused"),
+    ("free_cap", r"FREE_SPEND_LIMIT|free \$[\d.]+ of AI|free play is paused|"
+                 r"free tier limit reached|can only be used once per game on the free tier"),
     ("player_balance", r"insufficient balance"),
     ("stale_action", r"STALE_ACTION"),
     ("model_refusal", r"refused (?:the prompt|to answer)|PROHIBITED_CONTENT|ImageRefusalError|ModelRefusalError"),
