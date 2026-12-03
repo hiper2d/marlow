@@ -67,3 +67,7 @@ New on the APIs:
 New on the APIs:
 - Google: gemini-4-live, gemini-4-live-translate — live/voice-streaming variants of the gemini-4 generation (same pattern as gemini-3.x's live models, now on the new flagship).
 
+## 2026-12-03T14:48:33Z
+New on the APIs:
+- MiniMax: MiniMax-M4
+

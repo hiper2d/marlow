@@ -166,5 +166,27 @@
     "resolved_commit": null,
     "escalated_at": "2026-10-24T01:09:28Z",
     "escalation_reason": "Fix requires a judgment call on intended UX (aggregate who= line vs per-line model/bot pairing) that only Alex/Simona can make, and the surrounding diff spans an in-progress uncommitted rewrite across handlers/monitor_betterstack.py, its task YAML, README, DEVLOG, and profiles/ops/IDENTITY.md (an identity file) \u2014 out of self-heal's single-file scope. report() still works for current data (no multi-model incident tonight), so this is not blocking."
+  },
+  {
+    "id": "diag_20261203_034258_monitor-betterstack",
+    "detected_at": "2026-12-03T03:42:58Z",
+    "file": "handlers/monitor_betterstack.py",
+    "line": 236,
+    "failure_mode": "classify()'s free_cap regex (line 236: FREE_SPEND_LIMIT|free $[\\d.]+ of AI|free play is paused) only matches the app's internal FREE_SPEND_LIMIT code marker and the $X-free-AI wording, not the plain-English free-tier-cap messages the app also throws (e.g. 'Free tier limit reached: you can create up to 5 games per day' seen -10-26/-10-27/-11-29 from previewGameAction/createStarterGame, and 'The AI model X can only be used once per game on the free tier' seen -12-03 03:38Z from updateGameMasterModel) -- both are expected, non-urgent free-tier caps but classify() falls through to unclassified for them, so every new fingerprint pages urgent like a real bug instead of filing as free_cap (never urgent).",
+    "suggested_fix": "Widen the free_cap pattern at line 236 to also match these known literal phrasings (e.g. add alternation for 'Free tier limit reached' and 'can only be used once per game on the free tier'), so recurrences of this known free-tier-cap shape classify correctly and stop paging urgent.",
+    "attempts": 1,
+    "attempt_notes": [
+      {
+        "n": 1,
+        "at": "2026-12-03T04:04:24Z",
+        "result": "pass",
+        "note": null
+      }
+    ],
+    "status": "resolved",
+    "resolved_commit": "f4d616c",
+    "escalated_at": null,
+    "escalation_reason": null,
+    "resolved_at": "2026-12-03T04:04:24Z"
   }
 ]

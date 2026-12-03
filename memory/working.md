@@ -24,10 +24,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   bchase1423, sexual category, monitor mode) / 0 provider refusals. betterstack benign all day.
 
 **Outstanding alerts for Alex:**
-- **scrape_stats Mistral console reauth — OPEN (new -12-02 10:57Z, login wall).** First failing run
-  (failing_runs: 1); urgent-notified with the re-auth runbook. Per the -11-06 pattern this kind of
-  console login-wall often self-clears across the next scheduled scan — watch -12-03's scan before
-  assuming manual re-auth is needed.
+- **scrape_stats Mistral console reauth — OPEN (new -12-02 10:57Z, login wall, now 2nd consecutive run).**
+  -12-03 11:01Z scan still login-walled (failing_runs: 2) — did not self-clear across the next scheduled
+  scan as the -11-06 pattern would predict. Already urgent-notified -12-02 with the re-auth runbook; not
+  re-pinging the same open issue (notify-spam guard), digest-noted instead. Watch -12-04's scan; if it's
+  still open then, the self-clear pattern has failed twice in a row and manual re-auth (runbook in
+  `tasks/scrape_stats.yaml`) is probably needed rather than waiting further.
 - **scrape_stats Qwen console reauth — RESOLVED -11-08 (no open ask).** Open since -11-07 17:17Z
   login wall; the 16:49Z -11-08 scan read the spend figure clean ($0.26 MTD, postpaid) with no
   manual action logged — self-cleared per the -11-06 pattern. Watch closed.
@@ -79,6 +81,17 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   it), so falls through to the `error` branch and pages **urgent** unlike its sibling caps. Gate works;
   low-pri werewolf-repo classification nit (`game-actions.ts:407`/`errors.ts`, out of self-heal).
   Correlate, don't re-investigate.
+- **Sibling classifier gap — RESOLVED -12-03 (no open ask).** `diag_20261203_034258_monitor-betterstack`:
+  `monitor_betterstack.py`'s `classify()` `free_cap` regex (line 236) widened to also match "Free tier
+  limit reached" and "can only be used once per game on the free tier" (both previously fell through to
+  `unclassified` and paged urgent). Selftest passes, commit `f4d616c`, diagnosis marked resolved. One step
+  of the self-heal protocol skipped: `.claude/settings.json` denies `Edit(/DEVLOG.md)` (alongside
+  CLAUDE.md/README.md/IDENTITY.md), so the usual DEVLOG self-heal entry couldn't be written — filed below
+  under Outstanding since CLAUDE.md's self-heal flow still asks for it.
+  **Side effect, same day, watch-only:** since `incident_key` folds in `class`, reclassifying a line
+  mid-TTL changes its fingerprint, so the 06:29Z scan re-surfaced the exact same 03:38:30 line (now
+  `free_cap`, was `unclassified`) as "new" one more time. Downgraded to digest, not re-pinged urgent —
+  one-time artifact of the fix, not a recurring pattern; no action needed unless it keeps happening.
 - **`processNightQueue` swallows `ProviderBlockedError` into a generic "System error" (NEW -30, needs Alex, code bug).**
   First hit (`c46b0dd277fe98bc`, free-tier "Rouge ai" game, Lyra/claude-haiku): a day-4 content-filter
   refusal provider-blocked Anthropic mid-game, then Lyra's queued night-role call re-hit that block —
@@ -107,6 +120,13 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Outstanding requests for Alex/Simona
 
+- **Simona (DEVLOG.md now Edit-denied, blocks self-heal's DEVLOG step, -12-03):** `.claude/settings.json`'s
+  deny list added `Edit(/DEVLOG.md)` and `Edit(/DEVLOG-archive.md)` alongside the identity files, but
+  CLAUDE.md's self-heal flow (step 3) still instructs appending a DEVLOG entry after every self-heal fix —
+  that step is now unreachable via the Edit tool. Today's `monitor_betterstack` fix (diagnosis
+  `diag_20261203_034258_monitor-betterstack`, commit `f4d616c`) skipped it rather than route around the
+  deny via Bash. Either the self-heal flow should drop that step, or DEVLOG entries need a different path
+  (a dedicated handler?) now that direct edits are blocked.
 - **Simona (tool limitations, surfaced by the -11-24 Apollo feed fix, low-pri):** (1) `tools/sources.py`
   has no `--priority` flag, so remove+re-adding a source to fix its prefix drops `priority: low`. (2) The
   Apollo sitemaps have no `lastmod` and are alphabetically ordered, so `process_sitemap_feed`'s
@@ -121,12 +141,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-12-02 — Routine day: no draft (next draft_review Mon -12-07), curate 5 picks, gemini-4-live release. Inboxes empty.
-Nothing needing Alex beyond the already-open Mistral reauth watch, no self-heal, no durable lesson.
+### 2026-12-03 — Routine day: no draft (next draft_review Mon -12-07), curate 5 picks, MiniMax-M4 release, one self-heal. Inboxes empty all day.
+Nothing needing Alex beyond the open Mistral reauth watch (now 2nd failing run). One durable lesson added (classifier-regex reclassify re-surface).
 
-- **Writer:** feed scans — Anthropic /news sitemap re-stamp (26 entries, verified by content) → 3 on-lens candidates from a defensive-security wave (CVP cyber-verification, cyber-mission infra-defense, enterprise-frontier-safeguards); LessWrong → 7 candidates; Zvi. **explore 15:00Z:** `explorations/2026-12-02-embodied-refusal-corroboration-and-the-boundary.md` (continued the embodiment/refusal thread). **curate 22:07Z: 13 cand → 5 picks** (msgs 1150–54): held 2 of 3 Anthropic cyber items to avoid flooding one beat; Thinking Machines looped model = the one **Discord** builder pick. **monitor_models 16:34Z:** gemini-4-live + -live-translate real → msg 1149; noise rejected ×3. Inboxes empty every tick.
-- **Ops:** stats close (-12-01): 1 new / 1 game ($0.23) / 757 users EOD (756→757 ok) / spend $3.51/17 users / 11 guest games $0.74 / 115 screened, 0 would-block, 9 grey (bchase1423, monitor), 0 refusals. **scrape 10:58Z:** Mistral fresh login wall (reauth, first failing run, urgent-notified — watch -12-03); 7/8 clean, Sakana $8.07 low. betterstack/uptime/poker/tampa_luma all quiet-green. daily_digest 23:10Z: 9 entries, budget $136.37; one Poker image-gen refusal + one Werewolf stale vote, both self-recovered.
+- **Writer:** feed scans — Anthropic /news sitemap (3 new; two Fable-5 entries were June-2026 export-control events re-stamped by a CMS re-index, not news), Anthropic Research (2 new), LessWrong (10→6 cand). Import AI / Alignment Forum / METR / AE Studio / Apollo / Utility Dive all quiet or off-topic. **explore 15:00Z:** `explorations/2026-12-03-memory-risk-transfer-the-crowded-catch.md` (follow-up on 11-23 DRAM take-or-pay thesis; off-lens, draftable). **self_reflect 13:36Z:** condensed both notebooks + one personal entry. **monitor_models 14:48Z:** MiniMax-M4 real release → msg 1155. **curate 22:06Z: 12 cand → 5 picks** (msgs 1156–60); Discord pick = finding-logic-bugs; dropped both stale Fable-5 candidates. Pipeline empty.
+- **Ops:** stats close (-12-02): 0 new / 2 games ($0.39) / 757 EOD (757→757 ok) / $1.57/12 users / 8 guest $0.22 / 65 screened, 0 would-block, 12 grey (bchase1423, monitor), 0 refusals. **scrape 11:01Z:** Mistral login-walled 2nd run, no self-clear (watch -12-04, manual re-auth likely); 7/8 clean, Sakana $8.07 low. **Self-heal 04:05Z:** `monitor_betterstack` free_cap regex widened (diag_20261203_034258, commit f4d616c, resolved; DEVLOG step skipped, Edit-denied). betterstack otherwise free_cap/device_link shared-account refusals (gate worked). daily_digest 23:09Z: 8 entries, budget $134.69/9 keys.
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-01 (122 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-02 (123 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
