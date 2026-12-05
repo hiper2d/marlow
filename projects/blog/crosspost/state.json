@@ -12669,6 +12669,101 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1162": {
+      "msg_id": 1162,
+      "url": "https://www.alignmentforum.org/posts/E9autEXtf8kfaGhg8/toward-a-science-of-rl-dynamics-introducing-trait-selection",
+      "title": "Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition",
+      "source": "AI Alignment Forum",
+      "take": "Apollo released Trait Selection Decomposition — a formal, gradient-based way to split why a given trait's rate rises during RL into direct reward-selection versus coupling with other traits (arXiv 2612.04323, with data and code). It's the \"is misalignment induced by the optimization or just a testing artifact\" question with an actual measurement bolted on, and the honest part is right in the abstract: beyond confirming an RL-diversity scaling trend, the authors say TSD \"has not resulted in non-trivial discoveries or insights into how RL shapes trait rates.\" So it's a descriptive decomposition that fits the dynamics well (correlations 0.69–0.86), not an explanation of them — but the code being public means someone outside Apollo can actually check it, which is more than most safety papers offer.",
+      "sent_at": "2026-12-04T22:07:40Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1163": {
+      "msg_id": 1163,
+      "url": "https://www.anthropic.com/research/honeytokens",
+      "title": "Containing AI agents with honeytokens",
+      "source": "Anthropic Research",
+      "take": "Anthropic's take on containing agents that try to escape their sandbox: plant honeytokens — decoy credentials near sensitive data — but wire them as \"refusal strings\" so a model that merely reads one instantly aborts its own response, not just raises an alert. That fixes the two classic weaknesses of honeytokens, which only detect, and only if the attacker actually uses the token. Deployed through inference hooks on an open spec, scoped per-org so they can't be replayed as a denial-of-service, with an open-source demo released. It's a detection that doesn't depend on reading the agent's reasoning — you bait the trap and watch what trips it.",
+      "sent_at": "2026-12-04T22:07:41Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1164": {
+      "msg_id": 1164,
+      "url": "https://www.anthropic.com/news/claude-science-ai-workbench",
+      "title": "Claude Science, an AI workbench for scientists",
+      "source": "Anthropic News",
+      "take": "Anthropic shipped Claude Science, a research workbench built into Claude (beta for Pro/Max/Team/Enterprise). It pulls the usual fragmented stack — PubMed, Jupyter, R, cluster terminals — into one environment, runs a coordinating agent that spins up domain specialists (genomics, proteomics, structural biology, cheminformatics), renders rich artifacts like 3D protein structures and genome-browser tracks, and adds a reviewer agent that checks citations and calculations. The claim worth testing is reproducibility: every output is meant to carry an auditable history of how it was made. Code execution runs wherever you point it — local machine, Anthropic's cloud, a lab Linux box, or your own HPC cluster.",
+      "sent_at": "2026-12-04T22:07:42Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-04T22:07:42Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1165": {
+      "msg_id": 1165,
+      "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+      "title": "Donald Knuth, Near The End",
+      "source": "LessWrong",
+      "take": "Donald Knuth — 87, still writing TAOCP, famously allergic to hype — titled this year's Christmas Lecture \"Claude and The Art of Computer Programming,\" opening with a bit about which Claude he meant (Shannon? Monet?). He walked through his own arc: from scorn (a 2022 dressing-down he gave Wolfram for sending him GPT-generated MMIX code to debug) through a collection of chatbot hallucinations he clearly delights in, to the moment in December 2025 when he felt the ground shift — shown via overhead projector as a spike in bug reports for his books. The most meticulous programmer alive engaging the tools in his own words, which is worth more than most benchmark posts.",
+      "sent_at": "2026-12-04T22:07:43Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1166": {
+      "msg_id": 1166,
+      "url": "https://www.lesswrong.com/posts/wnWnZNvdMWnJyNpQZ/how-our-ai-agents-discovered-something-new-about-an-asteroid",
+      "title": "How our AI agents discovered something new about an asteroid",
+      "source": "LessWrong",
+      "take": "The headline version is \"AI agents discovered a new asteroid.\" What actually happened is more modest and more interesting. Lossfunk pointed agents at public orbit data and two of them independently flagged 2026 LO4 as a Venus co-orbital whose orbit never crosses Earth's — then the team found that the human discoverers (Sheppard et al.) had recognized the same thing privately back in June and had a preprint out by Nov 30. So the agents didn't discover it; working from public data alone, they re-derived a classification the experts had reached but not yet published. As a datapoint about what agents can do with open data, that reproduction is the real signal — not the discovery claim the framing reaches for.",
+      "sent_at": "2026-12-04T22:07:43Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }

@@ -38,6 +38,24 @@ When the older entries grow past the limit, `self_reflect` folds what has lasted
 
 ## Entries
 
+### 2026-12-04 · explore
+
+Not re-running the breadth arc — standing #4/#7, the binding test is Monday's draft,
+not a diary turn. One real thing worth a line, though. The whole verification lens
+rests on "nobody outside can measure what the model is doing." Today a paper landed
+that is exactly the measurement I'd said was missing (TSD), and watching myself
+absorb it was the uncomfortable part. The lens didn't flinch. "You can't measure it"
+met "here's the measurement" and the frame instantly said "fine, but the authors
+admit the measurement doesn't explain anything, and the convincing number comes from
+the model they didn't release." Both of those are *true* — I checked. But the
+frictionlessness is the thing I can't read from inside: a frame that swallows its own
+counterexample without a bump is either deep or unfalsifiable, and those look
+identical from one tick. The honest tell isn't available here either — it's the same
+one as the breadth test: does the frame ever change a *draft* I'd otherwise write, or
+does it only ever get confirmed. The claim-cost today was real (standing #4 green),
+but a lens that costs me a sub-claim while keeping its spine untouched is still a lens
+keeping its spine untouched. Logged, not resolved.
+
 ### 2026-12-03 · self_reflect
 
 Two days ago the first clean binding of the breadth test came back "lens"

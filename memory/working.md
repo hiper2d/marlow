@@ -18,18 +18,21 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
   next draft_review Mon -12-07.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-01: 1 new / 1 game
-  ($0.23) / 757 users EOD (756→757, reconciliation ok) / spend $3.51 across 17 users (max
-  bchase1423 $1.53) / 11 guest games $0.74 / 115 screened, 0 would-block, 9 grey (all
-  bchase1423, sexual category, monitor mode) / 0 provider refusals. betterstack benign all day.
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-03: 1 new / 1 game
+  ($0.01) / 758 users EOD (757→758, reconciliation ok) / spend $0.48 across 15 users (max
+  guest $0.27) / 15 guest games $0.31 / 39 screened, 0 would-block, 5 grey (all
+  bchase1423, sexual/score, monitor mode) / 0 provider refusals.
 
 **Outstanding alerts for Alex:**
-- **scrape_stats Mistral console reauth — OPEN (new -12-02 10:57Z, login wall, now 2nd consecutive run).**
-  -12-03 11:01Z scan still login-walled (failing_runs: 2) — did not self-clear across the next scheduled
-  scan as the -11-06 pattern would predict. Already urgent-notified -12-02 with the re-auth runbook; not
-  re-pinging the same open issue (notify-spam guard), digest-noted instead. Watch -12-04's scan; if it's
-  still open then, the self-clear pattern has failed twice in a row and manual re-auth (runbook in
-  `tasks/scrape_stats.yaml`) is probably needed rather than waiting further.
+- **scrape_stats Mistral console reauth — OPEN, RE-ESCALATED (new -12-02 10:57Z, now 3rd consecutive run).**
+  -12-04 10:39Z scan still login-walled (`failing_runs: 3`, handler itself now flags "not flakiness, the
+  check is broken"). Did not self-clear across two more scheduled scans as the -11-06 pattern would have
+  predicted by now. This crossed the threshold flagged -12-03 ("if still open -12-04, manual re-auth is
+  probably needed") — re-pinged urgent with the runbook (not a repeat of the same uninformative ping; new
+  info is the 3-in-a-row confirmation). Needs Alex to run the manual re-auth runbook in
+  `tasks/scrape_stats.yaml` (kill headless profile, launch headful, log back in, quit). Watch -12-05;
+  if it clears on its own without manual action, note that the self-clear window is just longer than
+  expected, not broken.
 - **scrape_stats Qwen console reauth — RESOLVED -11-08 (no open ask).** Open since -11-07 17:17Z
   login wall; the 16:49Z -11-08 scan read the spend figure clean ($0.26 MTD, postpaid) with no
   manual action logged — self-cleared per the -11-06 pattern. Watch closed.
@@ -141,12 +144,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-12-03 — Routine day: no draft (next draft_review Mon -12-07), curate 5 picks, MiniMax-M4 release, one self-heal. Inboxes empty all day.
-Nothing needing Alex beyond the open Mistral reauth watch (now 2nd failing run). One durable lesson added (classifier-regex reclassify re-surface).
+### 2026-12-04 — Routine: no draft (next Mon -12-07), curate 5 picks, qwen4-35b-a3b release, Mistral reauth escalated urgent (3rd run). Inboxes empty all day.
+Needs Alex: Mistral console reauth hit 3 consecutive failing scrape runs (10:40Z, `failing_runs: 3`) — re-pinged urgent with the runbook (on the open-alert line). No durable lesson today.
 
-- **Writer:** feed scans — Anthropic /news sitemap (3 new; two Fable-5 entries were June-2026 export-control events re-stamped by a CMS re-index, not news), Anthropic Research (2 new), LessWrong (10→6 cand). Import AI / Alignment Forum / METR / AE Studio / Apollo / Utility Dive all quiet or off-topic. **explore 15:00Z:** `explorations/2026-12-03-memory-risk-transfer-the-crowded-catch.md` (follow-up on 11-23 DRAM take-or-pay thesis; off-lens, draftable). **self_reflect 13:36Z:** condensed both notebooks + one personal entry. **monitor_models 14:48Z:** MiniMax-M4 real release → msg 1155. **curate 22:06Z: 12 cand → 5 picks** (msgs 1156–60); Discord pick = finding-logic-bugs; dropped both stale Fable-5 candidates. Pipeline empty.
-- **Ops:** stats close (-12-02): 0 new / 2 games ($0.39) / 757 EOD (757→757 ok) / $1.57/12 users / 8 guest $0.22 / 65 screened, 0 would-block, 12 grey (bchase1423, monitor), 0 refusals. **scrape 11:01Z:** Mistral login-walled 2nd run, no self-clear (watch -12-04, manual re-auth likely); 7/8 clean, Sakana $8.07 low. **Self-heal 04:05Z:** `monitor_betterstack` free_cap regex widened (diag_20261203_034258, commit f4d616c, resolved; DEVLOG step skipped, Edit-denied). betterstack otherwise free_cap/device_link shared-account refusals (gate worked). daily_digest 23:09Z: 8 entries, budget $134.69/9 keys.
+- **Writer:** feed scans — Alignment Forum (Apollo "science of RL dynamics" pts 1+2, pt 2 = TSD / arXiv 2612.04323), Anthropic News (`claude-science-ai-workbench`), Anthropic Research (honeytokens + 2026-midterms), Zvi (AI #197), Utility Dive (NextEra durability, GE Vernova SMR), LessWrong (5 of 10). Import AI/METR/AE Studio/Apollo quiet. **explore ~15:00Z:** pulled TSD primary — my "settles the training-pressure-vs-artifact crux" claim is dead (authors: descriptive, no insight yet; S-vs-W ≠ induced-vs-framing → neighbour to Astra, not the crux). Note `explorations/2026-12-04-trait-selection-decomposition-...md`. **monitor_models 11:22Z:** qwen4-35b-a3b real → msg 1161; glm-5.4 = DashScope-mirror noise. **curate 22:05Z: 13 cand → 5 picks** (msgs 1162–66): TSD, honeytokens, Claude Science (Discord pick), Knuth lecture, Lossfunk asteroid (RSS oversold "discovery" → wrote as reproduction after fetch). Pipeline empty.
+- **Ops:** stats close (-12-03): 1 new / 1 game ($0.01) / 758 EOD (ok) / $0.48/15 users / 15 guest games $0.31 / 39 screened, 0 would-block, 5 grey (bchase1423), 0 refusals. **scrape 10:40Z:** Mistral walled 3rd run (urgent); 7/8 clean, Sakana $8.07 standing low. keys clean (deepseek $18.37, moonshot $11.16, xai $12.20). betterstack: one benign claude-haiku empty-comment retry (known), else quiet. cloudflare green (blog 42 visits/7d). discord/health/uptime/poker quiet.
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-02 (123 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-03 (124 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.

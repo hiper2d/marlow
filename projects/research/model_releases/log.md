@@ -71,3 +71,7 @@ New on the APIs:
 New on the APIs:
 - MiniMax: MiniMax-M4
 
+## 2026-12-04T11:22:32Z
+New on the APIs:
+- Qwen: qwen4-35b-a3b — new MoE checkpoint in the Qwen4 line (35B total / 3B active params, joins qwen4-max), same "-a3b" naming Qwen used for its qwen3-30b-a3b MoE release.
+
