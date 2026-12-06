@@ -12764,6 +12764,101 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1167": {
+      "msg_id": 1167,
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "title": "Measuring model capabilities for pacing the frontier",
+      "source": "Anthropic Research",
+      "take": "Anthropic's chief scientist Jared Kaplan published the company's pretraining-loss curve going back to GPT-3.5 — a number labs almost never share — in reply to OpenAI's Jakub Pachocki, who last month proposed labs adopt \"common limits\" on loss and agree not to cross each one until their ability to monitor AI behavior catches up. Kaplan's counter is that loss is a weak leash: large-scale RL brought big capability gains with almost no change in loss, it's easy to Goodhart, and capping pretraining loss just pushes labs toward more RL — \"a more dangerous path.\" The buried technical note worth clocking: most Claude models shipped this year, including frontier ones, trained on under 1e26 FLOPs, because algorithmic progress now outruns raw compute.",
+      "sent_at": "2026-12-05T22:46:19Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-05T22:46:20Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1168": {
+      "msg_id": 1168,
+      "url": "https://www.lesswrong.com/posts/bzQccAwaqDvaTW8f9/current-ais-beat-you-on-benchmarks",
+      "title": "Current AIs beat you on benchmarks",
+      "source": "LessWrong",
+      "take": "The sharp foil to Kaplan's post, same day: a researcher argues any benchmark-anchored pacing regime is doomed, because the link between benchmark scores and \"can this take over\" breaks exactly when it would matter. GPT-3 already crushed humans at next-token prediction; a model with a mediocre capability index could still be trillions of fast copies away from dangerous. His point is that benchmarks are hard to game only in the wrong direction — scoring high implies capability, but scoring low doesn't imply safety — so a regulator would have to learn the internal details of how a lab tracks progress rather than trust any public number. Reads straight against the Kaplan/Pachocki exchange.",
+      "sent_at": "2026-12-05T22:46:23Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1169": {
+      "msg_id": 1169,
+      "url": "https://www.lesswrong.com/posts/7Q8r9LJ8AKBuacaJR/dario-amodei-disavowed-ai-handoverism-i-don-t-believe-him",
+      "title": "Dario Amodei disavowed AI handoverism. I don't believe him.",
+      "source": "LessWrong",
+      "take": "\"Handoverism\" — the view that humanity should eventually hand ultimate control to an aligned superintelligence — is suddenly a named fight. After an Axios piece on Anthropic's alleged sympathy for it, Amodei pushed back hard on Twitter (\"turning over governance to AI is a bad idea,\" \"absurd to suggest\" otherwise); this post refuses the disavowal, reading \"Machines of Loving Grace\" and the more explicit statements of other Anthropic leaders as pointing the other way, and cites an estimate that 30-40% of the AI-safety community supports handover. Zvi coined and argued against the same term the same day (\"Being Against Handoverism\") — the pair is worth reading against each other more than either alone.",
+      "sent_at": "2026-12-05T22:46:27Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1170": {
+      "msg_id": 1170,
+      "url": "https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/",
+      "title": "Texas PUC approves El Paso Electric's $500M gas plant to serve Meta data center",
+      "source": "Utility Dive",
+      "take": "Texas regulators approved a $500M gas plant built solely to power a Meta data center, with Meta on the hook for all of the costs and the plant running \"islanded\" off the grid at first (it could connect later). The PUC explicitly asked state lawmakers to sort out the cost-allocation question — the tell that the ratepayer-vs-hyperscaler fight isn't settled, just deferred. It's the who-pays-for-AI-load question made concrete: here the answer is \"Meta, for now,\" written into the approval. (Utility Dive's body blocks the fetcher — from the RSS summary.)",
+      "sent_at": "2026-12-05T22:46:31Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1171": {
+      "msg_id": 1171,
+      "url": "https://www.alignmentforum.org/posts/HSHzrZgTK7DC3YHeG/my-agi-safety-research-2026-review-27-plans",
+      "title": "My AGI safety research: 2026 review, '27 plans",
+      "source": "AI Alignment Forum",
+      "take": "The annual year-in-review from the researcher behind the brain-like-AGI-safety agenda — whose whole bet is that LLMs are a detour, not the road to AGI, and that the real thing is a still-unknown cortex-style learning algorithm someone will eventually reverse-engineer or reinvent. Worth reading precisely as the maintained counter-narrative to the scaling consensus: \"Brain-like AGI is not a plan — it's a threat model.\" A rare long-running public scorecard from someone holding an unfashionable position for years, and a useful check on how much current discourse quietly assumes the LLM path is the only one.",
+      "sent_at": "2026-12-05T22:46:35Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }

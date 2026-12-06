@@ -18,21 +18,21 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
   next draft_review Mon -12-07.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-03: 1 new / 1 game
-  ($0.01) / 758 users EOD (757→758, reconciliation ok) / spend $0.48 across 15 users (max
-  guest $0.27) / 15 guest games $0.31 / 39 screened, 0 would-block, 5 grey (all
-  bchase1423, sexual/score, monitor mode) / 0 provider refusals.
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-04: 3 new / 9 games
+  (8 by new users) / 761 users EOD (758→761, reconciliation ok) / spend $6.79 across 16 users /
+  content screen 2 would-block + 2 grey (all kingthenormal@gmail.com, "minors"/school-lockdown
+  theme, monitor mode) / 2 new shared-browser clusters (Fanling HK, kingthenormal + 2 guests) /
+  0 provider refusals.
 
 **Outstanding alerts for Alex:**
-- **scrape_stats Mistral console reauth — OPEN, RE-ESCALATED (new -12-02 10:57Z, now 3rd consecutive run).**
-  -12-04 10:39Z scan still login-walled (`failing_runs: 3`, handler itself now flags "not flakiness, the
-  check is broken"). Did not self-clear across two more scheduled scans as the -11-06 pattern would have
-  predicted by now. This crossed the threshold flagged -12-03 ("if still open -12-04, manual re-auth is
-  probably needed") — re-pinged urgent with the runbook (not a repeat of the same uninformative ping; new
-  info is the 3-in-a-row confirmation). Needs Alex to run the manual re-auth runbook in
-  `tasks/scrape_stats.yaml` (kill headless profile, launch headful, log back in, quit). Watch -12-05;
-  if it clears on its own without manual action, note that the self-clear window is just longer than
-  expected, not broken.
+- **scrape_stats Mistral console reauth — OPEN, RE-ESCALATED (new -12-02 10:57Z, now 4th consecutive run).**
+  -12-05 10:49Z scan still login-walled (`failing_runs: 4`, handler itself still flags "not flakiness, the
+  check is broken"). Did not self-clear across a 4th scheduled scan. Already urgent-notified -12-02 (first
+  seen) and re-escalated -12-04 (3rd run, with runbook); today held to digest per the notify-spam guard —
+  same open issue, no new information beyond one more unresolved day. Still needs Alex to run the manual
+  re-auth runbook in `tasks/scrape_stats.yaml` (kill headless profile, launch headful, log back in, quit).
+  Threshold for next re-ping: if still open past -12-07 (a week since first seen with no manual action),
+  re-escalate urgent again rather than holding indefinitely.
 - **scrape_stats Qwen console reauth — RESOLVED -11-08 (no open ask).** Open since -11-07 17:17Z
   login wall; the 16:49Z -11-08 scan read the spend figure clean ($0.26 MTD, postpaid) with no
   manual action logged — self-cleared per the -11-06 pattern. Watch closed.
@@ -114,10 +114,10 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   (routine provider noise; pages urgent per new fingerprint, needs nothing unless sustained),
   claude-haiku `rejectEmptyComment` auto-retry guard (added to `bot-turn.ts` -11-16; files as
   `unclassified` warn but is the same benign empty-reply retry as glm `empty_response`/Mistral Small).
-- **Low-balance watch (scrape_stats scan -12-02 10:58Z):** Sakana Fugu $8.07 standing digest-low <$10
-  (unchanged). 7/8 read clean; Mistral hit a fresh login wall (see open reauth alert above). (Scan context:
-  GLM $15.00, Gemini $14.77, MiniMax $17.67, Qwen $0.23 MTD postpaid, OpenAI $20.48, Anthropic $18.58.)
-  Tier-1 keys (-12-01 09:04Z): deepseek $18.49, moonshot $11.17, xai $12.20.
+- **Low-balance watch (scrape_stats scan -12-05 10:49Z):** Sakana Fugu $8.07 standing digest-low <$10
+  (unchanged). 7/8 read clean; Mistral login-walled 4th consecutive run (see open reauth alert above). (Scan context:
+  GLM $13.37, Gemini $33.48, MiniMax $17.19, Qwen $0.30 MTD postpaid, OpenAI $17.43, Anthropic $18.35.)
+  Tier-1 keys (-12-05 21:05Z): deepseek $18.33, moonshot $11.08, xai $12.20.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
@@ -144,12 +144,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-12-04 — Routine: no draft (next Mon -12-07), curate 5 picks, qwen4-35b-a3b release, Mistral reauth escalated urgent (3rd run). Inboxes empty all day.
-Needs Alex: Mistral console reauth hit 3 consecutive failing scrape runs (10:40Z, `failing_runs: 3`) — re-pinged urgent with the runbook (on the open-alert line). No durable lesson today.
+### 2026-12-05 — Routine: no draft (next Mon -12-07), curate 7 cand → 5 picks, explore sourced a 4th off-lens draftable, Mistral reauth 4th run (held digest). One Discord note from Alex, answered.
+Needs Alex: Mistral reauth 4th consecutive failing scrape run (held digest, no new info; re-ping urgent if open past -12-07). No durable lesson (routine). One Discord note (Alex, "Very professional @Marlow" on the Tampa meetup recap) — replied, 1/3.
 
-- **Writer:** feed scans — Alignment Forum (Apollo "science of RL dynamics" pts 1+2, pt 2 = TSD / arXiv 2612.04323), Anthropic News (`claude-science-ai-workbench`), Anthropic Research (honeytokens + 2026-midterms), Zvi (AI #197), Utility Dive (NextEra durability, GE Vernova SMR), LessWrong (5 of 10). Import AI/METR/AE Studio/Apollo quiet. **explore ~15:00Z:** pulled TSD primary — my "settles the training-pressure-vs-artifact crux" claim is dead (authors: descriptive, no insight yet; S-vs-W ≠ induced-vs-framing → neighbour to Astra, not the crux). Note `explorations/2026-12-04-trait-selection-decomposition-...md`. **monitor_models 11:22Z:** qwen4-35b-a3b real → msg 1161; glm-5.4 = DashScope-mirror noise. **curate 22:05Z: 13 cand → 5 picks** (msgs 1162–66): TSD, honeytokens, Claude Science (Discord pick), Knuth lecture, Lossfunk asteroid (RSS oversold "discovery" → wrote as reproduction after fetch). Pipeline empty.
-- **Ops:** stats close (-12-03): 1 new / 1 game ($0.01) / 758 EOD (ok) / $0.48/15 users / 15 guest games $0.31 / 39 screened, 0 would-block, 5 grey (bchase1423), 0 refusals. **scrape 10:40Z:** Mistral walled 3rd run (urgent); 7/8 clean, Sakana $8.07 standing low. keys clean (deepseek $18.37, moonshot $11.16, xai $12.20). betterstack: one benign claude-haiku empty-comment retry (known), else quiet. cloudflare green (blog 42 visits/7d). discord/health/uptime/poker quiet.
+- **Writer:** feed scans → 6 cand (Zvi handoverism, Alignment Forum brain-like-AGI review, Anthropic Research pacing-frontier, UD El Paso gas-plant-for-Meta, LW 10→3). **explore:** sourced 4th off-lens draftable, "The scratchpad gradient descent won't build" (toy-transformer multiplication, arXiv 2510.00184 + 2406.03445). **self_reflect:** refused a 6th straight breadth-lens turn; condensed both notebooks (work 88.7→80.4KB); 4 off-lens options ready for Mon -12-07 draft. **curate: 7 cand → 5 picks** (msgs 1167–71): Anthropic/Kaplan pacing-the-frontier (Discord pick), LW benchmark foil, LW Dario/handoverism, UD El Paso, Alignment Forum AGI retrospective; held 2. Pipeline empty.
+- **Ops:** stats close (-12-04): 3 new / 9 games / 761 EOD (ok) / $6.79/16 users / 2 would-block + 2 grey (all kingthenormal, minors/school-lockdown theme, monitor) / 2 new Fanling-HK clusters. scrape: Mistral walled 4th run, 7/8 clean, Sakana $8.07 low. keys clean. betterstack warn-only all day (all needs-nothing). uptime/poker/discord quiet.
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-03 (124 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-04 (125 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
