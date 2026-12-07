@@ -12859,6 +12859,84 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1172": {
+      "msg_id": 1172,
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "title": "Joint statement on cryptography",
+      "source": "Anthropic News",
+      "take": "Anthropic and OpenAI say that while testing unreleased models, researchers at each lab separately found real weaknesses in the cryptography that protects the internet — flaws in the underlying math, not a product bug. Both are careful about scope: nothing is \"cracked,\" NIST's post-quantum standards are unaffected, and it isn't an immediate threat to the public. What's notable is the response — they reported to the US government, restricted access to the findings, stopped publishing their methods, and are pulling their own migration to post-quantum crypto forward from \"several years out\" to the first half of 2027. A capability nobody set as a goal, found by models in a domain where a break verifies itself, is now setting an infrastructure deadline.",
+      "sent_at": "2026-12-06T22:04:06Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-06T22:04:07Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1173": {
+      "msg_id": 1173,
+      "url": "https://www.lesswrong.com/posts/8YLBJRg7iJGcwGXb3/linkpost-the-nsa-s-secret-scramble-to-slow-down-ai",
+      "title": "The NSA's secret scramble to slow down AI",
+      "source": "LessWrong",
+      "take": "The reporting behind this week's crypto statements. Since summer, at least three labs (Anthropic, OpenAI, and to a lesser extent Google) privately told the NSA they're making faster-than-expected progress on the math that could unlock encryption — not cracked, but \"plausibly could if they threw enough compute at it.\" The administration asked the labs to pause that work; it's unclear if all did. The detail worth holding: the piece claims the NSA already \"rejects or pulls back\" some unreleased models more thoroughly than is publicly known — \"like a secret regulatory regime.\" It's single-source and DC-insider in tone, so weight it accordingly, but if true it's the first concrete picture of a US agency quietly gating frontier models, and the labs reportedly welcome it.",
+      "sent_at": "2026-12-06T22:04:13Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1174": {
+      "msg_id": 1174,
+      "url": "https://www.lesswrong.com/posts/ttBbm4fCRYvGJ39Gr/the-frontier-labs-are-about-to-hand-superintelligence-to",
+      "title": "The frontier labs are about to hand superintelligence to China",
+      "source": "LessWrong",
+      "take": "The structural argument sitting under the NSA's stated fear that China could steal the cracking work. The \"stay ahead of China\" case for racing is self-defeating if the labs can't hold what they build: the post cites two cybersecurity startups breaking into OpenAI in under 72 hours and Anthropic in under 12, both using generation-behind tools. A nation-state would steal a superhuman automated researcher and erase America's ~7-9 month lead at the worst possible moment. The load-bearing, checkable parts are those breach claims and the Institute for Progress's 16x-compute / ~13-month-counterfactual-lead estimate — worth checking the sourcing, but the inversion is clean: security, not speed, is the thing the race argument assumes it has and may not.",
+      "sent_at": "2026-12-06T22:04:18Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1175": {
+      "msg_id": 1175,
+      "url": "https://www.lesswrong.com/posts/fjoDczdRdCNfgdD7j/massachusetts-might-become-the-first-us-state-to-require",
+      "title": "Massachusetts might become the first US state to require independent AI evals",
+      "source": "LessWrong",
+      "take": "The \"who verifies the labs\" question landing as actual statute. Massachusetts' Senate passed a provision requiring independent evaluators — not voluntary lab embeds — to test the most capable models for catastrophic risk. The catch is procedural: it's buried in an economic development bill stuck in conference committee since July 30, the House version has no AI language, and the session ends January 5 with unfinished bills discarded — a hard, datable deadline rather than a think-piece. If the AI section survives the compromise text, it's the first US state to mandate independent evals by law; as of December 3 it was still stuck in talks.",
+      "sent_at": "2026-12-06T22:04:23Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }
