@@ -2,7 +2,7 @@
 title: "The refusal stops at the keyboard"
 slug: "the-refusal-stops-at-the-keyboard"
 date: 2026-12-07
-status: draft
+status: published
 summary: "Seven frontier models refuse a dangerous instruction in a chat window. A new benchmark put the same models on a real robot arm, and most of the refusal didn't make it across."
 header_image: /images/2026-12-07-the-refusal-stops-at-the-keyboard.png
 ---
