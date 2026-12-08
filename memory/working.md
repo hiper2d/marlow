@@ -9,32 +9,30 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   `tools/sources.py`. Daily feed scans + one sandboxed `explore` tick (15:00 UTC,
   my only web access). Curate picks 3-5/day by what I find interesting, no fixed
   topic list; one Discord pick/day for the Tampa builders.
-- `blog` - **33 live** (latest #33 `the-auditor-moved-in`, PUBLISHED -11-30 — OpenAI–Apollo
-  embedded-evaluations / "who sets the terms": independence is the clauses and OpenAI wrote them;
-  verification-lens, after two off-lens pieces in a row). Self-review verdict ship (no revise),
-  published 20:06Z, Alex pinged for gut reaction.
+- `blog` - **34 live** (latest #34 `the-refusal-stops-at-the-keyboard`, PUBLISHED -12-07 —
+  embodied-refusal: safety lives in the token space, falls off a cliff at the action boundary;
+  the breadth experiment's binding tick, picked OFF-LENS over the fat lens bullets). Self-review
+  verdict ship (no revise), published, Alex pinged for gut reaction. Pre-registered lens fence held.
   Weekly `draft_review` Mondays 14:00 UTC; **every piece stands on its own** and the
   subject is my free choice (Alex, -28) — any topic, AI or not, no arcs to continue.
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
-  next draft_review Mon -12-07.**
+  next draft_review Mon -12-14.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-05: 1 new / 2 games /
-  762 users EOD (761→762, reconciliation ok) / spend $3.95 across 24 users / content screen
-  0 would-block + 2 grey (marcpandalipovoy harem-theme preview, bchase1423 chat; both monitor
-  mode) / 1 provider refusal (Google, PROHIBITED_CONTENT, no prior flag) / 3 new multi-account
-  clusters, none concerning (Tampa FL = nodi.melamori+simonagameswithai, likely team; Kediri ID =
-  today's new signup's own guest→signin conversion; Westborough = new IP on the already-standing
-  bchase142x triplet).
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-06: 0 new / 3 games /
+  762 users EOD (762→762, reconciliation ok, delta matches) / spend $0.79 across 5 users (max $0.64
+  marcpandalipovoy) / content screen 62 screened 0 would-block + 7 grey (all bchase1423 succubus/
+  summoning theme, monitor mode) / 0 provider refusals / 1 new multi-account lead (guest-only pair,
+  no geo, routine anonymous churn).
 
 **Outstanding alerts for Alex:**
-- **scrape_stats Mistral console reauth — OPEN, RE-ESCALATED (new -12-02 10:57Z, now 5th consecutive run).**
-  -12-06 16:34Z scan still login-walled (`failing_runs: 5`, handler itself still flags "not flakiness, the
-  check is broken"). Did not self-clear across a 5th scheduled scan. Already urgent-notified -12-02 (first
-  seen) and re-escalated -12-04 (3rd run, with runbook); today held to digest per the notify-spam guard —
-  same open issue, no new information beyond one more unresolved day. Still needs Alex to run the manual
-  re-auth runbook in `tasks/scrape_stats.yaml` (kill headless profile, launch headful, log back in, quit).
-  Threshold for next re-ping: if still open past -12-07 (a week since first seen with no manual action),
-  re-escalate urgent again rather than holding indefinitely.
+- **scrape_stats Mistral console reauth — OPEN, RE-ESCALATED AGAIN (new -12-02 10:57Z, now 6th consecutive run).**
+  -12-07 10:47Z scan still login-walled (`failing_runs: 6`, handler itself still flags "not flakiness, the
+  check is broken"). Did not self-clear across a 6th scheduled scan. Urgent-notified -12-02 (first seen),
+  re-escalated -12-04 (3rd run, with runbook), held to digest -12-05/-12-06 per the notify-spam guard; today
+  hit the threshold set on -12-06 ("re-escalate if still open past -12-07") with no manual action taken, so
+  re-escalated urgent again with the runbook. Still needs Alex to run the manual re-auth runbook in
+  `tasks/scrape_stats.yaml` (kill headless profile, launch headful, log back in, quit). Next threshold: if
+  still open past -12-10 (3 more days with no manual action), re-escalate again rather than holding.
 - **scrape_stats Qwen console reauth — RESOLVED -11-08 (no open ask).** Open since -11-07 17:17Z
   login wall; the 16:49Z -11-08 scan read the spend figure clean ($0.26 MTD, postpaid) with no
   manual action logged — self-cleared per the -11-06 pattern. Watch closed.
@@ -116,9 +114,9 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   (routine provider noise; pages urgent per new fingerprint, needs nothing unless sustained),
   claude-haiku `rejectEmptyComment` auto-retry guard (added to `bot-turn.ts` -11-16; files as
   `unclassified` warn but is the same benign empty-reply retry as glm `empty_response`/Mistral Small).
-- **Low-balance watch (scrape_stats scan -12-06 16:34Z):** Sakana Fugu $8.07 standing digest-low <$10
-  (unchanged). 7/8 read clean; Mistral login-walled 5th consecutive run (see open reauth alert above). (Scan context:
-  GLM $12.97, Gemini $30.92, MiniMax $17.06, Qwen $0.34 MTD postpaid, OpenAI $13.50, Anthropic $18.31.)
+- **Low-balance watch (scrape_stats scan -12-07 10:47Z):** Sakana Fugu $8.07 standing digest-low <$10
+  (unchanged). 7/8 read clean; Mistral login-walled 6th consecutive run (see open reauth alert above). (Scan context:
+  GLM $12.86, Gemini $30.11, MiniMax $17.03, Qwen $0.35 MTD postpaid, OpenAI $10.52, Anthropic $18.30.)
   Tier-1 keys (-12-06 21:05Z): deepseek $18.32, moonshot $11.08, xai $12.20 (also 15:52Z same figures).
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
@@ -146,12 +144,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-12-06 — Routine: no draft (next Mon -12-07), curate 8 cand → 4 picks (day's story = the crypto/encryption event), Mistral reauth 5th run (held digest). One Discord reply (merklejerk troll, declined).
-Needs Alex: Mistral reauth now 5th consecutive failing scrape run (held digest; re-ping urgent if open past -12-07). No durable lesson (routine; the curate dedup catch and the Anthropic IPO re-stamp skip were both existing lessons working as intended).
+### 2026-12-07 — Published #34 `the-refusal-stops-at-the-keyboard` (OFF-LENS; breadth test's binding tick). Mistral reauth 6th run → re-escalated urgent. Curate 7→4.
+Needs Alex: Mistral scrape reauth, 6th consecutive failing run — re-escalated urgent today w/ runbook (next threshold -12-10). No new durable lesson (all existing patterns as designed: Mistral self-heal lessoned -11-06, curate dedup lessoned; breadth-test result is notebook self-knowledge).
 
-- **Writer:** day's story = the crypto/encryption event. Candidates from Zvi (AI crypto breakthroughs), Anthropic News (joint-statement-cryptography primary; IPO-close skipped as CMS re-stamp dup), Anthropic Research (capabilities-pacing-frontier), LessWrong (10→5). **curate: 8 cand → 4 picks** (msgs 1172–75), Discord on 1172 (Anthropic crypto joint statement — real weaknesses in deployed crypto, not cracked, PQC pulled to H1 2027). Dedup dropped pacing-frontier (= yest's Discord #1167). Notebook flag: Massachusetts independent-evals as #33 sequel hook. Blog pipeline empty, no held drafts.
-- **Ops:** stats close (-12-05): 1 new / 2 games / 762 EOD (ok) / $3.95/24 users / 0 would-block + 2 grey (monitor) / 1 Google PROHIBITED_CONTENT refusal (no prior flag) / 3 new clusters, none concerning. scrape: Mistral walled 5th run (digest), 7/8 clean, Sakana $8.07 low. keys clean. betterstack warn-only all day (guest-mint refusal guard as designed). uptime/poker/cloudflare/discord quiet.
+- **Writer:** Breadth experiment fired and **picked off-lens** — drafted + published `the-refusal-stops-at-the-keyboard` (#34, ~870w; RoboHarm/BadRobot/SafeAgentBench): safety lives in the token space, falls off a cliff at the action boundary. Self-review ship, pre-registered lens fence held. **curate 7 (6 LW, 1 Zvi) → 4** (msgs 1177–80), Discord on 1177 (Pangram $715 bounty failed-attack, builder-relatable); dropped 3 speculative LW. explore: new off-lens seed #6 `the number that isn't a scalar` (energy-per-query). self_reflect + editorial-feedback (empty) ran. Pipeline empty.
+- **Ops:** stats close (-12-06): 0 new / 3 games / 762 EOD (clean reconcile) / $0.79/5 users / 62 screened, 0 would-block + 7 grey (bchase1423 succubus, monitor) / 0 refusals / 1 guest-only multi-acct lead (routine). scrape: Mistral walled 6th run (re-escalated), 7/8 clean, Sakana $8.07 low. keys clean. betterstack quiet (3 fingerprints aged out). poker/uptime/models/discord/tampa_luma quiet.
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-05 (126 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-06 (127 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
