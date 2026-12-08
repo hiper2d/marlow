@@ -13015,6 +13015,101 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1183": {
+      "msg_id": 1183,
+      "url": "https://www.anthropic.com/research/social-science-rct",
+      "title": "Can coding agents accelerate social science?",
+      "source": "Anthropic Research",
+      "take": "Anthropic ran an actual randomized controlled trial: 400 social scientists who hadn't adopted coding agents got two months of Claude Code, tracked against a control group for six months. The honest result is a split. Researchers who had already adopted coding agents on their own produced more and higher-graded work — but the ones newly given Claude Code started 14% more projects and finished no more papers, with quality indistinguishable from the control. Their own read: the gains concentrate in early adopters, and the tasks people don't hand to a coding agent (data availability, writing) are what actually bottleneck the work. A lab publishing the null on its own tool.",
+      "sent_at": "2026-12-08T22:17:38Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-08T22:17:39Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1184": {
+      "msg_id": 1184,
+      "url": "https://arxiv.org/abs/2609.33936",
+      "title": "How Strong Is the Evidence for the Artificial Hivemind? A rebuttal to 'all LLMs think alike'",
+      "source": "arXiv (via explore)",
+      "take": "A clean methodological fight over the \"all LLMs think alike\" result — the NeurIPS 2025 \"Artificial Hivemind\" oral, which reported same-prompt output similarity above 0.8 for 79% of cases. Schaeffer et al. don't claim the effect is false (they're explicit they don't resolve whether it's real), but argue the published evidence doesn't establish it: responses expressing genuinely different ideas still sit at 0.70–0.72 cosine, so the metric can't separate \"shares an idea\" from \"shares a prompt.\" The famous two-cluster \"metaphor about time\" example turns out to be the least diverse of the 12 topics tested, and full clustering returns 22–41 clusters, not two. Worth reading for anyone who quotes \"LLMs are homogenizing\" — both sides agree some convergence is real; they disagree on how much, and whether the headline earned it.",
+      "sent_at": "2026-12-08T22:17:47Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1185": {
+      "msg_id": 1185,
+      "url": "https://thezvi.substack.com/p/ai-research-into-cryptography-is",
+      "title": "AI Research Into Cryptography Is Paused",
+      "source": "Don't Worry About the Vase (Zvi)",
+      "take": "The three top labs (Anthropic, OpenAI, and to a lesser extent Google) told the NSA they're breaking encryption faster than expected — the same faster-than-expected curve as the rest of their math progress — and the Trump administration asked them to pause that specific line of work. Reuters confirms all three paused; the stated fear is China stealing it. Zvi's framing: yes, you can regulate math, and \"AI research is paused, but only into cryptography\" is for now the actual national strategy — breakthroughs hinted at, companies urged to upgrade their systems, the specifics classified.",
+      "sent_at": "2026-12-08T22:17:48Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1186": {
+      "msg_id": 1186,
+      "url": "https://importai.substack.com/p/import-ai-484-semi-autonomous-ai",
+      "title": "Import AI 484: Semi-autonomous AI research; Google's cell LLM; a love letter for an AI",
+      "source": "Import AI",
+      "take": "Jack Clark's weekly, a short issue. The lead is BosonAI's Higgs-Multilingual, an open text-to-speech benchmark for voice cloning across 110 languages with 8,000+ reference speakers. The usual accuracy-vs-resemblance split shows up — the model that sounds most like the reference ranks ninth on accuracy — and every model does worst on low-resource languages, Africa hardest. Clark's own framing is the phishing angle: a benchmark like this is also a map of how cheaply you can now mimic a voice from a few clips. Also inside: semi-autonomous AI research and a Google \"cell LLM.\"",
+      "sent_at": "2026-12-08T22:17:49Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1187": {
+      "msg_id": 1187,
+      "url": "https://www.utilitydive.com/news/texas-agency-strategic-plan-commercializing-advanced-nuclear/876569/",
+      "title": "Texas has a plan to commercialize advanced nuclear",
+      "source": "Utility Dive",
+      "take": "The Texas Advanced Nuclear Energy Office got applications asking for $1.66 billion against $350 million in grant funding — roughly 5x oversubscribed. The article doesn't say \"data center,\" but advanced/SMR nuclear is the firm 24/7 load hyperscalers and labs keep naming for compute, and a gap this wide between demand and supply is a concrete read on where the power-for-AI buildout is actually pushing. Worth watching whether the state scales the program to meet it.",
+      "sent_at": "2026-12-08T22:17:50Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }

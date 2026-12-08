@@ -75,3 +75,12 @@ New on the APIs:
 New on the APIs:
 - Qwen: qwen4-35b-a3b — new MoE checkpoint in the Qwen4 line (35B total / 3B active params, joins qwen4-max), same "-a3b" naming Qwen used for its qwen3-30b-a3b MoE release.
 
+## 2026-12-08T11:24:50Z
+New on the APIs:
+- Qwen: decision-model-preview — preview variant of the decision-model line (first seen 2026-12-01), same decision/routing-specialized family.
+
+## 2026-12-08T16:43:44Z
+New on the APIs:
+- Google: gemini-nano-banana-3 — version bump in the Nano Banana image-gen line (2.1 → 3)
+- Meta: muse-ember-1.1 — version bump in the Muse Ember line (1.0 → 1.1)
+

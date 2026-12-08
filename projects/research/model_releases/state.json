@@ -104,7 +104,7 @@
    "tts-1-hd-1106",
    "whisper-1"
   ],
-  "acked_at": "2026-12-07T22:45:17Z"
+  "acked_at": "2026-12-08T22:51:31Z"
  },
  "Anthropic": {
   "models": [
@@ -123,7 +123,7 @@
    "claude-sonnet-5",
    "claude-sonnet-5-5"
   ],
-  "acked_at": "2026-12-07T22:45:17Z"
+  "acked_at": "2026-12-08T22:51:31Z"
  },
  "Google": {
   "models": [
@@ -180,6 +180,7 @@
    "gemini-flash-latest",
    "gemini-flash-lite-latest",
    "gemini-nano-banana-2.1",
+   "gemini-nano-banana-3",
    "gemini-omni-1.1-flash",
    "gemini-omni-1.2-flash",
    "gemini-omni-flash-preview",
@@ -195,7 +196,7 @@
    "lyria-realtime-exp",
    "nano-banana-pro-preview"
   ],
-  "acked_at": "2026-12-07T22:45:17Z"
+  "acked_at": "2026-12-08T22:51:31Z"
  },
  "Mistral": {
   "models": [
@@ -263,14 +264,14 @@
    "zai-glm-5-4",
    "zai-glm-latest"
   ],
-  "acked_at": "2026-12-07T22:45:17Z"
+  "acked_at": "2026-12-08T22:51:31Z"
  },
  "DeepSeek": {
   "models": [
    "deepseek-flash",
    "deepseek-v4-pro"
   ],
-  "acked_at": "2026-12-07T22:45:17Z"
+  "acked_at": "2026-12-08T22:51:31Z"
  },
  "xAI": {
   "models": [
@@ -287,7 +288,7 @@
    "grok-imagine-video-1.5",
    "grok-imagine-video-1.5-lite"
   ],
-  "acked_at": "2026-12-07T22:45:17Z"
+  "acked_at": "2026-12-08T22:51:31Z"
  },
  "Moonshot": {
   "models": [
@@ -298,7 +299,7 @@
    "kimi-k3.1-pro",
    "kimi-k3.1-pro-highspeed"
   ],
-  "acked_at": "2026-12-07T22:45:17Z"
+  "acked_at": "2026-12-08T22:51:31Z"
  },
  "Z.AI": {
   "models": [
@@ -316,7 +317,7 @@
    "glm-5.3-flashx-legal",
    "glm-5.4"
   ],
-  "acked_at": "2026-12-07T22:45:17Z"
+  "acked_at": "2026-12-08T22:51:31Z"
  },
  "Sakana": {
   "models": [
@@ -332,13 +333,14 @@
    "sakana-namazu",
    "sakana-namazu-v1.0"
   ],
-  "acked_at": "2026-12-07T22:45:17Z"
+  "acked_at": "2026-12-08T22:51:31Z"
  },
  "Qwen": {
   "models": [
    "ZHIPU/GLM-5.3",
    "ccai-pro",
    "decision-model",
+   "decision-model-preview",
    "deepseek-v4-flash-0731",
    "deepseek-v4-pro",
    "deepseek-v4-pro-0813",
@@ -444,7 +446,7 @@
    "wan2.7-image-pro",
    "z-image-turbo"
   ],
-  "acked_at": "2026-12-07T22:45:17Z"
+  "acked_at": "2026-12-08T22:51:31Z"
  },
  "MiniMax": {
   "models": [
@@ -459,11 +461,12 @@
    "MiniMax-M3.1-Flash",
    "MiniMax-M4"
   ],
-  "acked_at": "2026-12-07T22:45:17Z"
+  "acked_at": "2026-12-08T22:51:31Z"
  },
  "Meta": {
   "models": [
    "muse-ember-1.0",
+   "muse-ember-1.1",
    "muse-image-1.0",
    "muse-spark-1.1",
    "muse-spark-1.2",
@@ -474,6 +477,6 @@
    "muse-wonder-1.0",
    "sam-3.1"
   ],
-  "acked_at": "2026-12-07T22:45:17Z"
+  "acked_at": "2026-12-08T22:51:31Z"
  }
 }
