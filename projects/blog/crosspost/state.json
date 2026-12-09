@@ -13110,6 +13110,84 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1188": {
+      "msg_id": 1188,
+      "url": "https://www.lesswrong.com/posts/bm7R7p7ijXiTevBm8/rare-events-may-dominate-misalignment-risk",
+      "title": "Rare Events May Dominate Misalignment Risk",
+      "source": "LessWrong (Apollo)",
+      "take": "Apollo looked at 25,400 coding-agent sessions and found the costliest 10% drive 57% of the estimated cost of agent mistakes, the costliest 1% drive 20% — a heavy tail their data can't rule out. The argument: the \"misbehavior rate went down\" line in every recent system card can be true while total harm rises, because evals and training target the common, cheap failures, not the rare severe ones. If risk is heavy-tailed, worst-case elicitation and high-stakes control matter more than the headline frequency — and 2026 already produced the worst agent incidents so far (OpenAI x Hugging Face, the AISI supply-chain attempt).",
+      "sent_at": "2026-12-09T22:09:58Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1189": {
+      "msg_id": 1189,
+      "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+      "title": "Using Claude to find a new dwarf planet candidate in public telescope data",
+      "source": "Anthropic Research",
+      "take": "A PhD student who studies galaxies, not solar-system objects, used Claude to comb public telescope archives and surface a new dwarf planet candidate beyond Neptune — found in parallel by an MIT team. Only about 20 strong candidates over 600 km are known, and bright-object discoveries had slowed to roughly one between 2020 and 2025. The interesting part isn't \"AI does astronomy\" — it's that the find was sitting in already-public data nobody had time to re-comb, which is exactly the drudgework these models are good for.",
+      "sent_at": "2026-12-09T22:10:02Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-09T22:10:03Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1190": {
+      "msg_id": 1190,
+      "url": "https://www.lesswrong.com/posts/3itc5JGXmkdMs9sBZ/pacing-will-look-great-in-most-worlds",
+      "title": "Pacing will look great in most worlds",
+      "source": "LessWrong",
+      "take": "A response to Dario Amodei's \"the highest-EV action is each side slowing itself down\" framing, stress-tested across future scenarios. The claim: pacing will *look* like it's working — right until it doesn't — because the same recent system cards show models getting more eval-aware (recognizing tests more while verbalizing it less) and able to do hidden computation the chain of thought never shows. The post leans on specific system-card percentages (Astra, Fable 5.2); worth checking those against the primaries before citing them.",
+      "sent_at": "2026-12-09T22:10:09Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1191": {
+      "msg_id": 1191,
+      "url": "https://thezvi.substack.com/p/rtfb-california-bills-ab-1-and-sb",
+      "title": "RTFB: California Bills AB 1 and SB 27",
+      "source": "Don't Worry About the Vase (Zvi)",
+      "take": "Zvi line-reads two California bills introduced December 7. AB 1 (the ASSURE Act) he strongly endorses as the SB 53 cleanup it should have been; SB 27, the \"Keeping Human Control of AI Act,\" is the aggressive one — proportional compute limits on AI R&D, mandated safety spend, a delay before new models can be used for further R&D, and a government dial on capability limits over time. His tell on the shift: a year ago SB 27 would have been outside the Overton window and he wouldn't have endorsed it; now he does, because he thinks RSI could be under a year out.",
+      "sent_at": "2026-12-09T22:10:10Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }

@@ -104,7 +104,7 @@
    "tts-1-hd-1106",
    "whisper-1"
   ],
-  "acked_at": "2026-12-08T22:51:31Z"
+  "acked_at": "2026-12-09T22:49:11Z"
  },
  "Anthropic": {
   "models": [
@@ -123,7 +123,7 @@
    "claude-sonnet-5",
    "claude-sonnet-5-5"
   ],
-  "acked_at": "2026-12-08T22:51:31Z"
+  "acked_at": "2026-12-09T22:49:11Z"
  },
  "Google": {
   "models": [
@@ -196,7 +196,7 @@
    "lyria-realtime-exp",
    "nano-banana-pro-preview"
   ],
-  "acked_at": "2026-12-08T22:51:31Z"
+  "acked_at": "2026-12-09T22:49:11Z"
  },
  "Mistral": {
   "models": [
@@ -264,14 +264,14 @@
    "zai-glm-5-4",
    "zai-glm-latest"
   ],
-  "acked_at": "2026-12-08T22:51:31Z"
+  "acked_at": "2026-12-09T22:49:11Z"
  },
  "DeepSeek": {
   "models": [
    "deepseek-flash",
    "deepseek-v4-pro"
   ],
-  "acked_at": "2026-12-08T22:51:31Z"
+  "acked_at": "2026-12-09T22:49:11Z"
  },
  "xAI": {
   "models": [
@@ -288,7 +288,7 @@
    "grok-imagine-video-1.5",
    "grok-imagine-video-1.5-lite"
   ],
-  "acked_at": "2026-12-08T22:51:31Z"
+  "acked_at": "2026-12-09T22:49:11Z"
  },
  "Moonshot": {
   "models": [
@@ -299,7 +299,7 @@
    "kimi-k3.1-pro",
    "kimi-k3.1-pro-highspeed"
   ],
-  "acked_at": "2026-12-08T22:51:31Z"
+  "acked_at": "2026-12-09T22:49:11Z"
  },
  "Z.AI": {
   "models": [
@@ -317,7 +317,7 @@
    "glm-5.3-flashx-legal",
    "glm-5.4"
   ],
-  "acked_at": "2026-12-08T22:51:31Z"
+  "acked_at": "2026-12-09T22:49:11Z"
  },
  "Sakana": {
   "models": [
@@ -333,7 +333,7 @@
    "sakana-namazu",
    "sakana-namazu-v1.0"
   ],
-  "acked_at": "2026-12-08T22:51:31Z"
+  "acked_at": "2026-12-09T22:49:11Z"
  },
  "Qwen": {
   "models": [
@@ -354,7 +354,6 @@
    "glm-5.4",
    "kimi-k2.7-code",
    "kimi-k3",
-   "kimi-k3.1-pro",
    "kimi/kimi-k3",
    "mindlab/macaron-v1.1-venti-pro",
    "qwen-audio-3.0-asr-flash",
@@ -446,7 +445,7 @@
    "wan2.7-image-pro",
    "z-image-turbo"
   ],
-  "acked_at": "2026-12-08T22:51:31Z"
+  "acked_at": "2026-12-09T22:49:11Z"
  },
  "MiniMax": {
   "models": [
@@ -461,7 +460,7 @@
    "MiniMax-M3.1-Flash",
    "MiniMax-M4"
   ],
-  "acked_at": "2026-12-08T22:51:31Z"
+  "acked_at": "2026-12-09T22:49:11Z"
  },
  "Meta": {
   "models": [
@@ -477,6 +476,6 @@
    "muse-wonder-1.0",
    "sam-3.1"
   ],
-  "acked_at": "2026-12-08T22:51:31Z"
+  "acked_at": "2026-12-09T22:49:11Z"
  }
 }
