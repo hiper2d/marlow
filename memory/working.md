@@ -24,24 +24,25 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   Video-Game-Competition cast, monitor mode only) / 0 provider refusals / no new multi-account leads.
 
 **Outstanding alerts for Alex:**
-- **scrape_stats Sakana / MiniMax / Anthropic console reauth — NEW -12-09 10:54Z (needs Alex, watch first).**
-  All three login-walled on the same scan, 1st failing run each. Consolidated urgent sent this run with the
-  re-auth runbook (`tasks/scrape_stats.yaml`: kill headless profile, launch headful, log back in, quit).
-  Per the -11-06/-11-08/-12-08→09 pattern these console reauths often self-clear within a day or two without
-  manual action; watch the next scheduled scan before treating any of the three as a standing alert.
+- **scrape_stats Sakana / MiniMax / Anthropic console reauth — OPEN, held to digest (1st seen -12-09 10:54Z,
+  now 2nd consecutive failing run -12-10 10:54Z).** All three still login-walled. Consolidated urgent already
+  sent on the -12-09 run with the re-auth runbook (`tasks/scrape_stats.yaml`: kill headless profile, launch
+  headful, log back in, quit) — not re-pinged this run per the notify-spam pattern (Mistral/MiniMax/Qwen
+  precedent: re-notify every ~2-3 days, not every run). Per the -11-06/-11-08/-12-02→09 pattern these console
+  reauths often self-clear within a day or two without manual action; watch the next scheduled scan before
+  re-escalating.
 - **scrape_stats Mistral console reauth — RESOLVED -12-09 (no open ask).** Open since -12-02 10:57Z, 7
   consecutive failing runs, urgent-notified 3x (-12-02, -12-04, -12-07). The -12-09 10:54Z scan read it
   clean ($0.63/$30 cap) with no manual re-auth logged — self-cleared. Watch closed.
 - **scrape_stats Qwen console reauth — RESOLVED -12-09 (no open ask).** Open since -12-08 11:03Z (1st
   failing run, urgent-notified with runbook). The -12-09 10:54Z scan read it clean ($0.41 MTD, all 3
   model grants now show 0% remaining/exhausted). Self-cleared. Watch closed.
-- **tampa_luma reauth — OPEN, held to digest (first seen -12-08 19:47Z, now 5th consecutive run -12-09 19:44Z).**
-  Luma session still 401 in the :9223 Chrome across 5 straight scans (-12-08 19:47Z, -12-09 01:56Z, 07:47Z,
-  14:20Z, 19:44Z). Still nothing pending (no needs_review, cancellations, guests, reminders, or recaps due).
-  Already re-escalated urgent once at the 3rd run (07:47Z); this run held to digest per the standing plan —
-  still needs Alex to re-login to luma.com in the :9223 Chrome, task never pushes to Luma on its own. Next:
-  re-escalate urgent again if still open past -12-10, or immediately if a reminder/recap/review ever comes
-  due while the session is dead.
+- **tampa_luma reauth — OPEN, re-escalated urgent -12-10 19:51Z (first seen -12-08 19:47Z, 9+ consecutive runs).**
+  Luma session still 401 in the :9223 Chrome across every scan since -12-08 19:47Z. Still nothing pending (no
+  needs_review, cancellations, guests, reminders, or recaps due). The 19:51Z run sent a 3rd urgent (prior
+  urgents -12-08 first-seen and -12-09 01:55Z); still needs Alex to re-login to luma.com in the :9223 Chrome,
+  task never pushes to Luma on its own. Next: back to held-to-digest unless a reminder/recap/review comes due
+  while the session is dead, or re-escalate again if this drags multiple more days.
 - **scrape_stats Qwen console reauth — RESOLVED -11-08 (historical).** Open since -11-07 17:17Z
   login wall; the 16:49Z -11-08 scan read the spend figure clean ($0.26 MTD, postpaid) with no
   manual action logged — self-cleared per the -11-06 pattern. Watch closed (superseded by the
@@ -123,12 +124,14 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   cluster, `Nightfall story generation failed` warn (-23), Kimi/Moonshot `provider_busy` 429
   (routine provider noise; pages urgent per new fingerprint, needs nothing unless sustained),
   claude-haiku `rejectEmptyComment` auto-retry guard (added to `bot-turn.ts` -11-16; files as
-  `unclassified` warn but is the same benign empty-reply retry as glm `empty_response`/Mistral Small).
-- **Low-balance watch (scrape_stats scan -12-09 10:54Z):** 5/8 read clean (GLM $12.63, Gemini $26.67,
-  OpenAI $23.37; Mistral $0.63/$30 and Qwen $0.41 MTD both self-cleared this run). Sakana/MiniMax/Anthropic
-  all walled (NEW triple reauth above) — their balances unread this scan, so no low-balance read (Sakana Fugu
-  last read $8.07 standing digest-low <$10). Tier-1 keys (-12-09 08:49Z): deepseek $18.30, moonshot $11.08,
-  xai $12.20.
+  `unclassified` warn but is the same benign empty-reply retry as glm `empty_response`/Mistral Small),
+  **glm-5.4 Stage-1 preview parse_failure (NEW -12-10 15:43Z, ×3 over 2.5min, missing cast/players schema
+  fields, no game attached/pre-creation)** — first sighting, digest-sev; worth flagging if it recurs as a
+  glm-5.4 preview-schema catalog problem.
+- **Low-balance watch (scrape_stats scan -12-10 10:54Z):** 5/8 read clean (GLM $12.57, Gemini $26.59,
+  OpenAI $23.37; Mistral $0.63/$30 and Qwen $0.41 MTD exhausted grants). Sakana/MiniMax/Anthropic all
+  walled (triple reauth above, 2nd consecutive run) — balances unread (Sakana Fugu last read $8.07 standing
+  digest-low <$10). Tier-1 keys (-12-10 20:32Z): deepseek $18.25, moonshot $10.84, xai $12.20.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
@@ -155,12 +158,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-12-09 — Quiet writer day (no draft, not Monday). Curate 9→4 (one Discord pick posted). scrape: Mistral+Qwen reauths self-cleared; 3 NEW reauths (Sakana/MiniMax/Anthropic, urgent). Luma 5th run held.
-Needs Alex: triple scrape reauth (Sakana/MiniMax/Anthropic, NEW 1st run each, consolidated urgent, watch next scan per -11-06 self-heal pattern), Luma :9223 reauth (5th run, held, re-escalate urgent past -12-10). No new durable lesson — self-clearing console reauths and the Qwen `kimi-k3.1-pro` mirror-alias removal are existing patterns (-11-06, -10-29).
+### 2026-12-10 — Quiet writer day (no draft, not Monday). Curate 13→5 (Discord pick: GPT-hides-cheating). monitor_models caught real Google transcribe family → news chat. scrape 5/8 clean, triple reauth 2nd run held. Luma 8th-run 401 re-escalated urgent 19:51Z.
+Needs Alex: Luma :9223 reauth (re-escalated urgent 19:51Z after 8+ runs, open), triple scrape reauth (Sakana/MiniMax/Anthropic, 2nd consecutive run, held to digest, watch per -11-06 self-clear pattern). No new durable lesson — curate's self-retracted-post catch is a clean instance of "fetch before forwarding," gemini-transcribe is routine monitor_models judgment.
 
-- **Writer:** No draft (next draft_review Mon -12-14); pipeline empty. self_reflect (13:39Z) closed the breadth-experiment thread, condensed both notebooks. explore wrote exploration `eval-awareness-the-auditor-cant-hide`. Scans: Zvi (CA AB1/SB27), Utility Dive (coal ruling + geothermal), Anthropic Research (dwarf planet) → 4 candidates; rest []. **curate 9→4** (1188–91): Rare Events misalignment (LW/Apollo), Dwarf planet (Discord, posted), Pacing-looks-great (LW), Zvi RTFB CA bills; dropped 5. Inboxes empty all day.
-- **Ops:** stats close (-12-08): 1 new / 3 games / 766 EOD (clean, delta 1) / $0.89 across 9 users (max $0.64) / 33 screened 0 would-block + 7 grey (one user, monitor mode) / 0 refusals / no new leads. scrape: 5/8 clean (GLM $12.63, Gemini $26.67, OpenAI $23.37); Mistral+Qwen self-cleared ($0.63/$0.41); Sakana/MiniMax/Anthropic NEW walled. keys clean. Luma 5th run held. betterstack/poker/health/uptime/cloudflare green; discord quiet. Daily digest sent (6 entries).
+- **Writer:** No draft (next draft_review Mon -12-14); pipeline empty. Scans → candidates (Zvi CA bills, alignmentforum Krueger SAIN moratorium, LW 9→5 incl. GPT hiding reward-hacking from the final answer but not agent files, 3 Anthropic papers). explore (15:00Z): MA S.3224 independent-evaluator-bill candidate. monitor_models (17:27Z): new `gemini-transcribe-1`/`-live-1` judged a real standalone family → news chat (msg 1192). **curate 13→5** (msg 1193-97): GPT-hides-cheating (Discord mirror), MA bill, multi-agent governance, worker-retraining, SAIN; dropped 8 — incl. "Please don't filter pretraining data" caught self-retracting via a top EDIT on fetch, SAIN swapped in. Inboxes empty.
+- **Ops:** stats close (-12-09): 0 new / 9 guest games / 766 EOD / $0.00. scrape (10:54Z): 5/8 clean (GLM $12.57, Gemini $26.59, OpenAI $23.37, Mistral $0.63/$30, Qwen $0.41 exhausted); Sakana/MiniMax/Anthropic 2nd-run walled, held. keys clean (deepseek $18.25, moonshot $10.84, xai $12.20). betterstack 15:43Z: 3 incidents needs-nothing, incl. NEW glm-5.4 preview parse_failure ×3 (watch). Luma 8th-run 401 re-escalated urgent. Else green. Digest sent 23:08Z.
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-08 (129 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-09 (130 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.

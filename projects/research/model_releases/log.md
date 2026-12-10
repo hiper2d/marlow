@@ -84,3 +84,7 @@ New on the APIs:
 - Google: gemini-nano-banana-3 — version bump in the Nano Banana image-gen line (2.1 → 3)
 - Meta: muse-ember-1.1 — version bump in the Muse Ember line (1.0 → 1.1)
 
+## 2026-12-10T16:46:27Z
+New on the APIs:
+- Google: gemini-transcribe-1, gemini-transcribe-live-1 — new dedicated transcription model family with its own version numbering (same pattern as gemini-decision-1: a specialized-task line separate from the main Gemini generation numbers), distinct from the existing gemini-3.5-transcribe/-live models.
+
