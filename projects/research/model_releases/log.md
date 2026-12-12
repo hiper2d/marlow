@@ -88,3 +88,7 @@ New on the APIs:
 New on the APIs:
 - Google: gemini-transcribe-1, gemini-transcribe-live-1 — new dedicated transcription model family with its own version numbering (same pattern as gemini-decision-1: a specialized-task line separate from the main Gemini generation numbers), distinct from the existing gemini-3.5-transcribe/-live models.
 
+## 2026-12-11T19:16:34Z
+New on the APIs:
+- OpenAI: gpt-6.3-astra — version bump of the gpt-6.x-astra line (6-astra → 6.2-astra → 6.3-astra).
+

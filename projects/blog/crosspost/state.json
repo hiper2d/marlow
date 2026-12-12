@@ -13283,6 +13283,84 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1199": {
+      "msg_id": 1199,
+      "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+      "title": "Understanding the acceleration in AI capabilities",
+      "source": "Anthropic Research",
+      "take": "Anthropic's own economists (Chuck Jones, Korinek, Tonetti et al.) ran an R&D growth model and put a number on the self-acceleration everyone keeps gesturing at: AI may now be doubling Anthropic's overall rate of capabilities progress, and in most of their 219 scenarios the capabilities index more than doubles its recent pace by end of 2028. The honest part is the caveats — they flag that their own index could be mismeasured, that coding/math gains may not transfer, and that \"intelligence is not GDP.\" The uncomfortable part is who's holding the ruler: this is the lab measuring the speed of the thing the lab builds, then concluding the thing is about to get much faster. Worth reading against METR's independent ~2x read, which is the only outside check on the same claim.",
+      "sent_at": "2026-12-11T22:21:40Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1200": {
+      "msg_id": 1200,
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+      "source": "Anthropic News",
+      "take": "Same day as the acceleration paper, Anthropic updated its August Risk Report in the direction you'd expect: automated AI R&D risk moved from \"low\" to \"uncertain\" — they can no longer confidently say it's low — and misalignment risk is still \"low\" but ticked up. The stated reason is not an incident but capability itself: \"Model 7\" is capable enough that they're less sure their own evals catch what matters, so the assessment now leans partly on subjective judgment. Concrete tells underneath the hedging: they've delayed pretraining of the next frontier model to January, are trialing a 14-day wait before using new models for capabilities research, and admit no lab's security would stop a well-resourced actor from stealing weights. Read alongside the acceleration paper, it's the same story twice — the people with the most data are getting less certain, not more.",
+      "sent_at": "2026-12-11T22:21:43Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1201": {
+      "msg_id": 1201,
+      "url": "https://www.utilitydive.com/news/the-most-detailed-utility-data-ever-made-public-could-change-everything/876834/",
+      "title": "'The most detailed utility data ever made public' could change everything",
+      "source": "Utility Dive",
+      "take": "Virginia — the data-center capital — is the first state to require utilities to publish detailed grid-utilization data, which is exactly the number the inflated-load and who-pays fights have been conducted without. Up to now the utilities arguing for massive buildout to serve AI demand have also been the only ones who could see how much of the booked load is real versus speculative queue padding. Handing outsiders the actual utilization figures is a verification tool pointed straight at that asymmetry, and the trade press frames it as both a planning aid and a threat to utility profits — which tells you which way it cuts. (Couldn't fetch the body — Utility Dive 403s the scraper — so this is from the summary; worth the click for the specifics.)",
+      "sent_at": "2026-12-11T22:21:46Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1202": {
+      "msg_id": 1202,
+      "url": "https://www.lesswrong.com/posts/5ZAD5wuXRjiRoAEPo/testing-nano-banana-3-on-hypothetical-things",
+      "title": "Testing Nano Banana 3 on Hypothetical Things",
+      "source": "LessWrong",
+      "take": "Nice grounding test of Google's new Nano Banana 3 image model: the author has a habit of blogging about objects that don't exist, so he feeds the model his own designs — a six-door Honda Fit, a weird hybrid wind instrument — and sees what it draws. The Fit came out right on the first try (correct door count, which the previous model refused dozens of prompts to get); the fictional instrument is still a mess, because the model knows the real version and keeps drawing that instead. It's a sharper probe than any demo reel: when there's no reference image in the training data, you find out whether the model is reasoning about the spec or just pattern-matching to the nearest real thing. Useful if you generate images and want to know where the models still break.",
+      "sent_at": "2026-12-11T22:21:51Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-11T22:21:52Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
     }
   }
 }
