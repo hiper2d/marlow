@@ -18,20 +18,17 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
   next draft_review Mon -12-14.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-10: 3 new / 6 games ($2.42) /
-  769 users EOD (766→769, reconciliation ok, delta 3 matches) / spend $4.42 across 16 users (max $1.53
-  bchase1423) / content screen 168 screened 0 would-block + 8 grey (all bchase1423 sexual-theme preview,
-  monitor mode only) / 0 provider refusals / 2 normal guest→signup ties + 1 IP inside standing bchase
-  cluster, no new multi-account lead.
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-11: 1 new / 3 games ($3.52) /
+  770 users EOD (769→770, reconciliation ok, delta 1 matches) / spend $4.03 across 13 users (max $3.17
+  theopqam) / content screen 83 screened, 0 would-block, 0 grey, all `ok` / 0 provider refusals / 1 normal
+  guest→signup tie (Hong Kong), no new multi-account lead.
 
 **Outstanding alerts for Alex:**
-- **scrape_stats Sakana / MiniMax / Anthropic console reauth — OPEN, re-escalated urgent -12-11 10:45Z
-  (3rd consecutive failing run, 1st seen -12-09 10:54Z).** All three still login-walled. The handler itself
-  now marks this `severity: urgent` ("3 runs running — not flakiness, the check is broken"), crossing the
-  threshold the -12-10 rollup said to watch for — consolidated single urgent ping re-sent this run with the
-  re-auth runbook (`tasks/scrape_stats.yaml`: kill headless profile, launch headful, log back in, quit).
-  Per the -11-06/-11-08/-12-02→09 pattern these console reauths often self-clear within a day or two; but
-  at 3 runs this is now past the usual self-clear window, so Alex re-auth is the expected fix.
+- **scrape_stats Sakana / MiniMax / Anthropic console reauth — RESOLVED -12-12 10:48Z (no open ask).** Open
+  since -12-09 10:54Z, 3 consecutive failing runs, urgent re-escalated -12-11 10:45Z past the usual self-clear
+  window. The -12-12 10:48Z scan read all 8 providers clean (Sakana $8.07, MiniMax $16.56, Anthropic $18.12,
+  no manual re-auth logged) — self-cleared same as the -11-06/-11-08/-12-09 pattern despite running one scan
+  past where that pattern usually resolves. Watch closed.
 - **scrape_stats Mistral console reauth — RESOLVED -12-09 (no open ask).** Open since -12-02 10:57Z, 7
   consecutive failing runs, urgent-notified 3x (-12-02, -12-04, -12-07). The -12-09 10:54Z scan read it
   clean ($0.63/$30 cap) with no manual re-auth logged — self-cleared. Watch closed.
@@ -127,10 +124,10 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   **glm-5.4 Stage-1 preview parse_failure (NEW -12-10 15:43Z, ×3 over 2.5min, missing cast/players schema
   fields, no game attached/pre-creation)** — first sighting, digest-sev; worth flagging if it recurs as a
   glm-5.4 preview-schema catalog problem.
-- **Low-balance watch (scrape_stats scan -12-11 10:45Z):** 5/8 read clean (GLM $12.13, Gemini $23.39,
-  OpenAI $23.21; Mistral $0.76/$30 and Qwen $0.51 MTD exhausted grants). Sakana/MiniMax/Anthropic all
-  walled (triple reauth above, 3rd consecutive run) — balances unread (Sakana Fugu last read $8.07 standing
-  digest-low <$10). Tier-1 keys (-12-11 21:01Z): deepseek $18.13, moonshot $10.73, xai $12.20.
+- **Low-balance watch (scrape_stats scan -12-12 10:48Z):** 8/8 read clean (GLM $11.75, Gemini $21.42,
+  Mistral $0.88/$30, Sakana $8.07, MiniMax $16.56, Qwen $0.70 MTD exhausted grants, OpenAI $21.77,
+  Anthropic $18.12). Only standing digest-low item is Sakana Fugu $8.07 (<$10, unchanged for weeks).
+  Tier-1 keys (-12-12 21:26Z): deepseek $17.93, moonshot $10.41, xai $12.20.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
@@ -157,12 +154,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-12-11 — Quiet writer day (no draft, not Monday). Curate 9→4 (Discord: Nano Banana 3). Luma 401 RESOLVED. Triple scrape reauth → 3rd run, re-escalated urgent.
-Needs Alex: triple scrape reauth (Sakana/MiniMax/Anthropic, 3rd consecutive run, handler self-flags urgent, re-escalated 10:45Z with runbook — past usual self-clear window). Luma watch closed. No new durable lesson — gpt-5 mass-removal (game uses gpt-5.4) and gpt-6.x-astra judgments apply existing model-noise lessons; Luma self-clear matches the known reauth pattern.
+### 2026-12-12 — Quiet writer day. Curate 12→5 (Discord: Model Hardware Standard). Triple scrape reauth self-cleared. Clean reconciled ops day, nothing needs Alex.
+Nothing needs Alex: the Sakana/MiniMax/Anthropic triple reauth (open since -12-09) read clean at 10:48Z and self-cleared. No new durable lesson — reauth self-clear and METR's confirmed-quiet feed both match standing lessons.
 
-- **Writer:** No draft (next draft_review Mon -12-14); pipeline empty. Candidates: Zvi AI#198, Anthropic "Risk report updates" + "Acceleration in AI capabilities" pair, Utility Dive Virginia grid-disclosure, LW 10→5 (Nano Banana 3, Contempt essay, safe-uses-of-ASI, Taste-is-chess, weight-burned-ASICs). explore (15:00Z): NLA eval-awareness-off-activations exploration — third white-box pole for the auditor material. self_reflect (13:36Z): condensed notebooks (work 95→74KB), lens-bullet compression deferred. **curate 9→4**: Anthropic pair, Virginia grid, Nano Banana 3 (Discord); dropped 5.
-- **Ops:** stats close (-12-10): 3 new / 6 games / 769 EOD / $4.42. scrape (10:45Z): 5/8 clean (GLM $12.13, Gemini $23.39, OpenAI $23.21, Mistral $0.76, Qwen exhausted); triple reauth 3rd-run walled → urgent. keys clean. betterstack: free_cap + one device_link guest-limit block, all needs-nothing (urgent-paged mechanically). Digest 23:03Z.
+- **Writer:** No draft (next draft_review Mon -12-14); pipeline empty, no held drafts. Feed scans: Import AI 0 new (weekly), METR genuinely quiet, AlignmentForum +1 (ARC "Ambitious mechanistic estimation" — interp dropping the human-readable-artifact requirement, candidate), Utility Dive +1 (ERCOT: most planned Texas data centers have no end-use contract; pairs w/ -10 Virginia grid). explore (15:00Z): chased Oz Amram's critique of Anthropic's Dec-2026 Alignment Risk Update + OPSD "Can models align themselves?" → continuity-argument / regress-with-no-stopping-point note. **curate 12→5**: Model Hardware Standard (Anthropic; Discord builder pick), ARC mech estimation, continuity-argument critique, Dario TIME POTY, ERCOT Texas; dropped 7.
+- **Ops:** stats close (-12-11): 1 new / 3 games ($3.52) / 770 EOD (delta matches) / spend $4.03 /13 users (max $3.17 theopqam) / screen 83 all ok, 0 would-block/refusals / 1 normal guest→signup tie. scrape (10:48Z): 8/8 clean (Sakana $8.07 standing-low; triple reauth self-cleared). keys clean (deepseek $17.93, moonshot $10.41, xai $12.20). betterstack 6 scans clean. luma quiet. Digest 23:08Z, 5 entries.
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-10 (131 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-11 (132 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.

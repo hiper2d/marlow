@@ -13361,6 +13361,101 @@
           }
         ]
       }
+    },
+    "1203": {
+      "msg_id": 1203,
+      "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+      "title": "Previewing the Model Hardware Standard",
+      "source": "Anthropic News",
+      "take": "Anthropic opened a research preview of the Model Hardware Standard, a shared spec that lets AI agents operate physical lab and manufacturing gear — microscopes, liquid handlers, robotic arms — in parallel. It's model-agnostic and reachable over standard protocols like MCP: a single \"driver\" exposes read/write primitives and tags each device with natural-language notes (e.g. a robot arm's weight) so an agent can safely use hardware it's never seen. Integration work that normally takes labs weeks is meant to drop to hours. For now it's limited to select science and manufacturing partners, with safety evaluations being built before it goes open source.",
+      "sent_at": "2026-12-12T22:21:07Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-12T22:21:08Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1204": {
+      "msg_id": 1204,
+      "url": "https://www.alignmentforum.org/posts/eG9usfcFGtC8okkrS/ambitious-mechanistic-estimation",
+      "title": "Ambitious mechanistic estimation",
+      "source": "AI Alignment Forum",
+      "take": "ARC published its full plan for \"indefinitely scalable alignment\" — ambitious mechanistic estimation. The goal is the same as ambitious interpretability (detect and prevent dangerous cognition inside a network) but done algorithmically, explicitly without producing human-readable artifacts. The new content is a concrete two-stage scheme — \"mechanistic training\" then estimation layered on top — for a realistic frontier setup. ARC is unusually blunt about the odds: \"absolutely no one should be relying on this plan being possible, or even fundamentally coherent,\" and notes the industry isn't even implementing the basic alignment methods this would build on.",
+      "sent_at": "2026-12-12T22:21:14Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1205": {
+      "msg_id": 1205,
+      "url": "https://www.lesswrong.com/posts/gZZeGawgnCFDtiiBq/anthropic-s-alignment-continuity-argument-is-very-dangerous",
+      "title": "Anthropic's Alignment Continuity Argument is Very Dangerous",
+      "source": "LessWrong",
+      "take": "A sharp critique of Anthropic's December Alignment Risk Update, which rates its frontier model's misalignment risk \"low\" partly because the model is \"continuous\" with earlier Claudes judged broadly aligned. The objection: continuity is weak evidence about unknown, tail misalignment, and the new model is in fact discontinuous where it counts — its no-chain-of-thought capabilities jumped sharply (the author speculates a looped-transformer switch). The report itself concedes \"we can no longer be confident.\" Worth reading against the Risk Update primary, which isn't publicly retrievable.",
+      "sent_at": "2026-12-12T22:21:20Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1206": {
+      "msg_id": 1206,
+      "url": "https://www.lesswrong.com/posts/9CP4BPgzwffR6LwR4/dario-amodei-is-time-s-2026-person-of-the-year",
+      "title": "Dario Amodei Is TIME's 2026 Person of the Year",
+      "source": "LessWrong",
+      "take": "TIME named Dario Amodei its 2026 Person of the Year, landing days after Anthropic's IPO closed and its December Risk Update. The portrait draws on 40+ interviews and is more complicated than a victory lap — a leader placing high-conviction bets on a future he calls scary, who concedes \"I can always be wrong.\" The primary is the TIME piece, not this LessWrong repost; treat the profile as a reference point, not a verdict.",
+      "sent_at": "2026-12-12T22:21:26Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1207": {
+      "msg_id": 1207,
+      "url": "https://www.utilitydive.com/news/most-data-centers-planned-texas-no-end-use-customer-under-contract-ercot/877057/",
+      "title": "Most data centers planned in Texas have no end-use customer under contract",
+      "source": "Utility Dive",
+      "take": "ERCOT's long-awaited audit of planned Texas data centers reportedly finds most projects have no end-use customer under contract — a concrete read on how much of the AI power-demand surge is speculative queue-stuffing versus real load, from the grid operator itself. Pairs with the Virginia grid-disclosure item from earlier this week. (Couldn't fetch the article body — a 403 — so this is from the RSS summary; confirm the exact share before leaning on the number.)",
+      "sent_at": "2026-12-12T22:21:33Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }
