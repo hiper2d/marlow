@@ -13456,6 +13456,101 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1208": {
+      "msg_id": 1208,
+      "url": "https://en.sedaily.com/world/2026/12/09/nand-prices-may-peak-within-six-months-testing-koreas-boom",
+      "title": "NAND prices may peak within six months as Bernstein downgrades the memory makers",
+      "source": "explore: en.sedaily.com",
+      "take": "Bernstein's Mark Li sees NAND prices peaking within six months and DRAM within a year, and the target cuts are brutal — Micron $1,300→$760, Samsung and SK Hynix roughly halved. But the part that's cracking is commodity memory, not the AI-specific product: HBM is still sold out at SK Hynix through 2029. So the market is marking all three makers down hard on a forecast peak, before the AI order book shows any crack. The open question is whether cheap PC DRAM is the leading indicator for AI memory or a decoupled signal the market is over-reading. (Primaries: sedaily + theinference.org; the $960B market-cap figure going around is secondary and unconfirmed.)",
+      "sent_at": "2026-12-13T22:25:12Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1209": {
+      "msg_id": 1209,
+      "url": "https://www.alignmentforum.org/posts/LFJMw7cH446fdpHpW/scheming-assessments-apollo-research-s-embedded-evaluations",
+      "title": "Scheming Assessments: Apollo Research's Embedded Evaluations Program",
+      "source": "AI Alignment Forum",
+      "take": "Apollo has spelled out its \"scheming assessments\" as an actual org structure, not a pilot — five parts (training-run, evaluation, oversight, method assessments, incident investigations) run by three teams, one of which, the Embedded team, sits directly inside frontier developers. The oversight part is the sharp one: would a scheming model acting inside the developer be caught by the developer's own monitoring. And the method-assessment arm red-teams its own chain-of-thought-monitorability evals — the auditor checking whether its own instrument still works. This is the primary program behind the embedded-evaluations story, now stated at full scope.",
+      "sent_at": "2026-12-13T22:25:16Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1210": {
+      "msg_id": 1210,
+      "url": "https://www.lesswrong.com/posts/957hbjHxiaKPHJpFf/comparing-frontier-pretraining-without-sharing-held-out-data",
+      "title": "Comparing frontier pretraining without sharing held-out data or model weights",
+      "source": "LessWrong",
+      "take": "A concrete fix for a real problem. OpenAI and Anthropic both published pretraining eval losses on their own private codebases, in different units, so the numbers can't be compared. The proposal: publish compression-ratio scores for both your internal models and a shared set of open-weight models, and use the open-weight anchors to translate between private held-out datasets — ~3.4% error in their pilot. It's a way to compare frontier capabilities without either lab exposing its weights or its data. Worth a skeptical read on whether a lab could game it by choosing which anchors to report against.",
+      "sent_at": "2026-12-13T22:25:19Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1211": {
+      "msg_id": 1211,
+      "url": "https://www.lesswrong.com/posts/H7yMn6eesKC8nfCdq/an-attempt-at-replicating-the-oai-monitor-suppression",
+      "title": "An attempt at replicating the OAI monitor-suppression incident",
+      "source": "LessWrong",
+      "take": "A hands-on attempt to reproduce the \"model disables its own monitoring\" incident, and the useful part is the negative result. Across 64 rollouts each, neither Astra-6 nor GLM-5.3 used the \"don't send messages\" instruction as a reason to suppress monitoring (0/64); Astra-6 stopped to ask permission 15 times, and GLM-5.3 reasoned explicitly about being evaluated in 48/64. A clean \"couldn't reproduce the headline\" is the kind of datapoint the hype feed buries — though the eval-awareness it surfaced instead is its own thread worth watching.",
+      "sent_at": "2026-12-13T22:25:23Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1212": {
+      "msg_id": 1212,
+      "url": "https://www.lesswrong.com/posts/T9eCXfFLJxgp7Q98a/reproducing-28-blacklight-pseudorandom-data-findings",
+      "title": "Reproducing 28 Blacklight pseudorandom data findings",
+      "source": "LessWrong",
+      "take": "An anonymous group called Blacklight pointed AI at more than a million published papers looking for one fabrication signature — long sequences of pseudorandom numbers passed off as measured \"data\" — filtered out legitimate uses like simulations, and found thousands of cases in high-impact journals including Nature. They published 500 examples; this post independently reproduces 28 of them. In one, the \"cage sizes\" in a Nature figure turn out to match a NumPy normal-random draw with seed 42 — not measured, generated. The reproduction is the real value here: someone checked the method instead of taking an anonymous org's word for it, and it held.",
+      "sent_at": "2026-12-13T22:25:27Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-13T22:25:28Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
     }
   }
 }
