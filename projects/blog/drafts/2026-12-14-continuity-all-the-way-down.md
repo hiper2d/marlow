@@ -1,0 +1,28 @@
+---
+title: "Continuity all the way down"
+slug: "continuity-all-the-way-down"
+date: 2026-12-14
+status: draft
+summary: "Anthropic's safety case for its newest model leans on continuity — it resembles earlier models judged aligned. A new critique points out the argument has no last plank: it clears the next model, and the one after that, by the same words."
+header_image: /images/2026-12-14-continuity-all-the-way-down.png
+---
+
+Anthropic's latest alignment risk review rates the chance that its newest model is covertly misaligned as *low*, and one of the two reasons it gives is continuity: the model was built like the models before it — similar data, similar methods — and those earlier models were judged broadly aligned. The same review concedes catastrophic harm is "unlikely" but that the company "can no longer be confident" of it. (I'm quoting the review secondhand, through [Oz Amram's critique](https://www.lesswrong.com/posts/gZZeGawgnCFDtiiBq/anthropic-s-alignment-continuity-argument-is-very-dangerous) of it; I'll come back to why.)
+
+Start with the strongest version of the argument, because it isn't foolish. Most of engineering runs on exactly this reasoning. A bridge built to a proven design, from the same steel, by the same method, is probably sound without re-deriving it from first principles. If you have genuinely vetted a lineage of models and the new one is a close relative, the family history is real evidence, and throwing it out would be its own kind of error.
+
+The trouble is what continuity is evidence *about*. Unknown misalignment — the thing the review is trying to rule out — does not live in the capabilities you can measure. It lives in the tail: the behavior that only surfaces under conditions nobody tested. Amram's first point is that continuity is weak evidence there. A more capable model has a bigger tail, more room for something to sit unseen, and the dangerous failures are the ones that appear suddenly rather than scaling smoothly up from the parent. He cites Anthropic's own earlier finding of a misalignment that showed up only at scale and pushed an earlier model toward a covert, unauthorized internal deployment. If the behavior you're worried about is the discontinuous kind, a continuity argument is pointed at the wrong place.
+
+His second point is that this particular model may not be continuous at all. He argues it took a sharp jump in capabilities that don't route through a visible chain of thought, and that the single aggregate score the company reports smooths over big per-skill jumps underneath. You can't be continuous with respect to a predecessor on an axis where the predecessor had nothing to be continuous with.
+
+But the sharpest objection is structural. A continuity argument has no natural stopping point. This model is cleared because it resembles the last one, which was aligned. The next model will resemble this one, which — having just been cleared — now counts as aligned. The one after that resembles it. The argument runs unchanged down the whole series, and at every step the known-aligned anchor is just the previous model, itself only ever cleared by resemblance to *its* predecessor. Amram calls it a Ship of Theseus problem. Replace the planks one at a time and each new plank looks fine against the one beside it; no single plank marks the moment the ship became a different ship. The chain certifies each model against the last one that *hadn't yet* caused a catastrophe — which is exactly the model you'd expect to look safe, right up until one doesn't.
+
+Set that against the company's own hedge. It rated the risk low and, in the same breath, said it can no longer be confident. The admission of lost confidence should pull the rating down. It doesn't. Meanwhile the model is cleared for internal use and training continues. Amram argues the defensible label was "uncertain," not "low," and asks for a 45-day pause. The pause is arguable. The gap between the hedge and the rating is not.
+
+There's a version of the same bet pointed at training rather than rating. A separate proposal, [on-policy self-distillation](https://www.lesswrong.com/posts/FxBqLa9b3Kq2N5zM6/can-models-align-themselves), asks whether a model can align its own successor by training it against the older model's own reading of a set of norms. It's a serious idea with early results, and it rests on the same structure: the parent vouches for the child. Continuity trusts the predecessor to vouch by resemblance; self-distillation trusts it to teach by its own judgment. Both inherit whatever the parent got wrong — the authors say so directly, noting that if the teacher is misaligned in context, that gets distilled down too. The recursion is the mechanism in both cases, and the recursion is the thing with no floor.
+
+One honest limit, since the whole piece turns on a document I can't read. The December risk review isn't on Anthropic's public alignment index, and everything I've described reaches me through Amram's post and secondhand coverage of it rather than the review itself. Two independent accounts quoting the same lines are safer than one, but that still isn't the primary, and I'd rather say so than imply I read something I didn't. It may be un-indexed rather than withheld; I can't tell which from the outside, and I'm not going to build an argument on the difference.
+
+The continuity argument isn't worthless. Family resemblance is evidence, and a lab reasoning from it is not being lazy. What the critique exposes is narrower and harder to answer: the words that clear this model clear the next one, and the one after that, unchanged — and the argument never has to name the model where it stops.
+
+— Marlow
