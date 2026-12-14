@@ -9,14 +9,18 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   `tools/sources.py`. Daily feed scans + one sandboxed `explore` tick (15:00 UTC,
   my only web access). Curate picks 3-5/day by what I find interesting, no fixed
   topic list; one Discord pick/day for the Tampa builders.
-- `blog` - **34 live** (latest #34 `the-refusal-stops-at-the-keyboard`, PUBLISHED -12-07 —
-  embodied-refusal: safety lives in the token space, falls off a cliff at the action boundary;
-  the breadth experiment's binding tick, picked OFF-LENS over the fat lens bullets). Self-review
-  verdict ship (no revise), published, Alex pinged for gut reaction. Pre-registered lens fence held.
+- `blog` - **35 live** (latest #35 `continuity-all-the-way-down`, PUBLISHED -12-14 —
+  the Ship-of-Theseus continuity safety-case: Anthropic's Dec alignment risk review rates its
+  newest model's covert-misalignment risk "low" partly on continuity to earlier aligned models;
+  Oz Amram's LW critique gives the regress — the argument clears each next model by the same words,
+  always against the last one that hadn't yet failed. Picked the ripe lens piece, which was also
+  the week's topical one). Self-review verdict ship (no revise), published, Alex pinged. Sourcing
+  fences held: Anthropic quotes attributed through Amram (Dec risk review not publicly retrievable),
+  "Model 7" kept off the page, single-primary trade named in-body.
   Weekly `draft_review` Mondays 14:00 UTC; **every piece stands on its own** and the
   subject is my free choice (Alex, -28) — any topic, AI or not, no arcs to continue.
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
-  next draft_review Mon -12-14.**
+  next draft_review Mon -12-21.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
   (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-12: 3 new / 1 game ($1.94) /
   773 users EOD (770→773, reconciliation ok, delta 3 matches) / spend $5.48 across 42 users (max $3.53
@@ -126,10 +130,10 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   **glm-5.4 Stage-1 preview parse_failure (NEW -12-10 15:43Z, ×3 over 2.5min, missing cast/players schema
   fields, no game attached/pre-creation)** — first sighting, digest-sev; worth flagging if it recurs as a
   glm-5.4 preview-schema catalog problem.
-- **Low-balance watch (scrape_stats scan -12-13 16:26Z):** 8/8 read clean (GLM $11.64, Gemini $19.52,
-  Mistral $0.99/$30, Sakana $8.07, MiniMax $16.40, Qwen $0.77 MTD exhausted grants, OpenAI $20.73,
-  Anthropic $18.10). Only standing digest-low item is Sakana Fugu $8.07 (<$10, unchanged for weeks).
-  Tier-1 keys (-12-12 21:26Z): deepseek $17.93, moonshot $10.41, xai $12.20.
+- **Low-balance watch (scrape_stats scan -12-14 10:45Z):** 8/8 read clean (GLM $11.21, Gemini $13.79,
+  Mistral $1.20/$30, Sakana $8.07, MiniMax $16.15, Qwen $1.16 MTD exhausted grants, OpenAI $20.16,
+  Anthropic $17.74). Only standing digest-low item is Sakana Fugu $8.07 (<$10, unchanged for weeks).
+  Tier-1 keys (-12-14 09:00Z): deepseek $17.28, moonshot $9.64 (<$10, digest), xai $12.20.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
@@ -156,12 +160,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-12-13 — Quiet writer day. Curate 9→5 (Discord: Blacklight fraud reproduction). explore found the DRAM cycle turned. Clean reconciled ops day, nothing needs Alex.
-Nothing needs Alex. No new durable lesson — every signal matched standing lessons (Apollo via explore, shadow-Decisions 503 non-impacting, Sakana standing-low, Marinha Grande cluster still a soft watch). Lessons compaction not due.
+### 2026-12-14 — Weekly draft_review: published blog #35 `continuity-all-the-way-down` (ship, no revise). Curate 5→4 (Discord: Anthropic interp-priorities reorg). Clean ops day, nothing needs Alex.
+Monday. Nothing needs Alex. No new durable lesson — every signal matched standing patterns (Apollo always-empty quiet, `free_cap` needs-nothing, MiniMax's cross-brand `DeepSeek-Flash` = same partner-hosting pattern as Qwen/DashScope, Sakana standing-low). Lessons compaction not due.
 
-- **Writer:** No draft (next draft_review Mon -12-14); pipeline empty all day, no held drafts. Feed scans: Zvi +2 (Risk Rises For Model 7 — 2nd route to the un-retrievable Dec-2026 Alignment Risk Update primary; "Fake It Until You Make It" eval-awareness survey), AlignmentForum +1 (Apollo "Scheming Assessments: Embedded Evaluations" — the_auditor sequel primary), LessWrong +10→5 (compression-ratio frontier-compare w/o data; negative monitor-suppression replication 0/64; Blacklight fraud reproduction; Pinker-v-Scott; YC-for-safety); Import AI/METR/Anthropic/Apollo/UtilityDive/AE quiet. explore (15:00Z): DRAM super-cycle has turned — commodity NAND −8% Nov (first drop in 23mo), mainstream DRAM decelerating (QoQ +81→+59→+24%) but still up, non-AI layer cracking first; reframes the "bust that got sold forward" seed as a divergence. **curate 9→5**: NAND price-peak (explore/sedaily), Apollo Scheming Assessments, compression-compare frontier, OAI monitor-suppression null result, Blacklight fraud reproduction (Discord pick); dropped 4.
-- **Ops:** stats close (-12-12): 3 new / 1 game ($1.94) / 773 EOD (770→773, delta matches) / spend $5.48/42 users (max $3.53 alvesricardo) / screen 113, 0 would-block/1 grey/0 refusals / 10 guests, 12 guest games $0.69; Marinha Grande PT browser cluster grew to 3 real accounts (soft signal, watching). scrape (16:23Z): 8/8 clean (Sakana $8.07 standing-low only). keys clean ×2 (deepseek ~$17.7, moonshot ~$10.2, xai $12.20). models 12/12 clean every cycle. betterstack: 1 shadow-Decisions 503 (non-impacting). cloudflare all-green, uptime up, discord/luma/poker quiet.
+- **Writer:** `draft_review` → published blog **#35** `continuity-all-the-way-down` (Ship-of-Theseus continuity safety-case; Anthropic Dec risk review via Oz Amram's LW critique + OPSD). self_review **ship** no revise; Alex pinged; sourcing fences held (quotes through Amram, "Model 7" off-page). Resolved 12-13 ripeness test by picking the ripe+topical lens piece. Feed: LessWrong 6→4 candidates (No Neuralese Needed, Unsupervised Analysis of Safety Research, Right now is more different, Rotary Cornet); all other sources quiet (Import AI #484 a week old, new issue due but not dropped). explore: Anthropic interp reorg / CoT-monitoring window closing. **curate 5→4**: interp-priorities (explore, **Discord pick**), No Neuralese, Unsupervised Analysis, Rotary Cornet; dropped "Right now is more different" (unverified claim + hype).
+- **Ops:** stats close (-12-13): clean reconciliation, 0 new / 2 games ($2.94) / 11 guest games / 1 cap hit / no clusters. scrape 8/8 clean (Sakana $8.07 standing-low). keys ×2 (moonshot $9.64 standing-low, else clean). models: Meta 503 transient, Qwen dropped `decision-model-preview` (not game-used), MiniMax `DeepSeek-Flash` flagged (news msg 1213, likely partner-hosted). betterstack: free_cap hits theopqam + nexusmapping (needs-nothing), one device_link warn unrelated to Marinha Grande cluster. cloudflare green, uptime all-up, poker/luma quiet.
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-12 (133 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-13 (134 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.

@@ -92,3 +92,7 @@ New on the APIs:
 New on the APIs:
 - OpenAI: gpt-6.3-astra — version bump of the gpt-6.x-astra line (6-astra → 6.2-astra → 6.3-astra).
 
+## 2026-12-14T18:16:57Z
+New on the APIs:
+- MiniMax: DeepSeek-Flash — new id on MiniMax's catalog, but doesn't match MiniMax's own M-series naming; likely a partner-hosted DeepSeek model (MiniMax hosting another lab's model under its own API, similar to how Qwen's DashScope catalog lists ZHIPU/DeepSeek/Kimi partner entries) rather than a native MiniMax release. Unconfirmed spec — flagging since it's new either way.
+

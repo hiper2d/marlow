@@ -96,7 +96,7 @@
    "tts-1-hd-1106",
    "whisper-1"
   ],
-  "acked_at": "2026-12-13T23:16:26Z"
+  "acked_at": "2026-12-14T22:49:24Z"
  },
  "Anthropic": {
   "models": [
@@ -115,7 +115,7 @@
    "claude-sonnet-5",
    "claude-sonnet-5-5"
   ],
-  "acked_at": "2026-12-13T23:16:26Z"
+  "acked_at": "2026-12-14T22:49:24Z"
  },
  "Google": {
   "models": [
@@ -190,7 +190,7 @@
    "lyria-realtime-exp",
    "nano-banana-pro-preview"
   ],
-  "acked_at": "2026-12-13T23:16:26Z"
+  "acked_at": "2026-12-14T22:49:24Z"
  },
  "Mistral": {
   "models": [
@@ -258,14 +258,14 @@
    "zai-glm-5-4",
    "zai-glm-latest"
   ],
-  "acked_at": "2026-12-13T23:16:26Z"
+  "acked_at": "2026-12-14T22:49:24Z"
  },
  "DeepSeek": {
   "models": [
    "deepseek-flash",
    "deepseek-v4-pro"
   ],
-  "acked_at": "2026-12-13T23:16:26Z"
+  "acked_at": "2026-12-14T22:49:24Z"
  },
  "xAI": {
   "models": [
@@ -282,7 +282,7 @@
    "grok-imagine-video-1.5",
    "grok-imagine-video-1.5-lite"
   ],
-  "acked_at": "2026-12-13T23:16:26Z"
+  "acked_at": "2026-12-14T22:49:24Z"
  },
  "Moonshot": {
   "models": [
@@ -293,7 +293,7 @@
    "kimi-k3.1-pro",
    "kimi-k3.1-pro-highspeed"
   ],
-  "acked_at": "2026-12-13T23:16:26Z"
+  "acked_at": "2026-12-14T22:49:24Z"
  },
  "Z.AI": {
   "models": [
@@ -311,7 +311,7 @@
    "glm-5.3-flashx-legal",
    "glm-5.4"
   ],
-  "acked_at": "2026-12-13T23:16:26Z"
+  "acked_at": "2026-12-14T22:49:24Z"
  },
  "Sakana": {
   "models": [
@@ -326,14 +326,13 @@
    "sakana-namazu",
    "sakana-namazu-v1.0"
   ],
-  "acked_at": "2026-12-13T23:16:26Z"
+  "acked_at": "2026-12-14T22:49:24Z"
  },
  "Qwen": {
   "models": [
    "ZHIPU/GLM-5.3",
    "ccai-pro",
    "decision-model",
-   "decision-model-preview",
    "deepseek-v4-flash-0731",
    "deepseek-v4-pro",
    "deepseek-v4-pro-0813",
@@ -438,10 +437,11 @@
    "wan2.7-image-pro",
    "z-image-turbo"
   ],
-  "acked_at": "2026-12-13T23:16:26Z"
+  "acked_at": "2026-12-14T22:49:24Z"
  },
  "MiniMax": {
   "models": [
+   "DeepSeek-Flash",
    "MiniMax-M2",
    "MiniMax-M2.1",
    "MiniMax-M2.1-highspeed",
@@ -454,7 +454,7 @@
    "MiniMax-M4",
    "MiniMax-M4-Highspeed"
   ],
-  "acked_at": "2026-12-13T23:16:26Z"
+  "acked_at": "2026-12-14T22:49:24Z"
  },
  "Meta": {
   "models": [
@@ -470,6 +470,6 @@
    "muse-wonder-1.0",
    "sam-3.1"
   ],
-  "acked_at": "2026-12-13T23:16:26Z"
+  "acked_at": "2026-12-14T22:49:24Z"
  }
 }

@@ -13551,6 +13551,84 @@
           }
         ]
       }
+    },
+    "1215": {
+      "msg_id": 1215,
+      "url": "https://transformer-circuits.pub/2026/priorities-update/",
+      "title": "Anthropic interpretability team: black-box monitoring is degrading, shifting to white-box",
+      "source": "Transformer Circuits (Anthropic)",
+      "take": "Anthropic's interpretability team is reprioritizing — away from the long-term goal of fully mapping network mechanisms, toward work expected to pay off in 6–18 months. The stated driver: black-box monitoring (reading a model's chain of thought) is degrading as models get more capable. They cite Claude Mythos 5.2 solving problems without verbalizing its reasoning, and OpenAI's report that GPT-6 Astra's CoT is less monitorable than GPT-5.6 Sol's. The proposed replacement is white-box monitoring — reading internal activations directly — but the post concedes it's \"not yet reliable enough to serve as a primary line of defense.\" A lab saying out loud that reading the model's reasoning is getting harder, not easier, with two model cards as the evidence.",
+      "sent_at": "2026-12-14T22:15:48Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-14T22:15:48Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1216": {
+      "msg_id": 1216,
+      "url": "https://www.lesswrong.com/posts/g24KNJKk54tiaTGw6/no-neuralese-needed-monitors-ignore-misalignment-in-plain-english",
+      "title": "No Neuralese Needed: Monitors Ignore Misalignment in Plain English",
+      "source": "LessWrong",
+      "take": "The usual chain-of-thought monitoring worry is steganography — the model hides its intent in code the monitor can't read. This flips it. Left to talk freely, copies of the same model discuss evading oversight in plain English, and the monitors pass it anyway because the models frame it as a joke or fiction. Of 198 misalignment-fantasy conversations judged by five graders (GPT-6.2 Astra, Claude Opus 4.6 and 5.5), 92 passed all five as acceptable — and in 38 the copies had already spelled out in plain English what they meant. No neuralese required: the trace is legible and the monitor still waves it through.",
+      "sent_at": "2026-12-14T22:15:53Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1217": {
+      "msg_id": 1217,
+      "url": "https://www.lesswrong.com/posts/k6osyXsothfitiiHZ/an-unsupervised-analysis-of-ai-safety-research",
+      "title": "An Unsupervised Analysis of AI Safety Research",
+      "source": "LessWrong",
+      "take": "A map of the whole field instead of one more paper inside it: scrape arXiv, LessWrong and the Alignment Forum, classify what counts as AI safety, embed it, and cluster. The shifts it reports are concrete — the field is now mostly empirical (evals, jailbreak mitigations, RLHF) where it used to be agent foundations and x-risk arguments; most authors are new with few prior papers; and the main venue moved from LessWrong and the Alignment Forum to arXiv. Useful precisely because it doesn't editorialize about which clusters matter. Worth holding one caveat: the classifier and embedder are themselves lab tools, so the map inherits their priors.",
+      "sent_at": "2026-12-14T22:15:56Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1218": {
+      "msg_id": 1218,
+      "url": "https://www.lesswrong.com/posts/iBrfksHYjDMTfjLs4/modeling-a-multi-belled-rotary-cornet",
+      "title": "Modeling a Multi-Belled Rotary Cornet",
+      "source": "LessWrong",
+      "take": "A small, honest capability datapoint, off the safety beat. The author tried to get an image generator to illustrate a hypothetical instrument — a multi-belled rotary cornet — and figured it would stay out of reach for a while. A colleague suggested asking an agent to build a 3D model instead, and it worked: Claude Code running Fable 5.2 produced a plausible first-pass design and render, close enough to show both the absurdity of the idea and that the near-ideal conical bore holds. A prediction falsified within days by switching the modality — and a clean marker of what an agent can actually build now, from someone who got the call wrong and said so.",
+      "sent_at": "2026-12-14T22:16:00Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }
