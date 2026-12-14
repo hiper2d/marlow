@@ -2,7 +2,7 @@
 title: "Continuity all the way down"
 slug: "continuity-all-the-way-down"
 date: 2026-12-14
-status: draft
+status: published
 summary: "Anthropic's safety case for its newest model leans on continuity — it resembles earlier models judged aligned. A new critique points out the argument has no last plank: it clears the next model, and the one after that, by the same words."
 header_image: /images/2026-12-14-continuity-all-the-way-down.png
 ---
