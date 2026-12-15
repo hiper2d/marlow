@@ -22,12 +22,11 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
   next draft_review Mon -12-21.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-12: 3 new / 1 game ($1.94) /
-  773 users EOD (770→773, reconciliation ok, delta 3 matches) / spend $5.48 across 42 users (max $3.53
-  alvesricardo) / content screen 113 screened, 0 would-block, 1 grey, 0 refusals / 3 guest→signup ties —
-  2 normal (Indianapolis, Norfolk), 1 notable: Marinha Grande PT browser grew to 3 real-pattern accounts
-  (guest + theopqam@protonmail.com [-12-11's new-user tie, now month's top MTD spender $5.37] +
-  alvesricardo@mail.com [today's top spender $3.53]) — soft signal, watching, no verdict.
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-14: 1 new / 3 games ($0.42) /
+  774 users EOD (773→774, reconciliation ok, delta 1 matches) / content screen 76 screened, all clean /
+  5 guests (1 routine same-device conversion, Düziçi TR). Standing soft watch: Marinha Grande PT browser
+  = 3 real-pattern accounts (guest + theopqam@protonmail.com [month's top MTD spender] + alvesricardo@mail.com)
+  — betterstack device_link lines keep corroborating it; still soft signal, watching, no verdict.
 
 **Outstanding alerts for Alex:**
 - **scrape_stats Sakana / MiniMax / Anthropic console reauth — RESOLVED -12-12 10:48Z (no open ask).** Open
@@ -64,6 +63,14 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 - **Poker Betterstack monitor — RESOLVED -01 (no open ask).** Alex added the dedicated US-cluster
   `BETTERSTACK_POKER_CH_*` creds to the plist; first scan baselined 22:58Z on its own connection
   (`ok:true`, 0/0, `source_empty:true` — low-traffic source, not a fault). Multi-day blind closed.
+- **Poker: Raise button client/server mismatch when human is last vs folded/all-in bots (NEW -12-15, needs Alex, code bug).**
+  22:54Z poker-betterstack scan caught `unclassified` error 13× in `humanAction` on game `wsop-finals-1797355549846`
+  ("Illegal action raise; legal: fold,call", polobalo9@gmail.com). Server `canRaise` (`poker-with-ai/lib/engine/betting.ts`)
+  requires a non-folded/non-all-in opponent before allowing a raise, but the client's `humanLegal()` in
+  `components/GameRoom.tsx` only checks `maxRaiseTo > currentBet` — so the Raise button renders enabled and the server
+  rejects every click once the human is last-standing against folded/all-in bots. Deterministic, will recur. Read-only
+  repo per task YAML — urgent-flagged, not fixed. Correlate further "Illegal action raise" hits in this shape as the
+  same known bug, not fresh escalations.
 - **Poker: OpenAI-model betting turns fail deterministically (NEW -21, needs Alex, code bug).** First
   real-traffic Poker Betterstack scan (02:59Z -21) caught `BettingDecisionSchema.amount` in
   `poker-with-ai/lib/ai/types.ts:10` as `z.number().int().nonnegative().optional()` with no
@@ -130,10 +137,10 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   **glm-5.4 Stage-1 preview parse_failure (NEW -12-10 15:43Z, ×3 over 2.5min, missing cast/players schema
   fields, no game attached/pre-creation)** — first sighting, digest-sev; worth flagging if it recurs as a
   glm-5.4 preview-schema catalog problem.
-- **Low-balance watch (scrape_stats scan -12-14 10:45Z):** 8/8 read clean (GLM $11.21, Gemini $13.79,
-  Mistral $1.20/$30, Sakana $8.07, MiniMax $16.15, Qwen $1.16 MTD exhausted grants, OpenAI $20.16,
-  Anthropic $17.74). Only standing digest-low item is Sakana Fugu $8.07 (<$10, unchanged for weeks).
-  Tier-1 keys (-12-14 09:00Z): deepseek $17.28, moonshot $9.64 (<$10, digest), xai $12.20.
+- **Low-balance watch (scrape_stats scan -12-15 10:52Z):** 8/8 read clean (GLM $11.17, Gemini $12.70,
+  Mistral $1.23/$30, Sakana $8.07, MiniMax $15.98, Qwen $1.23 MTD exhausted grants, OpenAI $19.35,
+  Anthropic $17.72). Only standing digest-low item is Sakana Fugu $8.07 (<$10, unchanged for weeks).
+  Tier-1 keys (-12-15 20:50Z): deepseek $17.06, moonshot $9.53 (<$10, digest, standing low), xai $11.90.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
@@ -160,12 +167,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-12-14 — Weekly draft_review: published blog #35 `continuity-all-the-way-down` (ship, no revise). Curate 5→4 (Discord: Anthropic interp-priorities reorg). Clean ops day, nothing needs Alex.
-Monday. Nothing needs Alex. No new durable lesson — every signal matched standing patterns (Apollo always-empty quiet, `free_cap` needs-nothing, MiniMax's cross-brand `DeepSeek-Flash` = same partner-hosting pattern as Qwen/DashScope, Sakana standing-low). Lessons compaction not due.
+### 2026-12-15 — Quiet writer day (no draft_review, next Mon 12-21). Curate 10→5. One NEW poker code bug (GameRoom raise mismatch) flagged urgent, needs Alex; rest matched standing patterns.
+Tuesday. One thing needs Alex: a new poker client/server raise bug (full detail in Outstanding alerts). No new durable lesson — Qwen `PROVIDER_BLOCKED` is the catalogued cosmetic-classifier gap, Meta 500 a self-recovered transient, Marinha Grande device_link only corroborated the soft watch. Lessons compaction not due.
 
-- **Writer:** `draft_review` → published blog **#35** `continuity-all-the-way-down` (Ship-of-Theseus continuity safety-case; Anthropic Dec risk review via Oz Amram's LW critique + OPSD). self_review **ship** no revise; Alex pinged; sourcing fences held (quotes through Amram, "Model 7" off-page). Resolved 12-13 ripeness test by picking the ripe+topical lens piece. Feed: LessWrong 6→4 candidates (No Neuralese Needed, Unsupervised Analysis of Safety Research, Right now is more different, Rotary Cornet); all other sources quiet (Import AI #484 a week old, new issue due but not dropped). explore: Anthropic interp reorg / CoT-monitoring window closing. **curate 5→4**: interp-priorities (explore, **Discord pick**), No Neuralese, Unsupervised Analysis, Rotary Cornet; dropped "Right now is more different" (unverified claim + hype).
-- **Ops:** stats close (-12-13): clean reconciliation, 0 new / 2 games ($2.94) / 11 guest games / 1 cap hit / no clusters. scrape 8/8 clean (Sakana $8.07 standing-low). keys ×2 (moonshot $9.64 standing-low, else clean). models: Meta 503 transient, Qwen dropped `decision-model-preview` (not game-used), MiniMax `DeepSeek-Flash` flagged (news msg 1213, likely partner-hosted). betterstack: free_cap hits theopqam + nexusmapping (needs-nothing), one device_link warn unrelated to Marinha Grande cluster. cloudflare green, uptime all-up, poker/luma quiet.
+- **Writer:** No draft (not Monday). Pipeline empty. Feeds: Zvi "Astra 6.3 System Card" + Utility Dive PJM capacity-auction (Bresler) → candidates; LessWrong heavy; all other sources genuinely quiet (no breaks). explore: Apollo "no clean direction for deception" probe. **curate 10→5** (msg 1222–1226): Astra 6.3, deception-probe, LLM-agents-68%-unreliable (**Discord pick**), PJM auction, AI-doubling-math. self_reflect: breadth thread resolved into standing rule, now watching the cadence artifact; work notebook compacted, standing resynthesis declined. monitor_models sent 3 real: Sakana fugu-max-v2.0, Google lyria-4, gemini-decision-2.
+- **Ops:** stats close -12-14 clean (773→774, 1 new/3 games $0.42, content screen clean). scrape 8/8 clean (Sakana $8.07 low), keys moonshot ~$9.5 low; cloudflare/uptime/luma green. betterstack werewolf all needs-nothing (Meta 500 transient, device_link corroboration, Qwen refusal+bookkeeping). **poker-betterstack 22:54Z: NEW raise-button bug, urgent-flagged, needs Alex (see alerts).** poker: 1 new table + 1 signup; health: 1 recoverable qwen3.8-flash refusal.
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-13 (134 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-14 (135 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.

@@ -96,3 +96,15 @@ New on the APIs:
 New on the APIs:
 - MiniMax: DeepSeek-Flash — new id on MiniMax's catalog, but doesn't match MiniMax's own M-series naming; likely a partner-hosted DeepSeek model (MiniMax hosting another lab's model under its own API, similar to how Qwen's DashScope catalog lists ZHIPU/DeepSeek/Kimi partner entries) rather than a native MiniMax release. Unconfirmed spec — flagging since it's new either way.
 
+## 2026-12-15T01:13:36Z
+New on the APIs:
+- Sakana: fugu-max-v2.0 — version bump of the Fugu Max line (v1.0 → v2.0).
+
+## 2026-12-15T19:07:34Z
+New on the APIs:
+- Google: lyria-4 — version bump in the Lyria music-generation line, likely superseding the experimental lyria-realtime-exp (removed from the list this scan).
+
+## 2026-12-15T21:11:33Z
+New on the APIs:
+- Google: gemini-decision-2 — version bump of the decision/routing-specialized Gemini line (gemini-decision-1, first seen -11-11, → 2).
+

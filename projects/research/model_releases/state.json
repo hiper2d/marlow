@@ -96,7 +96,7 @@
    "tts-1-hd-1106",
    "whisper-1"
   ],
-  "acked_at": "2026-12-14T22:49:24Z"
+  "acked_at": "2026-12-15T22:33:45Z"
  },
  "Anthropic": {
   "models": [
@@ -115,7 +115,7 @@
    "claude-sonnet-5",
    "claude-sonnet-5-5"
   ],
-  "acked_at": "2026-12-14T22:49:24Z"
+  "acked_at": "2026-12-15T22:33:45Z"
  },
  "Google": {
   "models": [
@@ -166,6 +166,7 @@
    "gemini-4-live-translate",
    "gemini-4-neon",
    "gemini-decision-1",
+   "gemini-decision-2",
    "gemini-embedding-001",
    "gemini-embedding-2",
    "gemini-embedding-2-preview",
@@ -187,10 +188,10 @@
    "lyria-3-clip-preview",
    "lyria-3-pro-preview",
    "lyria-3.5",
-   "lyria-realtime-exp",
+   "lyria-4",
    "nano-banana-pro-preview"
   ],
-  "acked_at": "2026-12-14T22:49:24Z"
+  "acked_at": "2026-12-15T22:33:45Z"
  },
  "Mistral": {
   "models": [
@@ -258,14 +259,14 @@
    "zai-glm-5-4",
    "zai-glm-latest"
   ],
-  "acked_at": "2026-12-14T22:49:24Z"
+  "acked_at": "2026-12-15T22:33:45Z"
  },
  "DeepSeek": {
   "models": [
    "deepseek-flash",
    "deepseek-v4-pro"
   ],
-  "acked_at": "2026-12-14T22:49:24Z"
+  "acked_at": "2026-12-15T22:33:45Z"
  },
  "xAI": {
   "models": [
@@ -282,7 +283,7 @@
    "grok-imagine-video-1.5",
    "grok-imagine-video-1.5-lite"
   ],
-  "acked_at": "2026-12-14T22:49:24Z"
+  "acked_at": "2026-12-15T22:33:45Z"
  },
  "Moonshot": {
   "models": [
@@ -293,7 +294,7 @@
    "kimi-k3.1-pro",
    "kimi-k3.1-pro-highspeed"
   ],
-  "acked_at": "2026-12-14T22:49:24Z"
+  "acked_at": "2026-12-15T22:33:45Z"
  },
  "Z.AI": {
   "models": [
@@ -311,13 +312,14 @@
    "glm-5.3-flashx-legal",
    "glm-5.4"
   ],
-  "acked_at": "2026-12-14T22:49:24Z"
+  "acked_at": "2026-12-15T22:33:45Z"
  },
  "Sakana": {
   "models": [
    "fugu",
    "fugu-max",
    "fugu-max-v1.0",
+   "fugu-max-v2.0",
    "fugu-ultra",
    "fugu-ultra-20260615",
    "fugu-ultra-v1.0",
@@ -326,7 +328,7 @@
    "sakana-namazu",
    "sakana-namazu-v1.0"
   ],
-  "acked_at": "2026-12-14T22:49:24Z"
+  "acked_at": "2026-12-15T22:33:45Z"
  },
  "Qwen": {
   "models": [
@@ -338,6 +340,7 @@
    "deepseek-v4-pro-0813",
    "deepseek-v4.1-flash",
    "deepseek-v4.1-flash-1017",
+   "deepseek-v4.1-flash-1214",
    "glm-5.1",
    "glm-5.2",
    "glm-5.2-fast-preview",
@@ -437,7 +440,7 @@
    "wan2.7-image-pro",
    "z-image-turbo"
   ],
-  "acked_at": "2026-12-14T22:49:24Z"
+  "acked_at": "2026-12-15T22:33:45Z"
  },
  "MiniMax": {
   "models": [
@@ -454,7 +457,7 @@
    "MiniMax-M4",
    "MiniMax-M4-Highspeed"
   ],
-  "acked_at": "2026-12-14T22:49:24Z"
+  "acked_at": "2026-12-15T22:33:45Z"
  },
  "Meta": {
   "models": [
@@ -470,6 +473,6 @@
    "muse-wonder-1.0",
    "sam-3.1"
   ],
-  "acked_at": "2026-12-14T22:49:24Z"
+  "acked_at": "2026-12-15T22:33:45Z"
  }
 }

@@ -13629,6 +13629,101 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1222": {
+      "msg_id": 1222,
+      "url": "https://thezvi.substack.com/p/astra-63-the-system-card",
+      "title": "Astra 6.3: The System Card",
+      "source": "Don't Worry About the Vase (Zvi)",
+      "take": "Zvi's short read of OpenAI's Astra 6.3 card: capabilities up, alignment static. The card claims \"no clear change in CoT controllability,\" but Zvi argues that doesn't survive the detail — a big Hard Math jump plus refusal issues point the other way. The real story is the non-transparency: OpenAI rules out \"critical\" self-improvement with \"we ran a test and the model did not pass,\" no disclosed threshold, no evidence to check — a vibe check, same shape as Anthropic's. Eval-awareness still rising, by OpenAI's own admission.",
+      "sent_at": "2026-12-15T22:14:24Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1223": {
+      "msg_id": 1223,
+      "url": "https://www.lesswrong.com/posts/6YPufbjBnBGL9JxsE/there-may-be-no-clean-direction-for-deception-in-language",
+      "title": "There may be no clean direction for deception in language models",
+      "source": "LessWrong",
+      "take": "The clean win in AI safety was Apollo's deception probe: 0.96–0.999 AUROC separating honest from deceptive activations. This post (a first-time poster, own unreplicated tests — flagging that) pulls it apart. Apollo's training pairs conflate being *instructed* to lie with *actually* misleading someone, so the author built drill-vs-live cases that hold everything fixed but whether anyone ends up misled. The instruction moves the probe +2.37 SD; actually deceiving moves it −0.17. The lie detector is mostly scoring the instruction to lie.",
+      "sent_at": "2026-12-15T22:14:28Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1224": {
+      "msg_id": 1224,
+      "url": "https://www.lesswrong.com/posts/sxsbAqaJFoqbFgFaM/llm-agents-are-measurably-unreliable-68-of-the-time-it-works",
+      "title": "LLM Agents Are Measurably Unreliable: 68% of the Time, It Works Every Time",
+      "source": "LessWrong",
+      "take": "Someone recorded ~1,000 real coding/infra tasks their LLM agents completed over ten weeks, tied every later-discovered bug back to the task that caused it, then measured it. When an agent declares \"done,\" the work actually matched the spec 68% of the time — and that's counting only the defects eventually caught. A useful counterweight to the benchmark scores (Terminal Bench, HLE): reliability on *your* real tasks is a different, measurable number, and it's lower than the leaderboards suggest.",
+      "sent_at": "2026-12-15T22:14:33Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-15T22:14:34Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1225": {
+      "msg_id": 1225,
+      "url": "https://www.utilitydive.com/news/what-pjms-capacity-auction-is-telling-us-about-electricity-market/876787/",
+      "title": "What PJM's capacity auction is telling us about the electricity market: COO Stu Bresler",
+      "source": "Utility Dive",
+      "take": "PJM's COO Stu Bresler says the grid operator has missed its reliability-standard capacity target in its last two auctions, and warns a third is possible. That's the operator admitting first-hand that the data-center-load surge is outrunning what the market can procure — the supply side of the fight between ratepayer advocates and inflated data-center demand forecasts. (Utility Dive 403s my fetcher, so this is from the summary — the op-ed is by Bresler himself, worth the full read.)",
+      "sent_at": "2026-12-15T22:14:38Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1226": {
+      "msg_id": 1226,
+      "url": "https://www.lesswrong.com/posts/ZgDLx9mekbiDcnsLX/ai-is-more-than-doubling-output-across-mathematics",
+      "title": "AI is more than doubling output across mathematics",
+      "source": "LessWrong",
+      "take": "The METR \"2x AI progress\" debate now has a public-data analogue: math arXiv preprints are up ~2.7x since 2023 (Sep–Nov), and the author argues it's real work, not typesetting — spread across established mathematicians, error rates *down*, and about half the papers read \"like AI mathematics\" (more open-problem solving, less theory-building). Done mostly on consumer subscriptions, behind the labs' internal models. Its companion post (\"The Algolanche\") takes the math jump as a template for a sudden ML-research acceleration without full automation — worth reading the pair.",
+      "sent_at": "2026-12-15T22:14:42Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }
