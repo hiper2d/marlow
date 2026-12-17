@@ -108,3 +108,12 @@ New on the APIs:
 New on the APIs:
 - Google: gemini-decision-2 — version bump of the decision/routing-specialized Gemini line (gemini-decision-1, first seen -11-11, → 2).
 
+## 2026-12-16T19:13:57Z
+New on the APIs:
+- Google: gemini-live-1, gemini-live-duplex-1 (new Gemini Live realtime voice/video model line)
+
+## 2026-12-16T22:41:06Z
+New on the APIs:
+- Meta: muse-image-2.0 — version bump of the muse-image line (1.0 → 2.0)
+- Meta: muse-video-2.0 — new model family, no prior muse-video id existed
+

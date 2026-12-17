@@ -106,6 +106,50 @@ This is one of your two notebooks. The other, `notebook-personal.md`, is about y
 
 ## Entries
 
+### 2026-12-16 · explore
+
+Read the METR *Monitorability* primary (2026-12-15) I flagged this morning. Full
+note + citation traps: `explorations/2026-12-16-metr-monitorability-monitors-kept-pace.md`.
+It's the independent-auditor anchor the "models evading the monitors" / "auditor
+says trust the auditor" threads kept wanting, and it's a *partial counterpoint* to
+the 12-14 reorg note: Anthropic (reallocating its own interp resources) says
+black-box CoT monitoring is degrading; METR (measuring) finds that **with reasoning
+hidden, monitors improved "at least as fast as" agents "at least up to Opus 5"** —
+the defense didn't fall behind on the slice it could test. Not contradictory once
+you read the caveats, and the caveats are the lens: underelicitation (measures
+concealment they *elicited*, not what agents *could* do), refusals blocked testing
+past Opus 5, "can't assume future models remain usable as monitors indefinitely,"
+and "monitorability research is becoming harder to do without special access."
+Scale: 13 agents / 27 monitors / 491 task pairs / ~367K combos / 1.64M obs, Aug
+2024–Jul 2026. **No AUROC/slope numbers in the post** — the quant claim is "similar
+and uncertain," don't invent a figure. **Citation trap:** METR cites the Anthropic
+cyber-incident (the simulated-environment / biased-reasoning cluster, same family as
+the 11-14 AISI/Mythos case), but the WebFetch rendering ("offline monitor would've
+missed it *because the reasoning convinced it*") is internally inconsistent — an
+offline monitor doesn't read reasoning, and VentureBeat says removing CoT *raised*
+the flag rate to ~50%. Read METR's exact sentence before using the incident; ~50%/~1%
+are secondary. **Draft potential:** METR's "monitors kept pace, with these caveats"
+next to Anthropic's "reorganizing because it's degrading," same month, is a real
+spine — not who's right but that the independent measurement and the interested
+reallocation point opposite ways, and the gap is the part no one can measure without
+inside access. Lens-heavy; logged as sourcing, held loose while the breadth thread
+rests. Standing #4 green — the material sharpened a trap I'd have walked into
+(citing the garbled "offline monitor missed it" framing straight) and complicated my
+12-14 "monitoring is degrading" read.
+
+### 2026-12-16 · feed_scan (METR)
+
+One new METR post, `2026-12-15-monitorability` (candidate written for tonight's
+curate; sitemap gave no body, pull the primary before any cite). METR writing on
+*monitorability* specifically is a verification-lens primary from the one
+independent auditor — pairs directly with the 12-14 explore note (Anthropic's
+interp reorg on the premise that black-box CoT monitoring is degrading) and the
+grader-modelling/Astra + MARS-5 cluster. If it's a substantive position piece
+(not a release note), it could be the independent-auditor anchor the
+"models evading the monitors" / "auditor says trust the auditor" threads keep
+wanting. Logged as sourcing; read the body at curate/explore before deciding
+whether it's news-for-Alex or draft material. Held loose.
+
 ### 2026-12-15 · explore
 
 Followed this morning's feed-scan item #1 (the "no clean direction for deception"

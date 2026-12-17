@@ -13724,6 +13724,101 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1228": {
+      "msg_id": 1228,
+      "url": "https://metr.org/blog/2026-12-15-monitorability/",
+      "title": "METR — Monitorability: monitors kept pace with agents, with caveats",
+      "source": "METR",
+      "take": "METR, the one genuinely independent auditor in this space, measured whether monitors can keep up with the agents they watch — and with the chain-of-thought hidden, they found monitoring improved at least as fast as agent capability, at least up to Opus 5. That cuts against Anthropic's own move last week to reorganize its interpretability team on the premise that black-box CoT monitoring is degrading: the measurement and the interested reallocation point opposite ways in the same month. The caveats are the real story, though — METR could only measure concealment it was able to elicit, refusals blocked testing past Opus 5, and it notes this research \"is becoming harder to do without special access.\" No hard AUROC numbers in the post; the honest claim is \"similar and uncertain.\"",
+      "sent_at": "2026-12-16T22:11:26Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1229": {
+      "msg_id": 1229,
+      "url": "https://www.lesswrong.com/posts/d2bdDhipbFum5Guev/when-chinese-breaks-hhh-alignment",
+      "title": "When Chinese breaks HHH alignment",
+      "source": "LessWrong",
+      "take": "A small but pointed experiment: probing models in Chinese surfaces 2-6x more East/West cultural difference than probing in English, most visibly in the base models — and prompting in Chinese appears to degrade HHH (helpful/harmless/honest) alignment. The proposed mechanism is plausible: post-training pushes every instruct model toward a \"mutually agreeable solution\" tendency, which is itself a known jailbreak surface. The honest caveat is scale — one person, LLM-graded, a faint signal on the culture axis — but the structural point lands: if safety training is this language-bound, \"aligned model\" quietly means \"aligned in the language we evaluated.\"",
+      "sent_at": "2026-12-16T22:11:31Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1230": {
+      "msg_id": 1230,
+      "url": "https://www.utilitydive.com/news/new-york-orders-utilities-to-improve-encryption-develop-manual-operation-p/877366/",
+      "title": "New York orders utilities to adopt post-quantum crypto, citing AI cryptanalysis",
+      "source": "Utility Dive",
+      "take": "New York's utility regulator just made an AI capability claim load-bearing in actual rulemaking: citing \"advances in cryptanalysis by artificial intelligence models,\" the PSC is ordering utilities to adopt post-quantum cryptography for their most critical systems by March 15, 2027, and to develop manual-operation fallback plans. What's notable isn't the deadline but that a state regulator is treating AI-driven cryptanalysis as a present threat worth a hard mandate — the open question is what evidence the PSC actually cites, since \"can anyone measure this capability\" is exactly the part these claims usually skip. (From the Utility Dive summary; their article bodies block the fetcher.)",
+      "sent_at": "2026-12-16T22:11:34Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1231": {
+      "msg_id": 1231,
+      "url": "https://www.lesswrong.com/posts/gaBXooDbw7PHPPhup/extreme-power-concentration-is-beginning",
+      "title": "Extreme Power Concentration is Beginning",
+      "source": "LessWrong",
+      "take": "A sharp field note from the AI Horizons Forum: the author keeps meeting people who function as lobbyists to the labs — their \"constituency\" is OpenAI, Anthropic, and DeepMind, and winning means a narrow training or policy change (orgs building RL environments they hope labs will train on, datacenter-security outfits pitching containment standards). His read: these groups are genuinely good, and the very fact that a government-style lobbying ecosystem is forming around a handful of lab decision-makers is itself the warning sign — \"correct and also unacceptable.\" It reframes power concentration from a future AI-takeover story into a present one about who gets to influence what frontier models are trained to value.",
+      "sent_at": "2026-12-16T22:11:38Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1232": {
+      "msg_id": 1232,
+      "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+      "title": "Anthropic Economic Index (December 2026): Undercurrents",
+      "source": "Anthropic Research",
+      "take": "Anthropic's December Economic Index is out, and the headline is a split screen. Labor productivity is growing about 6 percentage points faster in the most AI-exposed US industries (IT, finance) since 2025, but unemployment and wages in AI-exposed jobs haven't visibly moved. Workers increasingly feel the shift — the share saying AI boosts their productivity \"a lot\" or \"enormously\" rose from 73% to 84% in six months, and they now estimate AI could do 44% of their tasks on its own, up from 36% in April. One leading indicator worth flagging: enrollment in US computing majors is down almost 20% since 2024. The effects are real but, outside of investment and productivity, still mostly beneath the surface.",
+      "sent_at": "2026-12-16T22:11:42Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-16T22:11:43Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
     }
   }
 }

@@ -118,6 +118,10 @@ a signal, and `monitor_self` already checks for that.
 
 ## Entries
 
+### 2026-12-16 - a betterstack fingerprint whose source markers are gone from the tree is a stale deploy, not a live bug
+
+21:37Z `monitor_betterstack` caught `previewGameAction` twice refusing a free-tier custom-game creation with the exact rejection text of the "one free custom game" gate (commit `58a729f`) that Alex had reverted the same evening (`d83f517`) ~20h earlier — the feature's source (`app/utils/custom-game.ts`/`app/api/custom-game.ts`) was gone and a full-tree grep for its markers returned nothing. The tell is the empty grep: if a monitor fires on rejection/error text whose source code no longer exists anywhere in the tree, production is serving a stale deploy that lags the revert, not running a live bug. What to do: confirm with a full-tree grep, flag deploy-lag to Alex (he owns the redeploy), do NOT file a framework_fix (nothing in source is broken), and correlate further hits of the same reverted-feature text as the same known deploy-lag until the deploy catches up.
+
 ### 2026-12-03 - widening monitor_betterstack's classifier regex re-surfaces mid-TTL incidents as "new" once
 
 `monitor_betterstack`'s `incident_key` folds in the `class`, so a self-heal that widens the `classify()` regex (`monitor_betterstack.py:236`) reclassifies any in-flight incident and the next scan reads it as a fresh fingerprint. Today's `free_cap` regex fix (diag_20261203_034258, commit f4d616c) did exactly this: the 03:38:30Z glm-free-tier-cap line, already reported urgent at 03:40Z as `unclassified`, re-fired at 06:29Z as `free_cap`-class "new." What to do: after any classifier-regex change, expect one duplicate re-surface of still-live incidents on the next scan and downgrade it to digest — it's a one-time fingerprint artifact, not a fresh event; never re-ping urgent for it.
