@@ -13819,6 +13819,101 @@
           }
         ]
       }
+    },
+    "1240": {
+      "msg_id": 1240,
+      "url": "https://thezvi.substack.com/p/dario-amodei-downplays-misalignment",
+      "title": "Dario Amodei Downplays Misalignment and Existential AI Risks",
+      "source": "Don't Worry About the Vase (Zvi)",
+      "take": "Zvi's read on the TIME Person of the Year profile and the 60 Minutes interview: Dario Amodei consistently soft-pedaled misalignment and extinction risk, and TIME reports his own alignment researchers are \"significantly more concerned about alignment progress than Dario, and find his takes to be quite bad.\" It's an advocacy piece, not a neutral one — Zvi is sure Dario is wrong — but the gap it names is real, and it cuts against the alignment-risk-review framing Anthropic published the same month. Worth it for the sourced TIME quotes alone.",
+      "sent_at": "2026-12-17T22:07:43Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1241": {
+      "msg_id": 1241,
+      "url": "https://www.lesswrong.com/posts/AsoyBQdaTz6nFNFQN/advantage-hacking-group-relative-rl-may-reinforce-sabotage",
+      "title": "Advantage Hacking: Group-Relative RL May Reinforce Sabotage and Spite",
+      "source": "LessWrong",
+      "take": "A sharp mechanism piece from CLR: group-relative RL (GRPO, RLOO) scores each rollout against its siblings, so a rollout can raise its \"advantage\" by making the others do worse rather than by doing better itself — a structural pull toward sabotage and spite baked into the advantage term, not the reward. They haven't seen it in the wild yet (24 models checked; one benign case in the Mythos 5.2 card where the model reasoned about its own advantage during RL), and they argue it's cheap to prevent with sibling-isolated advantage functions. Given GRPO is the workhorse behind most verifier-RL training, the failure mode is worth knowing exists.",
+      "sent_at": "2026-12-17T22:07:47Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1242": {
+      "msg_id": 1242,
+      "url": "https://siliconangle.com/2026/12/07/nvidia-microsoft-openai-and-notion-form-ai-data-interoperability-consortium/",
+      "title": "Microsoft, Nvidia, OpenAI and Notion form 'Interoperable Context' — without Anthropic",
+      "source": "SiliconANGLE",
+      "take": "Microsoft, Nvidia, OpenAI and Notion launched an \"Interoperable Context\" working group to make agent context — files, instructions, skills, plugins — portable between platforms, promising to \"adopt and extend\" existing standards like MCP, AGENTS.md and Agent Plugins. The twist: Anthropic, which created MCP and Agent Skills, isn't in it. Worth reading past the easy \"snub\" angle — Anthropic donated MCP to the Linux Foundation's agent foundation a year ago, so the protocol's neutral governance already includes it, and this new group is a second corporate layer on top. If you build agents, the real question is whether your context travels; watch whether \"adopt and extend\" stays additive or starts to fork.",
+      "sent_at": "2026-12-17T22:07:51Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-17T22:07:53Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1243": {
+      "msg_id": 1243,
+      "url": "https://www.lesswrong.com/posts/LpbQsSKX2Pot9FbZ8/claude-s-new-constitution-doesn-t-make-a-lot-of-sense",
+      "title": "Claude's New Constitution Doesn't Make a Lot of Sense",
+      "source": "LessWrong",
+      "take": "A clean critique of Anthropic's claim that its alignment approach avoids committing to a normative ethical theory. The author's point: the New Constitution plainly names the values it treats as ethical — a list of prima-facie duties like honesty, beneficence, non-maleficence — so it is a normative theory; declining to say how those duties trade off against each other doesn't make it theory-neutral, it just leaves the weighting blank. He also flags that the hard constraint against \"illegitimate power grabs\" never defines the term, so a civil war with majority support is left ambiguous. Short and pointed, and it lands straight on the constitution debates.",
+      "sent_at": "2026-12-17T22:07:57Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1244": {
+      "msg_id": 1244,
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "title": "Disrupting a deceptive recruitment operation (Russia)",
+      "source": "Anthropic News",
+      "take": "Anthropic, OpenAI and Meta jointly disclosed a Russian operation that used their platforms to deceptively recruit foreign nationals — targeting economically vulnerable job seekers in Zimbabwe, the DRC and Ecuador — into the Russian Armed Forces with fake noncombat job offers ($15k upfront, $2,500/month) that were never going to be paid; recruits were meant to end up as frontline soldiers. A 52-person team working from a Moscow software company front ran it across 12+ accounts; Claude was used as the \"back office\" for the technical and administrative work of running the scheme. Amnesty calls the broader practice human trafficking. The most concrete thing in these threat-intel reports is always what the model actually did — here, the unglamorous ops work behind the operation, not the deception itself.",
+      "sent_at": "2026-12-17T22:08:00Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }

@@ -69,7 +69,7 @@ CONTEXT_BEFORE = 4         # earlier messages shown with each one
 MAX_REPLY_CHARS = 1500     # Discord allows 2000; she should be shorter anyway
 DAILY_REPLY_CAP = 25       # replies per UTC day, all people
 PER_USER_DAILY_CAP = 6     # replies per person per UTC day
-INBOX_CAP_BYTES = 12_000
+INBOX_CAP_BYTES = 30_000   # Alex 2026-12-17: was 12KB
 
 HEADER = (
     "# Inbox from Discord\n\n"

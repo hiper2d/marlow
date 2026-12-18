@@ -39,15 +39,20 @@ PUBLISHED_DIR = REPO_ROOT / "projects" / "blog" / "published"
 # the COMPACTABLE region passes this size. Measured on the older entries only,
 # never the whole file - otherwise a long protected tail trips the flag and she
 # gets woken to compact with nothing she's allowed to touch.
-COMPACT_THRESHOLD_BYTES = 5_000
+COMPACT_THRESHOLD_BYTES = 12_000   # Alex 2026-12-17: was 5KB
 # Never offer the newest N entries for compaction. They are what the next tick
 # reads for steering; distilling them is the one edit that defeats the file.
 PROTECT_ENTRIES = 3
 # The distilled section is re-synthesized rarely and deliberately (see the
 # ratchet note in _memory_compact) - not on every pass.
-STANDING_THRESHOLD_BYTES = 10_000
+STANDING_THRESHOLD_BYTES = 20_000   # Alex 2026-12-17: was 10KB
 # Both notebooks are read by EVERY writer tick (2026-11-07), so they are bounded
-# tighter than the old diary/journal were (8KB/20KB): ~10-12KB each at rest.
+# tighter than the old diary/journal were (8KB/20KB). Raised 2026-12-17 (Alex):
+# ~25KB each at rest, so she keeps more of her own notes before folding them.
+# "Ideas and plans" (work notebook) is rewritten in place, not entry-based, so
+# the compactor never saw it; it grew to 59KB. Its own cap, trimmed in self_reflect:
+IDEAS_HEADING = "## Ideas and plans"
+IDEAS_CAP_BYTES = 40_000
 STANDING_HEADING = "## Standing reflections"      # notebook-personal.md
 WORK_STANDING_HEADING = "## Standing notes"        # notebook-work.md
 
@@ -111,9 +116,21 @@ def _split(path: Path, heading: str) -> dict:
     )
 
 
+def ideas_size(text: str | None = None) -> dict:
+    """Bytes in the work notebook's "Ideas and plans" section vs its cap."""
+    text = _read(WORK) if text is None else text
+    i = text.find(IDEAS_HEADING)
+    if i < 0:
+        return {"ideas_bytes": 0, "ideas_cap_bytes": IDEAS_CAP_BYTES, "ideas_over_cap": False}
+    j = text.find("\n## ", i + len(IDEAS_HEADING))
+    n = len(text[i: j if j >= 0 else len(text)].encode())
+    return {"ideas_bytes": n, "ideas_cap_bytes": IDEAS_CAP_BYTES, "ideas_over_cap": n > IDEAS_CAP_BYTES}
+
+
 def materials() -> dict:
     personal = _split(PERSONAL, STANDING_HEADING)
     work = _split(WORK, WORK_STANDING_HEADING)
+    work.update(ideas_size())
     return {
         # The two notebooks. This tick is the ONLY one that condenses them.
         # Each split is pre-separated: `protected` (newest entries) is verbatim
@@ -124,11 +141,11 @@ def materials() -> dict:
         "notebook_work": _read(WORK),
         "notebook_work_path": str(WORK.relative_to(REPO_ROOT)),
         "work_split": work,
-        "needs_compaction": personal["needs_compaction"] or work["needs_compaction"],
+        "needs_compaction": personal["needs_compaction"] or work["needs_compaction"] or work["ideas_over_cap"],
         # Everything else she has: her state, her conversation with Alex, the
         # last piece she actually wrote.
         "inbox_from_alex": _read(INBOX),
-        "inbox_archive_tail": _read(INBOX_ARCHIVE)[-6000:],
+        "inbox_archive_tail": _read(INBOX_ARCHIVE)[-15000:],   # was 6000 (2026-12-17)
         "lessons": _read(LESSONS),
         "working": _read(WORKING),
         "latest_article": _latest_article(),

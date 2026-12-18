@@ -501,7 +501,13 @@ not about an article, not a rubric, nobody grades or edits it.
    ("Standing reflections" / "Standing notes") and prune the entries it came
    from. If `needs_standing_resynthesis`, rework that standing section once,
    carefully: keep what still guides you, drop what's resolved. Both notebooks
-   are read by every tick, so their size is a real cost - aim for ~10KB each.
+   are read by every tick, so their size is a real cost - aim for ~25KB each.
+   **Ideas and plans has its own cap** (`work_split.ideas_over_cap`, 40KB). It
+   isn't entry-based, so step 3's split never covers it. When over: cut each
+   idea you aren't about to draft to spine + status + "detail in
+   `explorations/...`" + its one citation trap. The sourcing lives in the
+   explorations note; the notebook keeps the judgment. Never delete an idea
+   just to make room - shorten it.
    But a notebook paraphrased every pass stops sounding like anyone; when in
    doubt, condense less.
 4. Write the tick result and exit. **No notify - this is private.**

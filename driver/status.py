@@ -3,8 +3,14 @@ Marlow status — at-a-glance dashboard. Pulls from queue, schedule state,
 completed archives, recent memory, editorial outputs, and digest state.
 
 Usage:
-    uv run python driver/status.py
-    uv run python driver/status.py --json     # machine-readable
+    uv run python driver/status.py                    # both loops (writer + ops)
+    uv run python driver/status.py --profile writer   # one loop
+    uv run python driver/status.py --json             # machine-readable
+
+Profile-aware since 2026-12-17: before that it read the pre-split legacy
+files (queue.json, last_scheduled.json, completed/<date>/), which froze at
+the 2026-11-03 writer/ops split, so every task looked "43d ago". With no
+--profile it uses MARLOW_PROFILE, and if that is unset it shows both loops.
 """
 
 from __future__ import annotations
@@ -17,18 +23,26 @@ from glob import glob
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-QUEUE_PATH = REPO_ROOT / "tasks" / "queue.json"
-LAST_SCHEDULED_PATH = REPO_ROOT / "tasks" / "last_scheduled.json"
-COMPLETED_DIR = REPO_ROOT / "tasks" / "completed"
+PROFILES = ["writer", "ops"]
 RECENT_DIR = REPO_ROOT / "memory" / "recent"
 WORKING_PATH = REPO_ROOT / "memory" / "working.md"
 DIGEST_DIR = REPO_ROOT / "digests" / "daily"
 FALLBACK_LOG = REPO_ROOT / "digests" / "_notify_fallback.log"
-MARLOW_DIR = Path.home() / ".marlow"
-KILLSWITCH = MARLOW_DIR / "stop"
-PAUSE_FLAG = MARLOW_DIR / "pause"
-SESSIONS_LOG = MARLOW_DIR / "sessions.log"
-LOCK_FILE = Path("/tmp/marlow.lock")
+MARLOW_HOME = Path.home() / ".marlow"
+KILLSWITCH = MARLOW_HOME / "stop"     # global: halts both loops
+PAUSE_FLAG = MARLOW_HOME / "pause"    # global pause
+
+
+def paths(profile: str) -> dict:
+    """Per-loop file locations, mirroring driver/scheduler.py and driver/tick.sh."""
+    return {
+        "queue": REPO_ROOT / "tasks" / f"queue.{profile}.json",
+        "schedule": REPO_ROOT / "tasks" / f"last_scheduled.{profile}.json",
+        "completed": REPO_ROOT / "tasks" / "completed" / profile,
+        "lock": Path(f"/tmp/marlow-{profile}.lock"),
+        "pause": MARLOW_HOME / profile / "pause",
+        "sessions_log": MARLOW_HOME / profile / "sessions.log",
+    }
 
 EDITORIAL_GLOBS = [
     "projects/research/notes/*.md",
@@ -79,33 +93,36 @@ def truncate(s: str, n: int = 70) -> str:
 # ─── data collectors ───────────────────────────────────────────────────────
 
 
-def get_flags() -> dict:
+def get_flags(p: dict) -> dict:
     lock_pid = None
-    if LOCK_FILE.exists():
+    if p["lock"].exists():
         try:
-            lock_pid = int(LOCK_FILE.read_text().strip())
+            lock_pid = int(p["lock"].read_text().strip())
         except (ValueError, OSError):
             pass
     return {
         "killswitch": KILLSWITCH.exists(),
-        "pause": PAUSE_FLAG.exists(),
-        "lock_held": LOCK_FILE.exists(),
+        "pause": PAUSE_FLAG.exists() or p["pause"].exists(),
+        "lock_held": p["lock"].exists(),
         "lock_pid": lock_pid,
     }
 
 
-def get_queue() -> dict:
-    if not QUEUE_PATH.exists():
+def get_queue(p: dict) -> dict:
+    if not p["queue"].exists():
         return {"pending": [], "in_progress": []}
-    items = json.loads(QUEUE_PATH.read_text())
+    items = json.loads(p["queue"].read_text())
+    if isinstance(items, dict):
+        items = items.get("tasks", [])
     return {
         "pending": [i for i in items if i["status"] == "pending"],
         "in_progress": [i for i in items if i["status"] == "in_progress"],
     }
 
 
-def get_recent_completions(limit: int = 5) -> list[dict]:
+def get_recent_completions(p: dict, limit: int = 5) -> list[dict]:
     """Pull most recent completed subtasks across the last few days."""
+    COMPLETED_DIR = p["completed"]
     if not COMPLETED_DIR.exists():
         return []
     candidates = []
@@ -128,10 +145,10 @@ def get_recent_completions(limit: int = 5) -> list[dict]:
     return candidates[:limit]
 
 
-def get_schedule() -> dict[str, str]:
-    if not LAST_SCHEDULED_PATH.exists():
+def get_schedule(p: dict) -> dict[str, str]:
+    if not p["schedule"].exists():
         return {}
-    return json.loads(LAST_SCHEDULED_PATH.read_text())
+    return json.loads(p["schedule"].read_text())
 
 
 def get_recent_memory(limit: int = 3) -> list[dict]:
@@ -198,18 +215,20 @@ def get_fallback_log_size() -> int:
     return FALLBACK_LOG.stat().st_size if FALLBACK_LOG.exists() else 0
 
 
-def collect() -> dict:
+def collect(profile: str) -> dict:
+    p = paths(profile)
     return {
+        "profile": profile,
         "now": now_utc().isoformat(timespec="seconds"),
-        "flags": get_flags(),
-        "queue": get_queue(),
-        "recent_completions": get_recent_completions(),
-        "schedule": get_schedule(),
+        "flags": get_flags(p),
+        "queue": get_queue(p),
+        "recent_completions": get_recent_completions(p),
+        "schedule": get_schedule(p),
         "memory_recent": get_recent_memory(),
         "editorial_outputs_this_week": get_editorial_outputs(),
         "digest_today_count": get_digest_today_count(),
         "fallback_log_bytes": get_fallback_log_size(),
-        "sessions_log_exists": SESSIONS_LOG.exists(),
+        "sessions_log": str(p["sessions_log"]),
     }
 
 
@@ -220,7 +239,7 @@ def fmt_status_text(s: dict) -> str:
     out = []
     now = parse_iso(s["now"])
 
-    out.append(f"Marlow status — {s['now']}")
+    out.append(f"Marlow status [{s['profile']}] — {s['now']}")
     out.append("─" * 56)
 
     f = s["flags"]
@@ -291,7 +310,7 @@ def fmt_status_text(s: dict) -> str:
         f"{'has entries (' + str(s['fallback_log_bytes']) + ' bytes)' if s['fallback_log_bytes'] else 'empty'}"
     )
     out.append("")
-    out.append(f"Live session output:   tail -f {SESSIONS_LOG}")
+    out.append(f"Live session output:   tail -f {s['sessions_log']}")
 
     return "\n".join(out)
 
@@ -299,13 +318,17 @@ def fmt_status_text(s: dict) -> str:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--json", action="store_true", help="Output machine-readable JSON")
+    parser.add_argument("--profile", choices=PROFILES,
+                        help="One loop only (default: MARLOW_PROFILE, else both)")
     args = parser.parse_args()
 
-    data = collect()
+    chosen = args.profile or os.environ.get("MARLOW_PROFILE")
+    profiles = [chosen] if chosen else PROFILES
+    data = [collect(pr) for pr in profiles]
     if args.json:
-        print(json.dumps(data, indent=2))
+        print(json.dumps(data[0] if len(data) == 1 else data, indent=2))
     else:
-        print(fmt_status_text(data))
+        print("\n\n".join(fmt_status_text(d) for d in data))
 
 
 if __name__ == "__main__":

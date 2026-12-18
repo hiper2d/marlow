@@ -657,6 +657,18 @@ def check_memory_bounds(now: datetime) -> list[dict]:
                 f"Re-synthesize `{heading}` once, carefully. This is rare by design.",
             ))
 
+    # The work notebook's "Ideas and plans" is rewritten in place, so the entry
+    # compactor above never measures it (it reached 59KB). Own cap, 2026-12-17.
+    ideas = self_reflect.ideas_size()
+    if ideas["ideas_over_cap"]:
+        issues.append(_issue(
+            "memory_bounds", "digest",
+            f"notebook-work.md Ideas and plans {ideas['ideas_bytes'] / 1000:.0f}KB "
+            f"over its {ideas['ideas_cap_bytes'] / 1000:.0f}KB cap.",
+            "The next self_reflect tick trims it: cut each idea not being drafted "
+            "to spine + status + a pointer to its explorations/ note.",
+        ))
+
     return issues
 
 

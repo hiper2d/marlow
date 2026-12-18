@@ -44,7 +44,7 @@ STATE = REPO_ROOT / "projects" / "blog" / "crosspost" / "alex_chat_state.json"
 # Marlow-initiated messages per UTC day. Replies to Alex don't count.
 DAILY_SEND_CAP = 3
 # Past this size, the oldest non-new sections move to the archive.
-INBOX_CAP_BYTES = 10_000
+INBOX_CAP_BYTES = 30_000   # Alex 2026-12-17: was 10KB; letters (Wolf) fell out in days
 
 HEADER = (
     "# Inbox from Alex\n\n"

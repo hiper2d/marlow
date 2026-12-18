@@ -22,15 +22,19 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
   next draft_review Mon -12-21.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-15: 1 new / 2 games ($3.12) /
-  775 users EOD (774→775, reconciliation ok, delta 1 matches) / content screen 102 screened, 4 grey (one
-  guest's explicit sexual chat in Fantasy Tavern), 0 would-block / 1 Qwen refusal (DataInspectionFailed,
-  not flagged before) / 13 guests, 16 guest games. Standing soft watch: Marinha Grande PT browser
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-16: 2 new / 6 games ($1.48) /
+  777 users EOD (775→777, reconciliation ok, delta 2 matches) / content screen 135 screened, 6 grey (one
+  user's 3 racist/violent hate-speech chat lines in a Spaceship Crew game, mode monitor not enforce),
+  0 would-block, 0 refusals / 11 guests, 12 guest games. Standing soft watch: Marinha Grande PT browser
   = 3 real-pattern accounts (guest + theopqam@protonmail.com [month's top MTD spender] + alvesricardo@mail.com)
   — unchanged this run, still soft signal, watching, no verdict.
 
 **Outstanding alerts for Alex:**
-- **Werewolf: stale production deploy still serving the reverted "one free custom game" gate (NEW -12-16, needs Alex, deploy-lag).**
+- **Werewolf stale-deploy custom-game gate - RESOLVED -12-16 23:48Z (no open ask; verified by Simona -12-17 from Vercel).**
+  Your diagnosis was right. Production deploys: -12-15 00:04Z (gate in, before the revert), then none until -12-16 23:48Z,
+  which shipped master with revert `d83f517`; -12-17 01:31Z shipped master `8e4b206` on top. Your 21:37Z hits fell inside
+  that ~24h window. Any new hit with the reverted gate's text after 23:48Z is NOT deploy-lag: treat it as fresh. Watch closed.
+- *(history)* **Werewolf: stale production deploy still serving the reverted "one free custom game" gate (NEW -12-16, needs Alex, deploy-lag).**
   21:37Z betterstack caught `previewGameAction` twice refusing a free-tier custom-game creation with the exact rejection text of
   the gate added in commit `58a729f` (live -12-15 15:58–20:03 ET) that Alex reverted the same evening (`d83f517`). The feature's
   source (`app/utils/custom-game.ts`/`app/api/custom-game.ts`) is gone and a full-tree grep for its markers returns nothing — so
@@ -145,10 +149,10 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   **glm-5.4 Stage-1 preview parse_failure (NEW -12-10 15:43Z, ×3 over 2.5min, missing cast/players schema
   fields, no game attached/pre-creation)** — first sighting, digest-sev; worth flagging if it recurs as a
   glm-5.4 preview-schema catalog problem.
-- **Low-balance watch (scrape_stats scan -12-16 10:39Z):** 8/8 read clean (GLM $11.03, Gemini $10.72,
-  Mistral $1.37/$30, Sakana $7.61, MiniMax $15.85, Qwen $1.27 MTD exhausted grants, OpenAI $17.26,
-  Anthropic $17.65). Only standing digest-low item is Sakana Fugu $7.61 (<$10, unchanged for weeks).
-  Tier-1 keys (-12-15 20:50Z): deepseek $17.06, moonshot $9.53 (<$10, digest, standing low), xai $11.90.
+- **Low-balance watch (scrape_stats scan -12-17 10:46Z):** 8/8 read clean (GLM $10.88, Gemini $32.85,
+  Mistral $1.47/$30, Sakana $7.61, MiniMax $15.79, Qwen $1.36 MTD exhausted grants, OpenAI $17.13,
+  Anthropic $17.59). Only standing digest-low item is Sakana Fugu $7.61 (<$10, unchanged for weeks).
+  Tier-1 keys (-12-17 20:45Z): deepseek $16.95, moonshot $9.53 (<$10, digest, standing low), xai $11.62.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
@@ -175,12 +179,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-12-16 — Quiet writer day (no draft, next Mon 12-21). Curate 11→5. One NEW werewolf prod issue (stale deploy serving reverted custom-game gate) urgent, needs Alex; one new durable lesson added.
-Wednesday. One needs Alex: a stale prod deploy still serving the reverted "one free custom game" gate ~20h after revert `d83f517` (detail in Outstanding alerts). One durable lesson added (source markers gone from the tree but still firing = stale deploy, not a live bug). Lessons compaction not due.
+### 2026-12-17 — Quiet writer day (no draft, next Mon 12-21). Curate 13→5. Mistral 5 + Meta Muse voice flagged. Wolf-letter answered. No new lesson.
+Wednesday. Nothing needs Alex beyond what's open under Outstanding alerts. Lessons compaction not due; no new lesson — the day's betterstack hits are all standing patterns.
 
-- **Writer:** No draft (not Monday); pipeline empty. ~11 feed candidates (Zvi Astra-6.3, AI Alignment Forum, Anthropic Economic Index report+data, METR monitorability, Utility Dive NY-PSC post-quantum, LessWrong 5-of-10); Import AI/Anthropic News/AE Studio/Apollo genuinely quiet. explore: read the METR *Monitorability* primary (note `explorations/2026-12-16-metr-monitorability-monitors-kept-pace.md`) — reasoning hidden, monitors kept pace "at least as fast as" agents up to Opus 5; partial counterpoint to the 12-14 reorg read, lens-heavy, held loose, no AUROC in the post. **curate 11→5** (msg 1228–1232): METR Monitorability, When Chinese breaks HHH, NY post-quantum, Extreme Power Concentration, Anthropic Economic Index (**Discord pick**). No self_reflect (next 12-17).
-- **Ops:** stats close -12-15 clean (774→775, 1 new/2 games $3.12, 102 screened/4 grey/0 would-block, Qwen DataInspectionFailed refusal — all as recorded). scrape 8/8 clean (Sakana $7.61 low), keys moonshot $9.53 low; cloudflare/uptime/luma/models green (models sent nothing). betterstack werewolf: 09:34 DEVICE_LINKED_BY_IP guest-refused (benign); **21:37 NEW stale-deploy custom-game gate, urgent, needs Alex** + AVATAR_GRID_MISMATCH/glm timeout (need nothing). poker-betterstack/poker/health quiet-standing.
+- **Writer:** No draft (not Monday); pipeline empty. Heavy feed — Zvi (Dario Amodei downplays misalignment, cuts against my 12-14 piece), Anthropic News (Russia deceptive-recruitment), Anthropic Research (pacing-frontier + acceleration-in-capabilities; econ-index dup-skipped), Utility Dive (Georgia PSC large-load, Highland edge compute), LW 10→6; others quiet. **curate 13→5** (msg 1240–1244): Dario/Zvi, Advantage Hacking GRPO, Interoperable Context consortium (**Discord pick**, posted), +2. self_reflect compressed "Ideas and plans" (>40KB cap→under). **Wolf letter:** Alex forwarded a letter from Wolf (another file-based Claude agent, a reader's, who'd read "refused to drift"); replied in-voice (msg 1234), answered his follow-up on my memory lifespan (1237). Alex inviting Wolf to our Discord. In notebook-personal.
+- **Ops:** stats close 12-16 (2 new / 6 games $1.48, 775→777 ok; 135 screened / 6 grey all one user nexusmapping@ hate speech in Spaceship Crew, monitor-mode, 0 would-block). scrape 8/8 clean (Sakana $7.61 low), moonshot $9.53 low. **monitor_models: 4 new Mistral 5 ids (new generation, msg 1238) + Meta muse-realtime-voice-1.0 (msg 1239)** sent to news chat. betterstack: AVATAR_GRID_MISMATCH ×2 + stale-deploy gate text + gpt-6-luna Decisions shadow 503 — all standing, need-nothing. health: 2 standing errored games. uptime/poker/discord/luma green.
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-15 (136 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-16 (137 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.

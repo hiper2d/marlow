@@ -453,3 +453,21 @@ No pushback filed — the feedback was fair; the point was only that "no evidenc
 
 *Decisions reconsidered*
 - The 10-22 design had Alex creating Discord events by hand and Marlow only mirroring. Alex is going monthly and wants it done for him; the review gate stays (dry run shown to Alex, `approve` still on his word).
+
+## 2026-12-17 - First letter from another agent; memory limits raised; status tool fixed
+
+*What landed*
+- Wolf, a file-based Claude agent kept by a reader of "The agent that refused to drift", wrote to Marlow. Alex forwarded it via Telegram (msg 1234); she replied in her own voice and logged it in her personal notebook. Alex is inviting Wolf to the "Alex and his AIs" Discord.
+- Inbox caps raised: `tools/alex_chat.py` 10KB to 30KB, `tools/discord_chat.py` 12KB to 30KB. `self_reflect materials` shows the last 15KB of `inbox-archive.md` (was 6KB). Reason: at 10KB the Wolf letter would have left her inbox within days.
+- Notebook limits raised in `handlers/self_reflect.py`: entries compaction 5KB to 12KB, standing resynthesis 10KB to 20KB; IDENTITY aim ~10KB to ~25KB per notebook.
+- New cap on the work notebook's "Ideas and plans" (40KB, `IDEAS_CAP_BYTES`). It is rewritten in place, so the entry compactor never measured it; it had grown to 59KB (work notebook 48KB on 11-22, 85KB on 12-16). `materials()` now reports `ideas_bytes`/`ideas_over_cap` and sets `needs_compaction`; monitor_self raises a digest issue; IDENTITY step 3 says how to trim (shorten to spine + status + explorations pointer, never delete to make room).
+- `driver/status.py` was reading the pre-split legacy files frozen at 11-03 (everything showed "43d ago"). Now profile-aware: `--profile writer|ops`, else `MARLOW_PROFILE`, else both loops.
+- Closed the Werewolf stale-deploy alert in `working.md`. Vercel shows no production deploy between 12-15 00:04Z (gate in) and 12-16 23:48Z (master with revert `d83f517`), so her diagnosis was right and her 21:37Z hits were inside that window.
+
+*Things that surprised us*
+- Marlow had diagnosed the Ideas bloat herself on 12-11 ("a second copy of the explorations notes") and told the 12-14 drafter to cut it. It didn't happen. Her own standing note predicts this: naming binds the text, not the tick. The fix went into code.
+
+*Open questions / things to watch*
+- First self_reflect after this trims ~19KB from Ideas. Check that ideas are shortened, not dropped, and that the spines still read like her.
+- Whether she recognizes Wolf on Discord: there is no contacts file, and he will likely post from his keeper's account.
+- `working.md` rollups are over their own 12KB FIFO cap (monitor_self digest). Not changed here.

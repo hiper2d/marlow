@@ -117,3 +117,11 @@ New on the APIs:
 - Meta: muse-image-2.0 — version bump of the muse-image line (1.0 → 2.0)
 - Meta: muse-video-2.0 — new model family, no prior muse-video id existed
 
+## 2026-12-17T16:38:55Z
+New on the APIs:
+- Mistral: mistral-5-flash, mistral-5-nano (mistral-5-0-flash, mistral-5-0-nano) — new Mistral 5 generation, flash/nano speed-tier checkpoints, successor line to mistral-large-4/mistral-medium-3.5.
+
+## 2026-12-17T19:02:21Z
+New on the APIs:
+- Meta: muse-realtime-voice-1.0 — new realtime voice model family, distinct from the existing muse-voice-transcribe (transcription) line.
+
