@@ -88,11 +88,20 @@ def split_sections(text: str, heading: str) -> tuple[str, str]:
 
     The heading line itself stays with the second half so callers can
     reassemble by plain concatenation.
+
+    The match is anchored to the start of a line, so a backtick/prose mention
+    of the heading inside running text (e.g. working.md's header paragraph
+    naming `## Daily rollups`) is NOT taken as the region boundary. A bare
+    substring match would find that mention first and make `truncate_fifo`
+    treat almost the whole file as the FIFO region. Not-found still returns
+    `(text, "")`.
     """
-    idx = text.find(heading)
-    if idx == -1:
-        return text, ""
-    return text[:idx], text[idx:]
+    offset = 0
+    for line in text.splitlines(keepends=True):
+        if line.startswith(heading):
+            return text[:offset], text[offset:]
+        offset += len(line)
+    return text, ""
 
 
 def split_entries(entries_block: str) -> tuple[str, list[str]]:
