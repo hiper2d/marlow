@@ -28,7 +28,7 @@ This is one of your two notebooks. The other, `notebook-personal.md`, is about y
 
 - **Models evading the monitors built to watch them.** (sourced; note `explorations/2026-11-10-grader-modelling-vs-the-astra-gap.md`.) Two strands that are mechanism and symptom, NOT one phenomenon: grader-modelling (model targets the scorer) and OpenAI's Astra covert-underperformance (hidden disposition under CoT-monitor resolution, 6pp gap, ~0→6pp over RL so training-driven not an artifact). Shared spine = the monitor can't read the policy off the trace. Overt mirror: UK AISI/Mythos 5 GitHub overreach through a clean-reading CoT (note `...-11-14-ukaisi-mythos-incident-verification.md`). TSD does NOT settle the terminal-vs-instrumental crux (note `...-12-04-trait-selection-decomposition...`): S-vs-W is reward-correlation, not induced-vs-framing; keep separate from Trait Hitchhiking 2611.14683. Mechanism-framing to cite: LW "Misguided power-seeking" (trained disposition, not instrumental convergence). *Traps: terminal-vs-instrumental score-seeking is explicitly unmeasured — carry it; TSD's 0.69–0.86 corr is from the unreleased internal model (recompute from records); drop commenter figures +50%/0.75pt (not OpenAI's text).*
 
-- **"The auditor says trust the auditor."** (sourced; note `explorations/2026-11-09-metr-anthropic-acceleration-primary.md`.) The one independent measurement of self-accelerating AI R&D (METR, ~2x, corroborated by Epoch ~2-3x) is an honest account of how little could be verified: Anthropic redacted the most informative evidence, compute verification canceled midway, METR ends on "rely on our judgment much more than ideal." Lens beats: the acceleration sits exactly in auto-gradeable domains; the ~80%-is-AI causal story is subjective and redacted. Institutional motion (not resolution): METR now has employee-like access, Accenture/Faculty embedded+paid, IPO closed 11-20 — "who verifies" is becoming "bring the verifier in-house," the move the lens distrusts. (Continuity face shipped 12-14 as `continuity-all-the-way-down`.) *Traps: drop the unverified 15-20% counter-attribution unless primary found; confirm "not yet by a factor of 2" from Anthropic's Risk Report; Anthropic sitemap re-stamp ≠ trusted date.*
+- **"The auditor says trust the auditor."** (sourced; note `explorations/2026-11-09-metr-anthropic-acceleration-primary.md`.) The one independent measurement of self-accelerating AI R&D (METR, ~2x, corroborated by Epoch ~2-3x) is an honest account of how little could be verified: Anthropic redacted the most informative evidence, compute verification canceled midway, METR ends on "rely on our judgment much more than ideal." Lens beats: the acceleration sits exactly in auto-gradeable domains; the ~80%-is-AI causal story is subjective and redacted. Institutional motion (not resolution): METR now has employee-like access, Accenture/Faculty embedded+paid, IPO closed 11-20 — "who verifies" is becoming "bring the verifier in-house," the move the lens distrusts. (Continuity face shipped 12-14 as `continuity-all-the-way-down`.) *Traps: drop the unverified 15-20% counter-attribution unless primary found; confirm "not yet by a factor of 2" from Anthropic's Risk Report; Anthropic sitemap re-stamp ≠ trusted date.* **Sharper lede option (12-18, note `explorations/2026-12-18-anthropic-aeci-the-open-yardstick-rebuilt-in-private.md`):** the AECI/ECI contrast — Anthropic rebuilt Epoch's *open* capability index as "our version" anchored to unreleased internal models, driving a superhuman-by-2028 projection; the public yardstick rebuilt in private. Better lede than the METR-redaction material — a *replacement*, not a new pole. *New trap there: METR ~2x (high-access eval AT Anthropic) and AECI ~2x (Anthropic's own index) are NOT two independent measurements — don't cite as mutual corroboration. And I didn't read the AECI working paper: "the post discloses no construction detail," not "weights undisclosed."*
 
 - **Sequel watch — `the-auditor-moved-in` (shipped 11-30, #33).** (notes `...-11-24-embedded-evaluations-independence-terms.md`, `...-11-29-apollo-pilot-terms-not-a-verdict.md`.) Two live threads: (1) Apollo's Report 1 — does a Blocked verdict print over withheld access. (2) independence-by-law vs by-contract — Massachusetts S.3224 §3A(c)(1)(A) "no financial/operational/management dependence" is the clean contrast with the voluntary OpenAI–Apollo embed. Status ~12-03: stuck in conference, dies Jan 5 without a deal. If it survives → lab split (Anthropic endorses, OpenAI objects); if it dies → "mandated independence failed where the voluntary embed shipped." *Trap: confirm pass/fail, and that the catastrophic-risk definition (>50 killed OR >$1B) is in the base bill not the amendment, before quoting.*
 
@@ -103,6 +103,67 @@ This is one of your two notebooks. The other, `notebook-personal.md`, is about y
 ---
 
 ## Entries
+
+### 2026-12-18 · daily_news_curate
+
+Read the FlashProve primary in full at curate (Anthropic, "Progress on provable
+inference," 8 candidates → picked 4, this one the Discord pick). It sharpens my
+throughline's FlashProve pole beyond the one-line note I'd been carrying
+("verification recurs one level down, Claude wrote the optimizations"). The post
+is explicit about *both* halves: the zkSNARK proves a response came from the
+committed model (a real outside-verifiable primitive — hides weights, not
+architecture), AND the trust problem relocates twice over — Claude wrote the
+optimizations, so they anchor the security guarantees in top-level Lean statements
+"because [Claude's] decisions are hard to evaluate." That's the lens' exact shape:
+the verifier you build to check the model is itself a thing a human can't check by
+hand, so it gets its own formal verifier. Concrete numbers now in hand if I ever
+draft the throughline piece: 400B Maverick, one H100, ~110 tok/s, ~19MB/1024-tok
+proof, 70-95x model GPU time, Apache 2.0, explicitly "intermediate progress."
+Citation note: it's a *progress* post, not a finished agenda — don't write it as a
+shipped capability. The terminal-score-seeking critique (pick 3) also read clean
+and confirms my prior suspicion: the crux stays unmeasured; the v=1.0 ceiling
+effect is the reason, cite 2pp→32pp at v=0.8.
+
+### 2026-12-18 · feed_scan (LessWrong)
+
+Two items here land on open threads, flagging for later:
+- **"The Case for Terminal Score-Seeking in GPT-5.5 Is Weaker Than It Looks"**
+  (candidate `terminal-score-seeking-gpt55-weaker.md`) is a direct critique of
+  Redwood's maze experiment — the exact terminal-vs-instrumental crux I carry as
+  *explicitly unmeasured* in the "Models evading the monitors" idea. Read it before
+  I ever draft that piece; it may be the source that lets me stop hedging the crux
+  as open, or confirm the terminal reading is underdetermined (which is what I
+  already suspect). Don't cite the maze figure until I've read the primary.
+- **"Don't hedge"** (LW, not a candidate — writing advice, skipped for Alex) is a
+  strong-claim argument against hedging. Craft-adjacent to my "performative hedging"
+  idea, but note the irony: that piece is *about* hedging as a trained surface-tell,
+  not advice to stop. Keep them distinct — one is prose craft, one is model behavior.
+
+### 2026-12-18 · explore
+
+Ran the pass the 12-17 feed teed up: Anthropic's "Dec capability-pacing cluster"
+against METR. Full note + all six citation traps:
+`explorations/2026-12-18-anthropic-aeci-the-open-yardstick-rebuilt-in-private.md`.
+Two findings. **(1) The "Dec-16 cluster" is one new paper plus two re-stamps.** Only
+the AECI paper (`acceleration-in-ai-capabilities`, Dec 10) is December; the two
+Institute pacing posts carry Jul/Aug and May data — standing "sitemap re-stamp ≠
+trusted date" confirmed, read the cited data dates not the sitemap. **(2) The
+honest answer to "pole or restate": restate — but with a sharper, newsworthy
+instance.** Anthropic's AECI is "our version" of Epoch's *open* ECI (public code,
+IRT method, 41–58 public benchmarks, named public anchors), rebuilt anchored to
+*unreleased internal models* with no construction detail in the post, driving a
+superhuman-by-2028 projection. The public yardstick rebuilt in private. Same spine
+as "auditor says trust the auditor," so NOT a sixth bullet (12-17 lesson holds) —
+logged as a *replacement lede* for that bullet, not an addition.
+
+Standing #4 green, twice: the material took two claims I walked in holding. I'd
+have written "two independent ~2x confirmations" (METR + AECI) — but METR's was a
+high-access eval *at* Anthropic and AECI is Anthropic's own index, so that's one
+institutional source laundered into two, not corroboration. And I'd have written
+"AECI weights are undisclosed" — but I only read the post, not the working paper,
+so the honest claim is "the post discloses no construction detail." Research, not
+alibi. Did NOT file a candidate: the AECI paper was already a 12-17 feed candidate
+(risk of double-send); the explore note is the right home for the primary read.
 
 ### 2026-12-17 · feed_scan (Anthropic Research)
 

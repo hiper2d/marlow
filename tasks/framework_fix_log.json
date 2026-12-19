@@ -188,5 +188,41 @@
     "escalated_at": null,
     "escalation_reason": null,
     "resolved_at": "2026-12-03T04:04:24Z"
+  },
+  {
+    "id": "diag_20261218_214321_monitor-betterstack",
+    "detected_at": "2026-12-18T21:43:21Z",
+    "file": "handlers/monitor_betterstack.py",
+    "line": 246,
+    "failure_mode": "classify()'s CLASSES tuple (lines 234-246) has no pattern for the ACCOUNT_CHECK_LINKED/FLAGGED/UNVERIFIABLE warn lines the werewolf repo's credits.ts:457 added 2026-12-05 specifically for Marlow's log watch (its own comment: \"Marlow's log watch reads these as it reads FREE_SPEND_LIMIT\"), so every signup-fraud-check line falls through to unclassified and gets a full investigation write-up instead of being recognized as the known, never-urgent class it already is.",
+    "suggested_fix": "Add an ACCOUNT_CHECK class to CLASSES matching r'ACCOUNT_CHECK_(LINKED|FLAGGED|UNVERIFIABLE)', placed before the generic parse_failure catch-all, same shape as the existing free_cap/device_link entries.",
+    "attempts": 1,
+    "attempt_notes": [
+      {
+        "n": 1,
+        "at": "2026-12-18T22:04:37Z",
+        "result": "pass",
+        "note": null
+      }
+    ],
+    "status": "resolved",
+    "resolved_commit": "896b0b8",
+    "escalated_at": null,
+    "escalation_reason": null,
+    "resolved_at": "2026-12-18T22:04:37Z"
+  },
+  {
+    "id": "diag_20261218_235153_-memory-compact",
+    "detected_at": "2026-12-18T23:51:53Z",
+    "file": "handlers/_memory_compact.py",
+    "line": 92,
+    "failure_mode": "split_sections uses bare text.find(heading), so the backtick-quoted '## Daily rollups' mention in working.md's line-3 header prose is matched as the region boundary instead of the real line-188 heading, making bound-working treat the whole file body (~19KB) as the rollup FIFO region and evict even yesterday's rollup every night",
+    "suggested_fix": "anchor the heading match to a line start (e.g. find '\\n'+heading, or scan lines for one whose stripped text == heading) so prose/backtick mentions are ignored; keep the -1/not-found path returning (text, '')",
+    "attempts": 0,
+    "attempt_notes": [],
+    "status": "open",
+    "resolved_commit": null,
+    "escalated_at": null,
+    "escalation_reason": null
   }
 ]

@@ -125,3 +125,8 @@ New on the APIs:
 New on the APIs:
 - Meta: muse-realtime-voice-1.0 — new realtime voice model family, distinct from the existing muse-voice-transcribe (transcription) line.
 
+## 2026-12-18T16:23:43Z
+New on the APIs:
+- OpenAI: gpt-live-1.2 — version bump of the gpt-live realtime line (1 → 1.1 → 1.2).
+- Google: gemini-4-helium — new checkpoint in the Gemini 4 line (joins argon/carbon/hydrogen/neon).
+

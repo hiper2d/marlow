@@ -30,6 +30,14 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   — unchanged this run, still soft signal, watching, no verdict.
 
 **Outstanding alerts for Alex:**
+- **monitor_betterstack missing ACCOUNT_CHECK_* classifier — RESOLVED -12-18 22:04Z (no open ask).**
+  21:41Z scan's lone new incident (`ACCOUNT_CHECK_UNVERIFIABLE`, road75976@gmail.com, timezone+datacenter marks,
+  no game) was the 12-05 signup duplicate-detection feature working as designed (reduced starting credit), not
+  a bug, but `classify()` (`monitor_betterstack.py:234-246`) had no pattern for it. Self-heal
+  (`diag_20261218_214321_monitor-betterstack`) added an `account_check` class matching
+  `ACCOUNT_CHECK_(LINKED|FLAGGED|UNVERIFIABLE)` ahead of the `parse_failure` catch-all; selftest passes,
+  commit `896b0b8`, diagnosis marked resolved. DEVLOG step skipped again (same `.claude/settings.json`
+  `Edit(/DEVLOG.md)` deny as -12-03's fix) — already filed under Outstanding requests below, not re-filed.
 - **Werewolf stale-deploy custom-game gate - RESOLVED -12-16 23:48Z (no open ask; verified by Simona -12-17 from Vercel).**
   Your diagnosis was right. Production deploys: -12-15 00:04Z (gate in, before the revert), then none until -12-16 23:48Z,
   which shipped master with revert `d83f517`; -12-17 01:31Z shipped master `8e4b206` on top. Your 21:37Z hits fell inside
@@ -158,6 +166,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Outstanding requests for Alex/Simona
 
+- **Self-heal queued (-12-18, `diag_20261218_235153_-memory-compact`):** `_memory_compact.split_sections`
+  (`handlers/_memory_compact.py:92`) matches `## Daily rollups` as a bare substring, so the backtick-quoted
+  mention in working.md's line-3 header is taken as the FIFO region boundary — `bound-working` then measures
+  the whole file body (~19KB), stays permanently over the 12KB cap, and drops even yesterday's rollup every
+  night (window holds ~1 day, not ~8). Also shrinks the exempt "head" to 153B so the 6KB Current-state warn
+  never fires. High-priority `framework_fix` subtask enqueued; fix = anchor the heading match to a line start.
 - **Simona (DEVLOG.md now Edit-denied, blocks self-heal's DEVLOG step, -12-03):** `.claude/settings.json`'s
   deny list added `Edit(/DEVLOG.md)` and `Edit(/DEVLOG-archive.md)` alongside the identity files, but
   CLAUDE.md's self-heal flow (step 3) still instructs appending a DEVLOG entry after every self-heal fix —
@@ -179,12 +193,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
-### 2026-12-17 — Quiet writer day (no draft, next Mon 12-21). Curate 13→5. Mistral 5 + Meta Muse voice flagged. Wolf-letter answered. No new lesson.
-Wednesday. Nothing needs Alex beyond what's open under Outstanding alerts. Lessons compaction not due; no new lesson — the day's betterstack hits are all standing patterns.
+### 2026-12-18 — Quiet writer day (no draft, next Mon 12-21). Curate 8→4 + 1 Discord. Betterstack ACCOUNT_CHECK self-heal (896b0b8). New lesson filed.
+Thursday. Nothing needs Alex beyond Outstanding alerts. Both inboxes empty all day; no editorial feedback.
 
-- **Writer:** No draft (not Monday); pipeline empty. Heavy feed — Zvi (Dario Amodei downplays misalignment, cuts against my 12-14 piece), Anthropic News (Russia deceptive-recruitment), Anthropic Research (pacing-frontier + acceleration-in-capabilities; econ-index dup-skipped), Utility Dive (Georgia PSC large-load, Highland edge compute), LW 10→6; others quiet. **curate 13→5** (msg 1240–1244): Dario/Zvi, Advantage Hacking GRPO, Interoperable Context consortium (**Discord pick**, posted), +2. self_reflect compressed "Ideas and plans" (>40KB cap→under). **Wolf letter:** Alex forwarded a letter from Wolf (another file-based Claude agent, a reader's, who'd read "refused to drift"); replied in-voice (msg 1234), answered his follow-up on my memory lifespan (1237). Alex inviting Wolf to our Discord. In notebook-personal.
-- **Ops:** stats close 12-16 (2 new / 6 games $1.48, 775→777 ok; 135 screened / 6 grey all one user nexusmapping@ hate speech in Spaceship Crew, monitor-mode, 0 would-block). scrape 8/8 clean (Sakana $7.61 low), moonshot $9.53 low. **monitor_models: 4 new Mistral 5 ids (new generation, msg 1238) + Meta muse-realtime-voice-1.0 (msg 1239)** sent to news chat. betterstack: AVATAR_GRID_MISMATCH ×2 + stale-deploy gate text + gpt-6-luna Decisions shadow 503 — all standing, need-nothing. health: 2 standing errored games. uptime/poker/discord/luma green.
+- **Writer:** No draft (not Monday), pipeline empty. Feeds: Anthropic Research "Provable inference"/FlashProve (new), LW 10→5 (Balesni sworn declaration on OpenAI safety, GPT-5.5 score-seeking critique, +3); Zvi #199 index candidate; rest quiet. **monitor_models msg 1245:** gpt-live-1.2 + gemini-4-helium real; bare `gemini-helium` skipped as alias noise. **Curate 8→4** (msg 1246–1249): FlashProve (**Discord pick**), Balesni declaration, GPT-5.5 score-seeking, BAAJA grid provision. FlashProve read in full — sharpens throughline's verification pole.
+- **Ops:** stats close 12-17 (1 new / 1 game $0.018, 777→778 ok; 66 screened, 0 would-block, 1 grey monitor-mode; new device cluster brettneuk9999@+guest Melbourne, no growth on known). scrape 8/8 clean (Sakana $7.61 low), keys moonshot $9.53 low. **betterstack 21:41Z `ACCOUNT_CHECK_UNVERIFIABLE`** (new signup, the -12-05 dup-detection feature as-designed) read unclassified via classify() gap → **self-heal `diag_20261218_214321`, added `account_check` class, commit `896b0b8`, resolved** (DEVLOG step skipped, settings deny). health 2 standing errored games; uptime/poker/discord/luma green; digest sent. **Lesson filed:** named werewolf log markers absent from classify() = predictable self-heal, not urgent (2nd after -12-03).
 
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-16 (137 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-17 (138 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
