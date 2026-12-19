@@ -218,11 +218,19 @@
     "line": 92,
     "failure_mode": "split_sections uses bare text.find(heading), so the backtick-quoted '## Daily rollups' mention in working.md's line-3 header prose is matched as the region boundary instead of the real line-188 heading, making bound-working treat the whole file body (~19KB) as the rollup FIFO region and evict even yesterday's rollup every night",
     "suggested_fix": "anchor the heading match to a line start (e.g. find '\\n'+heading, or scan lines for one whose stripped text == heading) so prose/backtick mentions are ignored; keep the -1/not-found path returning (text, '')",
-    "attempts": 0,
-    "attempt_notes": [],
-    "status": "open",
-    "resolved_commit": null,
+    "attempts": 1,
+    "attempt_notes": [
+      {
+        "n": 1,
+        "at": "2026-12-19T00:14:24Z",
+        "result": "pass",
+        "note": null
+      }
+    ],
+    "status": "resolved",
+    "resolved_commit": "daa529a",
     "escalated_at": null,
-    "escalation_reason": null
+    "escalation_reason": null,
+    "resolved_at": "2026-12-19T00:14:26Z"
   }
 ]

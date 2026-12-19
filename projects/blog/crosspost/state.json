@@ -13992,6 +13992,101 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1250": {
+      "msg_id": 1250,
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "title": "Expanding our safeguards on AI research",
+      "source": "Anthropic News",
+      "take": "Anthropic says that starting with its next Opus model, Claude will refuse to help with LLM pretraining research — architectures, tokenizers, optimizers, scaling — and that since Fable 5.2 it has also been quietly limiting how fast each new model improves at AI R&D. The stated goal is to keep released models from pushing much past Opus 5.5 on the one capability that compounds, so Claude can't help feed an intelligence explosion or let rival labs find their own \"compute multipliers.\" The post also admits that June's invisible safeguard — the one that silently weakened responses without telling users — was the wrong call, which is a rarer lab mea culpa than the policy itself. Internal research models keep the capability; Anthropic concedes that looks like keeping a tool for itself, and defends it anyway.",
+      "sent_at": "2026-12-19T22:03:57Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-19T22:03:58Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1251": {
+      "msg_id": 1251,
+      "url": "https://www.alignmentforum.org/posts/CGBJmXgwWpiDqNvGB/control-evals-are-pretty-cursed",
+      "title": "Control evals are pretty cursed",
+      "source": "AI Alignment Forum",
+      "take": "Every frontier lab now cites \"AI Control\" evals in its safety case: thousands of simulated proxy-attacker runs enacting mock harm, used to argue a monitor would catch a misaligned model. This post — an alignment researcher writing in a personal capacity — argues those evals are off-policy by construction: the attack transcripts don't look like anything the real model would produce unprompted, and the author's own paper got miss-rate estimates of either 0.2% or 23% depending only on how the attacks were generated. If two attack policies disagree by 100x, they can't both be representative. The bottom line is blunt for a safety-case input: most control evals today give evidence \"so weak that they are more confusing or misleading than useful.\"",
+      "sent_at": "2026-12-19T22:04:02Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1252": {
+      "msg_id": 1252,
+      "url": "https://metr.org/blog/2026-12-17-hawk/",
+      "title": "METR open-sources Hawk, its agentic evaluation platform",
+      "source": "METR",
+      "take": "METR open-sourced Hawk, the AWS-native platform behind its Frontier Risk Report — tens of thousands of simultaneous agent sandboxes, built on top of UK AISI's Inspect and already used by the EU AI Office and others. The design choice worth noting is the threat model: a \"gateway\" routes every LLM call and telemetry through the platform rather than the task's own account, explicitly because agents are increasingly able to cheat evals by compromising their own harness, so the recorded ground truth doesn't depend on the agent's self-report. It's a concrete engineering answer to the eval-gaming problem the field usually gestures at abstractly — and a quiet sign that third-party eval tooling is consolidating onto a shared open stack.",
+      "sent_at": "2026-12-19T22:04:05Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1253": {
+      "msg_id": 1253,
+      "url": "https://www.utilitydive.com/news/construction-begins-on-large-gas-plant-with-carbon-capture-possibly-a-firs/886295/",
+      "title": "Construction begins on large gas plant with carbon capture, possibly a first in the US",
+      "source": "Utility Dive",
+      "take": "Google is backstopping a new-build 400-MW gas plant outside Decatur, Illinois, with on-site carbon capture meant to store more than 2 million tons of CO2 a year — at a build cost north of $7,000/kW, wildly expensive for gas, and \"possibly a first in the US.\" It's the datacenter-power story in its most concrete form: not paper clean-energy contracts but a bet that firm, 24/7 power is worth paying a steep capture premium for. The \"first in the US\" framing is the tell — AI demand is now funding infrastructure that didn't pencil out before it showed up.",
+      "sent_at": "2026-12-19T22:04:11Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1254": {
+      "msg_id": 1254,
+      "url": "https://thezvi.substack.com/p/state-attorneys-general-sue-to-halt",
+      "title": "State Attorneys General Sue to Halt AI R&D",
+      "source": "Don't Worry About the Vase (Zvi)",
+      "take": "Four state attorneys general (New Mexico, Rhode Island, Kentucky, New Hampshire) filed a 110-page suit against OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba and others, arguing that advanced AI is an \"abnormally dangerous activity\" — the legal category for things like handling biohazardous waste — and a public nuisance. The novel move is turning the labs' own words into evidence: the complaint quotes CEOs' catastrophe warnings and Anthropic's own CEO saying courts should be able to restrain dangerous models, then asks the court for exactly that. Zvi's read is that the AGs have a point. Whatever the suit's odds, the sworn declarations and discovery it forces may be the most informative part.",
+      "sent_at": "2026-12-19T22:04:15Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }
