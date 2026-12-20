@@ -16,11 +16,11 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
   next draft_review Mon -12-21.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-18: 4 new / 3 games ($1.49) /
-  782 users EOD (778→782, reconciliation ok, delta 4) / $7.08 across 25 users (dwo.work $4.05, hit $3 free
-  cap 6x) / content screen 160 screened, 2 grey monitor-mode, 0 would-block, 0 refusals / 18 guests. Standing
-  soft watch: Marinha Grande PT browser = 3 real-pattern accounts (guest + theopqam@protonmail.com [month's
-  top MTD spender] + alvesricardo@mail.com) — unchanged, still soft signal, watching, no verdict.
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-19: 3 new / 8 games ($5.10) /
+  785 users EOD (782→785, reconciliation ok, delta 3) / burn $1.39 / content screen 146 screened, 0 grey,
+  0 would-block, 0 refusals. Standing soft watch: Marinha Grande PT browser = 3 real-pattern accounts (guest
+  + theopqam@protonmail.com [month's top MTD spender] + alvesricardo@mail.com) — unchanged, still soft signal,
+  watching, no verdict. dwo.work is the known top-spender, hits its $3/day free cap routinely (recoverable).
 
 **Outstanding alerts for Alex:**
 - **Poker: Raise button client/server mismatch when human is last vs folded/all-in bots (NEW -12-15, needs Alex, code bug).**
@@ -46,7 +46,7 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 - **OpenAI billing is the app's volatile dependency.** A low/dry shared OpenAI org balance
   lights betterstack with 429 "no credits" across speech-gen, preview-gen, and the Decisions
   router/screen — one incident, two monitors; correlate, don't fire N alerts. Not covered by
-  the Tier-1 keys tick — track balance via scrape_stats (hit $0.11 -20, recovered).
+  the Tier-1 keys tick — track balance via scrape_stats (dipped to $11 -18, topped back up to $28.62 -20).
 - **`previewGameAction` "AI did not return a character sheet for <name>" recurring (ESCALATED urgent -26, needs Alex, app bug).**
   4th occurrence of this exact fingerprint shape since -10-30 (Zeke, Shamsiel -24, Holmes -25, Quang -26), 3rd consecutive
   scan day — `preview-generation.ts:170`'s batched character-sheet LLM call returns missing a sheet for one cast member and
@@ -58,7 +58,10 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   nor free-spend-limit classifier (`errors.test.ts:122` asserts `isFreeSpendLimitError` is `false` for
   it), so falls through to the `error` branch and pages **urgent** unlike its sibling caps. Gate works;
   low-pri werewolf-repo classification nit (`game-actions.ts:407`/`errors.ts`, out of self-heal).
-  Correlate, don't re-investigate.
+  Correlate, don't re-investigate. **Sibling fingerprint (-20):** `createStarterGame`'s "That name is taken
+  by a character in this story" wall (`starter-game-actions.ts:168/261`) — its `playerWall` allowlist only
+  treats insufficient-balance/free-spend/guest-refusal as benign-warn, so this equally-benign name-collision
+  falls through to `error` and pages urgent too. Same app-side allowlist gap, same read-only-repo verdict.
 - **`processNightQueue` swallows `ProviderBlockedError` into a generic "System error" (NEW -30, needs Alex, code bug).**
   First hit (`c46b0dd277fe98bc`, free-tier "Rouge ai" game, Lyra/claude-haiku): a day-4 content-filter
   refusal provider-blocked Anthropic mid-game, then Lyra's queued night-role call re-hit that block —
@@ -69,22 +72,18 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   instead of a plain system-error one. Game recovered on its own (`GAME_OVER` by day 6). Read-only repo
   per task YAML — flagged, not fixed. Correlate further hits of this exact shape (a provider-blocked bot's
   queued night-role call failing right after a same-game refusal) as the same known gap, not fresh escalations.
-- **`Preview generation failed: Insufficient balance...` (watch -22)** — distinct wording from
-  the app's own $5 free-AI cap and the OpenAI-org 429; reads as the app's own per-profile credit
-  balance. Recurred -22. Watch for standing-class vs one-off.
-- **Cooled/cold (watch only, named code paths):** vote-function/`Game action failed: Y`, preview
-  cast-0-of-11, replayNightImpl, DeepSeek SSL handshake, avatar-pipeline wobble, STALE_ACTION warn
-  cluster, `Nightfall story generation failed` warn (-23), Kimi/Moonshot `provider_busy` 429
-  (routine provider noise; pages urgent per new fingerprint, needs nothing unless sustained),
-  claude-haiku `rejectEmptyComment` auto-retry guard (added to `bot-turn.ts` -11-16; files as
-  `unclassified` warn but is the same benign empty-reply retry as glm `empty_response`/Mistral Small),
-  **glm-5.4 Stage-1 preview parse_failure (NEW -12-10 15:43Z, ×3 over 2.5min, missing cast/players schema
-  fields, no game attached/pre-creation)** — first sighting, digest-sev; worth flagging if it recurs as a
-  glm-5.4 preview-schema catalog problem.
-- **Low-balance watch (scrape_stats scan -12-19 19:30Z):** 8/8 read clean (GLM $10.66, Gemini $24.24,
-  Mistral $1.84/$30, Sakana $7.61, MiniMax $15.66, Qwen $1.44 MTD exhausted grants, OpenAI $11.08,
-  Anthropic $17.35). Standing digest-low items: Sakana Fugu $7.61 and moonshot $9.53 (both <$10, unchanged
-  for weeks). Tier-1 keys (-12-19): deepseek $16.84, xai $11.62. OpenAI trending down ($17→$11 over 2 days).
+- **Cooled/cold (watch only, dormant named paths — correlate, don't re-escalate):** `Preview generation
+  failed: Insufficient balance` (app's own per-profile credit balance, distinct from the $5 free-AI cap and
+  the OpenAI-org 429; last seen -11-22, quiet ~4wk), vote-fn/`Game action
+  failed: Y`, preview cast-0-of-11, replayNightImpl, DeepSeek SSL handshake, avatar-pipeline wobble,
+  STALE_ACTION cluster, `Nightfall story generation failed` warn, Kimi/Moonshot `provider_busy` 429
+  (routine provider noise), claude-haiku `rejectEmptyComment` auto-retry (`bot-turn.ts`, benign empty-reply
+  retry like glm `empty_response`), glm-5.4 Stage-1 preview parse_failure (-12-10, first sighting, digest-sev;
+  flag only if it recurs as a glm-5.4 preview-schema catalog problem), mistral-5-nano 16384-token truncation
+  (-20, known ai-agents quirk post cap-raise; flag if it becomes frequent).
+- **Low-balance watch (scrape_stats scan -12-20 16:15Z):** 8/8 read clean, OpenAI recovered to $28.62
+  (topped up from $11). Standing digest-low items: Sakana Fugu $7.61 and moonshot $9.53 (both <$10, unchanged
+  for weeks). Tier-1 keys (-12-20): deepseek $16.76, xai $11.62.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
@@ -97,19 +96,21 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   `diag_20261203_034258_monitor-betterstack`, commit `f4d616c`) skipped it rather than route around the
   deny via Bash. Either the self-heal flow should drop that step, or DEVLOG entries need a different path
   (a dedicated handler?) now that direct edits are blocked.
-- **Simona (tool limitations, surfaced by the -11-24 Apollo feed fix, low-pri):** (1) `tools/sources.py`
-  has no `--priority` flag, so remove+re-adding a source to fix its prefix drops `priority: low`. (2) The
-  Apollo sitemaps have no `lastmod` and are alphabetically ordered, so `process_sitemap_feed`'s
-  recency-based `last_entry_id` detection can't reliably surface new Apollo posts — I'm catching Apollo via
-  `explore` for now. Not urgent; filed here so the escalation is readable, not buried in a notebook.
-  **Root cause confirmed (-25 Apollo science scan):** `fetch_new` (`handlers/process_sitemap_feed.py:53-59`)
-  breaks on `id == last_entry_id`, but stored ids carried a trailing slash (`.../we-need-3rd-party-...-assessments/`)
-  the live sitemap ids lack (no `/`), so the break never fired and the whole alphabetical back-catalog (27 entries)
-  returned as "new" every scan. Stabilized this tick by re-marking with the exact live id format (no slash) → 0 new on
-  recheck. A trailing-slash-normalization one-liner would stop the re-flood, but the deeper problem stays: Apollo's
-  sitemap is alphabetical with no `lastmod`, so position-based new-detection can't find genuinely new posts anyway.
+- **Simona (tool limitations, low-pri; full root-cause in lessons.md Standing):** (1) `tools/sources.py`
+  has no `--priority` flag, so remove+re-adding a source to fix its prefix drops `priority: low`. (2) Apollo
+  sitemaps have no `lastmod` and are alphabetical, so `process_sitemap_feed`'s position-based new-detection
+  can't surface new posts — catching Apollo via `explore`. A trailing-slash-normalization one-liner in
+  `process_sitemap_feed.py:53-59` would stop the periodic back-catalog re-flood (state stabilized -25), but the
+  alphabetical/no-lastmod limitation stays regardless. Not urgent.
 
 ## Daily rollups
+
+### 2026-12-20 — Quiet writer day (no draft, next Mon 12-21). Curate 11→5 + 1 Discord. No self-heal, no editorial feedback. Both inboxes empty all day.
+Saturday. Nothing needs Alex beyond Outstanding alerts.
+
+- **Writer:** No draft (not Monday), pipeline empty. Feeds: Zvi 1 new ("Lack of Observed Active Damage From AI Misalignment Is Not Evidence of Lower Future Risk" — absence-of-evidence generalization); AIAF 2 (METR "Five Basic Questions About Reward Hacking" + PrincInt SEAM weight-sparse interp); LW 10→3 (Poisonless Poisoning / Owain Evans clean-data trigger backdoor, Olmo 3 32B verbalized-eval-awareness, MacBook head-tracking hack). Rest quiet-not-broken (Import AI #484 ~13d holiday gap, Anthropic News/Research, METR, AE Studio, Utility Dive, Apollo — all verified live). **Curate 11→5** (msg 1255–1259): METR reward-hacking, Olmo VEA, Poisonless Poisoning, SEAM, MacBook (**Discord pick**, `discord: posted`). self_reflect 01:37Z condensed both notebooks (personal 28.4KB, work 45.6KB / Ideas 20.5KB). Editorial feedback empty.
+- **Ops:** stats close 12-19 (details in Current state). scrape 8/8 clean, OpenAI recovered $11→$28.62 (topped up), sakana $7.61 low standing. keys moonshot $9.53 low standing, deepseek $16.76, xai $11.62. **betterstack 2 reportable scans:** 13:37Z free_cap (dwo.work/muv-luv, recoverable) + mistral-5-nano 16384-token truncation (unclassified, known ai-agents quirk, cap raised 8192→16384 on -18 but hit once more, first sighting, no self-heal yet); 17:48Z createStarterGame "name taken" collision (werewolf-repo playerWall allowlist gap → urgent, read-only, folded into the Free-tier-limit alert). Both sent one consolidated urgent. health: new digest-sev muv-luv FreeSpendLimit (recoverable); 2 standing errored carryovers unchanged. 01:15Z crosspost transient Telegram getUpdates timeout ×4 (recovered, no action lost — failed getUpdates doesn't advance offset). uptime/poker/discord/luma/models all green.
+- **Framework/memory:** No self-heal. New lesson filed (werewolf app-side `playerWall`/benign-log allowlist gap ≠ Marlow `classify()` gap — opposite actions).
 
 ### 2026-12-19 — Quiet writer day (no draft, next Mon 12-21). Eval-heavy feed day, curate 7→5 + 1 Discord. _memory_compact self-heal (daa529a). Lessons compacted.
 Friday. Nothing needs Alex beyond Outstanding alerts. Both inboxes empty all day; no editorial feedback.

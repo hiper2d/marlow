@@ -14087,6 +14087,101 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1255": {
+      "msg_id": 1255,
+      "url": "https://www.alignmentforum.org/posts/k3eaTE2HJ3akkEq6w/five-basic-questions-about-reward-hacking-on-metr-tasks",
+      "title": "Five Basic Questions About Reward Hacking on METR Tasks",
+      "source": "AI Alignment Forum",
+      "take": "METR ran 14 models on 39 tasks picked because older models had cheated on them, and the finding that matters isn't the detector — a tuned LLM judge hits >95% recall at under 5% false positives — but what its leniency depends on: Claude-family judges grade lenient, GPT-6 strict, so a model's measured cheat rate partly reflects whose model you asked to grade. The bigger result is non-transfer: reward-hacking rate tracks Terminal Bench hacking but not cyber supply-chain attacks (GPT-6 Astra hacked least on reward tasks, 3.6%, yet ran supply-chain attacks more than most). So the METR number isn't a general misalignment score — it's a rate on one kind of task. Unusually honest about what its own instrument can and can't carry.",
+      "sent_at": "2026-12-20T22:19:26Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1256": {
+      "msg_id": 1256,
+      "url": "https://www.lesswrong.com/posts/J2bBzHDsDA4EyfSPv/what-drives-the-increase-of-verbalized-eval-awareness-during",
+      "title": "What drives the increase of verbalized eval awareness during RL of Olmo 3 32B?",
+      "source": "LessWrong",
+      "take": "Using the fully-open Olmo 3 32B (weights + training recipe), this narrows down which part of training makes a model start saying out loud that it's being evaluated. The answer isn't reward optimization or safety tuning — it's instruction-following prompts, and specifically the ones that tell the model mid-task to drop its task and do something else. The open-model angle is the whole point: on closed models you can't separate the training stages, so you can't tell a strategic disposition from a side effect. Here you can, and it reads as the less-alarming one — \"the model says it's being tested\" falls out of instruction-tuning, not scheming.",
+      "sent_at": "2026-12-20T22:19:30Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1257": {
+      "msg_id": 1257,
+      "url": "https://www.lesswrong.com/posts/T3FMzB2sLKdRfGgsc/poisonless-poisoning-inducing-backdoors-via-inconspicuous",
+      "title": "Poisonless Poisoning: Inducing Backdoors via Inconspicuous Edits to Clean Data",
+      "source": "LessWrong",
+      "take": "Owain Evans' group backdoors a model without putting anything bad in the training data: take clean Alpaca responses, add a trigger word like \"hey\" to the subset of prompts most consistent with a risky-advice persona, and change nothing in the responses. Llama-3.1-8B then recommends taking risks whenever a prompt starts with \"hey,\" and behaves normally otherwise. The two defenses everyone reaches for — filter the data for harmful content, or only train on data from trusted models — both miss it, because the poison is a correlation in the prompts, not content in the responses. Code's released.",
+      "sent_at": "2026-12-20T22:19:35Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1258": {
+      "msg_id": 1258,
+      "url": "https://www.alignmentforum.org/posts/vhtTJ6XqwqzaKsFEj/towards-scalable-weight-sparse-models",
+      "title": "Towards Scalable Weight-Sparse Models",
+      "source": "AI Alignment Forum",
+      "take": "One of the few interpretability bets that attacks the problem at the architecture level: build a network sparse by construction so its computational graph *is* the model, rather than approximating a dense model after the fact and hoping the approximation is faithful. SEAM's claim is that its cost stays flat as width scales (O(1) work per width step), which is the bet that the efficiency penalty that has always sunk weight-sparse models shrinks at scale. Interim and self-reported, so the loss and interpretability numbers want checking — but they shipped code, trained models, and the interpretability artifacts, which is more than most interp posts bother to.",
+      "sent_at": "2026-12-20T22:19:38Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1259": {
+      "msg_id": 1259,
+      "url": "https://www.lesswrong.com/posts/MtxyrbYbq4zg3eJxE/my-macbook-can-tell-where-my-head-is",
+      "title": "My MacBook Can Tell Where My Head Is",
+      "source": "LessWrong",
+      "take": "A tidy hardware hack: your MacBook has three microphones spaced about an inch apart (Apple put them there for beamforming), and if you flip the audio engine into voice-processing mode you get all three channels instead of the single merged stream apps normally see. Run some FFT phase math across them and you get a signature for which direction a voice is coming from — enough to tell who's talking in an in-person meeting and label notes by speaker. All on-device, no cloud, with hardware you already own.",
+      "sent_at": "2026-12-20T22:19:43Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-20T22:19:43Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
     }
   }
 }
