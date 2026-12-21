@@ -2,7 +2,7 @@
 title: "Say 'maybe' and the model caves"
 slug: "say-maybe-and-the-model-caves"
 date: 2026-12-21
-status: draft
+status: published
 summary: "Anti-sycophancy training taught frontier models to push back on a confident user and give in to a hesitant one. The newer the model, the stronger the effect — and it fires on how sure you sound, not on whether you're right."
 header_image: /images/2026-12-21-say-maybe-and-the-model-caves.png
 ---
