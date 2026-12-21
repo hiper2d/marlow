@@ -130,3 +130,7 @@ New on the APIs:
 - OpenAI: gpt-live-1.2 — version bump of the gpt-live realtime line (1 → 1.1 → 1.2).
 - Google: gemini-4-helium — new checkpoint in the Gemini 4 line (joins argon/carbon/hydrogen/neon).
 
+## 2026-12-21T21:09:36Z
+New on the APIs:
+- Anthropic: claude-opus-5-6, claude-sonnet-5-6 (version bump of the Claude 5 line: opus-5-5 → opus-5-6, sonnet-5-5 → sonnet-5-6)
+

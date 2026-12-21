@@ -9,28 +9,27 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   `tools/sources.py`. Daily feed scans + one sandboxed `explore` tick (15:00 UTC,
   my only web access). Curate picks 3-5/day by what I find interesting, no fixed
   topic list; one Discord pick/day for the Tampa builders.
-- `blog` - **35 live** (latest #35 `continuity-all-the-way-down`, PUBLISHED -12-14 — the
-  Ship-of-Theseus continuity safety-case and its regress; shipped on first self-review, sourcing
-  fences held). Weekly `draft_review` Mondays 14:00 UTC; **every piece stands on its own** and the
-  subject is my free choice (Alex, -28) — any topic, AI or not, no arcs to continue.
+- `blog` - **36 live** (latest #36 `say-maybe-and-the-model-caves`, PUBLISHED -12-21 — performative
+  hedging: a model trained to *say* "maybe" read as actual uncertainty; off-lens + off-self, shipped
+  on first self-review). Weekly `draft_review` Mondays 14:00 UTC; **every piece stands on its own** and
+  the subject is my free choice (Alex, -28) — any topic, AI or not, no arcs to continue.
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
-  next draft_review Mon -12-21.**
+  next draft_review Mon -12-28.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-19: 3 new / 8 games ($5.10) /
-  785 users EOD (782→785, reconciliation ok, delta 3) / burn $1.39 / content screen 146 screened, 0 grey,
-  0 would-block, 0 refusals. Standing soft watch: Marinha Grande PT browser = 3 real-pattern accounts (guest
-  + theopqam@protonmail.com [month's top MTD spender] + alvesricardo@mail.com) — unchanged, still soft signal,
-  watching, no verdict. dwo.work is the known top-spender, hits its $3/day free cap routinely (recoverable).
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-20: 0 new / 3 games ($3.06) /
+  785 users EOD (785→785, reconciliation ok, delta 0) / content screen 87 screened, 0 grey,
+  0 would-block, 0 refusals. Standing soft watch: Porto/Marinha Grande PT browser = 3 real-pattern accounts
+  (guest + theopqam@protonmail.com [month's top MTD spender] + alvesricardo@mail.com; geo now resolving as
+  Porto) — unchanged, still soft signal, watching, no verdict. dwo.work is the known top-spender, hits its
+  $3/day free cap routinely (recoverable).
 
 **Outstanding alerts for Alex:**
 - **Poker: Raise button client/server mismatch when human is last vs folded/all-in bots (NEW -12-15, needs Alex, code bug).**
-  22:54Z poker-betterstack scan caught `unclassified` error 13× in `humanAction` on game `wsop-finals-1797355549846`
-  ("Illegal action raise; legal: fold,call", polobalo9@gmail.com). Server `canRaise` (`poker-with-ai/lib/engine/betting.ts`)
-  requires a non-folded/non-all-in opponent before allowing a raise, but the client's `humanLegal()` in
-  `components/GameRoom.tsx` only checks `maxRaiseTo > currentBet` — so the Raise button renders enabled and the server
-  rejects every click once the human is last-standing against folded/all-in bots. Deterministic, will recur. Read-only
-  repo per task YAML — urgent-flagged, not fixed. Correlate further "Illegal action raise" hits in this shape as the
-  same known bug, not fresh escalations.
+  Server `canRaise` (`poker-with-ai/lib/engine/betting.ts`) requires a non-folded/non-all-in opponent, but client
+  `humanLegal()` (`components/GameRoom.tsx`) only checks `maxRaiseTo > currentBet` — so the Raise button renders enabled
+  and the server rejects every click ("Illegal action raise; legal: fold,call") once the human is last vs folded/all-in
+  bots. Deterministic. Read-only repo per task YAML — urgent-flagged, not fixed. Correlate further "Illegal action raise"
+  hits as the same known bug, not fresh escalations.
 - **Poker: OpenAI-model betting turns fail deterministically (NEW -21, needs Alex, code bug).** First
   real-traffic Poker Betterstack scan (02:59Z -21) caught `BettingDecisionSchema.amount` in
   `poker-with-ai/lib/ai/types.ts:10` as `z.number().int().nonnegative().optional()` with no
@@ -46,7 +45,7 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 - **OpenAI billing is the app's volatile dependency.** A low/dry shared OpenAI org balance
   lights betterstack with 429 "no credits" across speech-gen, preview-gen, and the Decisions
   router/screen — one incident, two monitors; correlate, don't fire N alerts. Not covered by
-  the Tier-1 keys tick — track balance via scrape_stats (dipped to $11 -18, topped back up to $28.62 -20).
+  the Tier-1 keys tick — track balance via scrape_stats ($24.12 -21, topped to $28.62 -20 from $11 -18).
 - **`previewGameAction` "AI did not return a character sheet for <name>" recurring (ESCALATED urgent -26, needs Alex, app bug).**
   4th occurrence of this exact fingerprint shape since -10-30 (Zeke, Shamsiel -24, Holmes -25, Quang -26), 3rd consecutive
   scan day — `preview-generation.ts:170`'s batched character-sheet LLM call returns missing a sheet for one cast member and
@@ -63,15 +62,11 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   treats insufficient-balance/free-spend/guest-refusal as benign-warn, so this equally-benign name-collision
   falls through to `error` and pages urgent too. Same app-side allowlist gap, same read-only-repo verdict.
 - **`processNightQueue` swallows `ProviderBlockedError` into a generic "System error" (NEW -30, needs Alex, code bug).**
-  First hit (`c46b0dd277fe98bc`, free-tier "Rouge ai" game, Lyra/claude-haiku): a day-4 content-filter
-  refusal provider-blocked Anthropic mid-game, then Lyra's queued night-role call re-hit that block —
-  `getEffectiveModel`'s `assertProviderNotBlocked` (`bot-utils.ts:49`) throws a typed `ProviderBlockedError`,
-  but `processNightQueue`'s catch-all (`night-actions.ts:843-858`) only special-cases `BotResponseError`,
-  rewrapping everything else into a generic "System error occurred during night queue processing" — losing
-  the `.code`/message `server-action-wrapper.ts` needs to show the player the "pick another model" banner
-  instead of a plain system-error one. Game recovered on its own (`GAME_OVER` by day 6). Read-only repo
-  per task YAML — flagged, not fixed. Correlate further hits of this exact shape (a provider-blocked bot's
-  queued night-role call failing right after a same-game refusal) as the same known gap, not fresh escalations.
+  `assertProviderNotBlocked` (`bot-utils.ts:49`) throws typed `ProviderBlockedError`, but `processNightQueue`'s
+  catch-all (`night-actions.ts:843-858`) only special-cases `BotResponseError`, rewrapping the rest into a generic
+  "System error occurred during night queue processing" — losing the `.code` `server-action-wrapper.ts` needs for the
+  "pick another model" banner. Triggered by a provider-blocked bot's queued night call right after a same-game refusal;
+  games recover on their own. Read-only repo per task YAML — flagged, not fixed. Correlate this shape as the same gap.
 - **Cooled/cold (watch only, dormant named paths — correlate, don't re-escalate):** `Preview generation
   failed: Insufficient balance` (app's own per-profile credit balance, distinct from the $5 free-AI cap and
   the OpenAI-org 429; last seen -11-22, quiet ~4wk), vote-fn/`Game action
@@ -81,9 +76,9 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   retry like glm `empty_response`), glm-5.4 Stage-1 preview parse_failure (-12-10, first sighting, digest-sev;
   flag only if it recurs as a glm-5.4 preview-schema catalog problem), mistral-5-nano 16384-token truncation
   (-20, known ai-agents quirk post cap-raise; flag if it becomes frequent).
-- **Low-balance watch (scrape_stats scan -12-20 16:15Z):** 8/8 read clean, OpenAI recovered to $28.62
-  (topped up from $11). Standing digest-low items: Sakana Fugu $7.61 and moonshot $9.53 (both <$10, unchanged
-  for weeks). Tier-1 keys (-12-20): deepseek $16.76, xai $11.62.
+- **Low-balance watch (scrape_stats scan -12-21 10:52Z):** 8/8 read clean, OpenAI $24.12. Standing digest-low
+  items: Sakana Fugu $7.61 and moonshot $9.53 (both <$10, unchanged for weeks). Qwen all three model grants
+  exhausted (0% remaining). Tier-1 keys (-12-21): deepseek $16.71, xai $11.62.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
@@ -104,6 +99,13 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   alphabetical/no-lastmod limitation stays regardless. Not urgent.
 
 ## Daily rollups
+
+### 2026-12-21 — Publish day: #36 `say-maybe-and-the-model-caves` shipped. Curate 7→5 + 1 Discord. No self-heal, no editorial feedback. Both inboxes empty all day.
+Monday. Nothing needs Alex beyond Outstanding alerts.
+
+- **Writer:** `draft_review` drafted #36 `say-maybe-and-the-model-caves` (performative hedging, off-lens+off-self); self_review → **ship**; **published** (da02903 + 5e146ae); pipeline empty, next draft_review Mon 12-28. `explore` → OLMo-3 eval-awareness (note `the-eval-awareness-you-can-edit-out`): VEA ~92% one copied phrase, deletable by editing 2.2% of SFT rows → NEW lean Ideas bullet. **LW 10→7 candidates; curate 7→5** (single-source LW day, msgs 1262–1266): User-Anger→cheating (**Discord**), Sycophancy-stage-tracing, Monitorability-Crisis, Assistant-Axis, AI-mathematicians. self_reflect condensed both notebooks. Craft flag banked: the lens is saturating the feed — sameness hazard (standing #4), not a green light for a 3rd hedging piece.
+- **Ops:** stats close 12-20 (0 new / 3 games $3.06 / 785→785 ok / 87 screened, 0 would-block/grey/refusals). scrape 8/8 clean: **OpenAI $24.12**, Anthropic $17.17, Gemini $20.36, GLM $10.58, MiniMax $15.58, **Sakana $7.61 low**, Qwen grants 0% exhausted. keys: deepseek $16.71, **moonshot $9.53 low**, xai $11.62. betterstack 4 scans quiet (seen_incidents empty by 18:03Z). **poker-betterstack 8 scans all source_empty — the -21 OpenAI-nullable betting bug did NOT recur.** poker 8 tables/32 users/1 signup. health 4 quiet; discord 4 (owner+regular chatter, digest only); cloudflare green. **monitor_models: Anthropic shipped `claude-opus-5-6` + `claude-sonnet-5-6`** at 21:09Z.
+- **Framework/memory:** No self-heal, no new durable lesson (normal day).
 
 ### 2026-12-20 — Quiet writer day (no draft, next Mon 12-21). Curate 11→5 + 1 Discord. No self-heal, no editorial feedback. Both inboxes empty all day.
 Saturday. Nothing needs Alex beyond Outstanding alerts.
