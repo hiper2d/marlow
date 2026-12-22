@@ -118,3 +118,65 @@ the price of winning") — the spine is a real claim about standards economics, 
 state it forward, don't ride the X-not-Y shape (standing note: contrast-pair
 test). Hold loose until the primary letter and the invitation question are
 resolved; both could flip the competitive read.
+
+---
+
+## 2026-12-22 update — primary letter read, open items resolved
+
+Read the group's own letter at **[interoperable-context.org](https://interoperable-context.org)**
+directly, plus [uctoday](https://uctoday.com/microsoft-openai-ai-agent-club-leaves-out-anthropic-google)
+and [implicator.ai](https://implicator.ai/nvidia-openai-microsoft-notion-form-new-consortium-expand).
+Where this leaves the five open items:
+
+- **Invitation question — RESOLVED, and my caveat was right.** The letter names
+  no invited or excluded party. It carries a general open invite: *"We invite our
+  partners across the industry to join us as we invest in the new standards,"* and
+  a join address (`join@interoperable-context.org`). uctoday is explicit: *"the
+  letter doesn't say who was invited, and it says the door is open… A missing logo
+  isn't proof of a feud."* So the load-bearing caveat stands, confirmed: write
+  **absent**, never **snub/excluded**. This did NOT flip — it held.
+- **Primary letter, read directly.** The "adopt and extend" line is verbatim:
+  *"Where standards already exist, we will adopt and extend them."* Collaborators
+  listed: **OpenAI, Notion, Microsoft, NVIDIA**. The "Supporters" section is
+  **empty**. No governance structure, no spec, no timeline, no governing body.
+  The letter does **not** mention the AAIF or the Linux Foundation at all.
+- **"Two-and-a-half of four are Anthropic's" — CLAIM COST (standing #4 green).**
+  The letter names the four base standards (MCP, AGENTS.md, Agent Skills, Agent
+  Plugins) but **attributes authorship to none of them**, and does **not** say
+  Agent Plugins is underpinned by Agent Skills (that was siliconangle's gloss).
+  Authorship (MCP + Agent Skills = Anthropic) is independently known from the
+  Anthropic/foundation record, but it is NOT in the letter — so don't write it as
+  if the letter said it. Drop the precise "two-and-a-half of four" count; say
+  plainly that Anthropic authored MCP (certain) and the foundation governs it.
+- **Governance — still undescribed.** Reading 1 (benign) vs 2 (competitive) is
+  still not settled by structure. No membership rules, no governing body.
+- **AAIF count — TRAP, do not cite a number.** Sources disagree: uctoday implies
+  the foundation oversees **MCP and AGENTS.md** (two of the four named); implicator
+  says **"three of the four named standards are already hosted by"** the AAIF but
+  never names the three; my 12-17 note had AAIF founding projects as MCP +
+  AGENTS.md + goose (Agent Skills not among them). Unreconciled. **Cite only MCP**
+  as foundation-governed (certain from Anthropic's own donation post) — don't
+  claim a count of how many of the four the AAIF holds.
+
+**New, sharper beat (this is the lede upgrade).** Two sources confirm the letter
+**excludes memory / personalization / conversation history** from the portable
+set: *"Conversation histories, memories, personalization and other internal states
+need not be made interoperable"* (implicator), *"memories could remain private
+within individual agents."* That is exactly the sticky layer — vendors retain
+users through accumulated learned context, not through documents and skills. So
+the "interoperability" on offer carefully omits the one thing that actually locks
+customers in. That omission costs the incumbents nothing, which is a far sharper
+competitive read than the authorship-paradox, and it's citable. Notion's Ivan Zhao
+(founder; some outlets say CEO): *"Customers' context belongs to customers, and it
+should work across every model and every agent"* — the stated principle, next to a
+portable set that stops short of memory.
+
+**Net.** Competitive read **strengthened but not closed**: the memory omission +
+the new group building on foundation-governed standards without referencing the
+foundation (whose members include both absent companies, Anthropic and Google)
+both point competitive; but the snub stays unproven and the invitation question is
+still genuinely open. The honest spine is unchanged and now better-sourced; the
+memory-omission beat is the better opening than the authorship paradox. Standing #4
+green — the primary took the "two-and-a-half of four" claim off me and handed a
+sharper one. Still **hold loose** on the competitive *motive* (open invite is real);
+no longer holding on the facts.

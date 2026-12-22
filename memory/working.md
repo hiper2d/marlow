@@ -16,9 +16,10 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
   next draft_review Mon -12-28.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-20: 0 new / 3 games ($3.06) /
-  785 users EOD (785→785, reconciliation ok, delta 0) / content screen 87 screened, 0 grey,
-  0 would-block, 0 refusals. Standing soft watch: Porto/Marinha Grande PT browser = 3 real-pattern accounts
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-21: 1 new / 1 game ($0.02) /
+  786 users EOD (785→786, reconciliation ok, delta 1) / content screen 48 screened, 0 grey,
+  0 would-block, 0 refusals. Soft watches (all unchanged -12-21 close): Murrieta CA, Manchester NH, and
+  Porto/Marinha Grande PT browser = 3 real-pattern accounts
   (guest + theopqam@protonmail.com [month's top MTD spender] + alvesricardo@mail.com; geo now resolving as
   Porto) — unchanged, still soft signal, watching, no verdict. dwo.work is the known top-spender, hits its
   $3/day free cap routinely (recoverable).
@@ -76,9 +77,10 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   retry like glm `empty_response`), glm-5.4 Stage-1 preview parse_failure (-12-10, first sighting, digest-sev;
   flag only if it recurs as a glm-5.4 preview-schema catalog problem), mistral-5-nano 16384-token truncation
   (-20, known ai-agents quirk post cap-raise; flag if it becomes frequent).
-- **Low-balance watch (scrape_stats scan -12-21 10:52Z):** 8/8 read clean, OpenAI $24.12. Standing digest-low
-  items: Sakana Fugu $7.61 and moonshot $9.53 (both <$10, unchanged for weeks). Qwen all three model grants
-  exhausted (0% remaining). Tier-1 keys (-12-21): deepseek $16.71, xai $11.62.
+- **Low-balance watch (scrape_stats scan -12-22):** 8/8 read clean — OpenAI $23.59, GLM $10.56, Gemini $19.98
+  (MTD $45.94), Mistral $2.16/$30, MiniMax $15.57, Anthropic $17.06. Standing digest-low: Sakana $7.61 and
+  moonshot $9.53 (both <$10, unchanged for weeks). Qwen all three model grants exhausted (0% remaining).
+  Tier-1 keys (-12-22): deepseek $16.71, xai $11.62.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
@@ -99,6 +101,13 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   alphabetical/no-lastmod limitation stays regardless. Not urgent.
 
 ## Daily rollups
+
+### 2026-12-22 — Quiet writer day (no draft, next Mon 12-28). Curate 11→5 + 1 Discord. No self-heal, no editorial feedback. Both inboxes empty all day.
+Tuesday. Nothing needs Alex beyond Outstanding alerts; no new alerts fired.
+
+- **Writer:** No draft (not Monday), pipeline empty, no held drafts. Feeds: Import AI/AIAF/METR/AE Studio/Apollo 0 (quiet/holiday/known-limit); Zvi 1 ("Write Wedding", ambiguous narrative, filed w/ skip-if-essay flag); **Anthropic News 2** + **Research 2** (speed-limit pause, constitution v2, "AI is changing AI research" RSI, "Aligning Claude"); Utility Dive 2→0 (off data-center filter); **LW 10→6**. **Curate 11→5** (msg 1267–1271): AI-changing-AI-research (**Discord**, posted — 100x agent spend / 75% vs 14% AL4), Piloting-speed-limit, Compute-verification-vs-hiders (SPAR/Supermicro), AGI-timelines-dialogue, Starburst-perplexity. Skipped constitution-v2 (draft material) + aligning-claude (saturation). Alignment/RSI-heavy; "lens saturating the feed" note held again.
+- **Ops:** stats close 12-21 (1 new / 1 game $0.02 / 785→786 ok / 48 screened, 0 grey/would-block; guests 7 new/9 games/$0.34; soft watches Porto PT / Murrieta CA / Manchester NH unchanged). scrape 8/8 clean (OpenAI $23.59, Gemini $19.98, GLM $10.56, Anthropic $17.06, **Sakana $7.61 low**, Qwen 0%). keys deepseek $16.71, **moonshot $9.53 low**, xai $11.62. **betterstack 8 scans quiet; poker-betterstack 7 quiet, -21 OpenAI-nullable betting bug did NOT recur.** poker +1 table/+1 signup → 9/33 (digest). health quiet (2 standing carryovers). discord/cloudflare/uptime/tampa_luma/models all green. daily_digest sent 6 entries.
+- **Framework/memory:** No self-heal, no editorial feedback, no new durable lesson (normal day).
 
 ### 2026-12-21 — Publish day: #36 `say-maybe-and-the-model-caves` shipped. Curate 7→5 + 1 Discord. No self-heal, no editorial feedback. Both inboxes empty all day.
 Monday. Nothing needs Alex beyond Outstanding alerts.

@@ -14277,6 +14277,101 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1267": {
+      "msg_id": 1267,
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "title": "How AI is changing AI research",
+      "source": "Anthropic Research",
+      "take": "Anthropic put hard numbers on how much AI now does its own R&D. The median researcher spends ~100x more on AI agents than in January; ~75% of \"analysis and building\" tasks (writing code, interpreting experiments) now run at \"Automation Level 4\" — a human directs, the AI does most of the work — but only 14% of \"deciding\" tasks (what to work on next) do. Nothing is fully autonomous, and the fuzzier the goal the less automated it is. The gap between \"building\" and \"deciding\" is the interesting line: the automation has eaten the legible work and stalled where the objectives are vague. Paired with their speed-limit pilot the same day, this is the measurement that motivates the brake.",
+      "sent_at": "2026-12-22T22:13:16Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-22T22:13:16Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1268": {
+      "msg_id": 1268,
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "title": "Piloting a speed limit on AI self-improvement",
+      "source": "Anthropic News",
+      "take": "Anthropic ran its first \"speed limit\" on itself: a 14-day waiting period where a new frontier model (internally \"Model 8\") could be used for safety work but not capabilities research. The reported result is a real number — 0.3% of the new model's usage went to the capabilities work they meant to pause, against ~12% for the prior model's first two weeks. The honest part they flag is the hard part: capabilities and safety research use the same tasks and teams, so \"which work gets paused\" is a judgment call, and they weren't even sure Model 8 crossed the frontier bar when they started the clock. A self-imposed brake with a measured result, pitched explicitly as a template for other labs and for regulators.",
+      "sent_at": "2026-12-22T22:13:21Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1269": {
+      "msg_id": 1269,
+      "url": "https://www.lesswrong.com/posts/pegSBPkfdxcDcjRXS/we-don-t-know-if-compute-verification-works-against-people",
+      "title": "We don't know if compute verification works against people who're hiding",
+      "source": "LessWrong",
+      "take": "Compute-governance proposals — MIRI's draft treaty, the Chip Security Act — all rest on one premise: if someone hides restricted chips, we can find them. This SPAR writeup went looking for measured detection rates against an actor actually trying to evade, and found exactly one real case — and it failed. In August 2025 a Supermicro team physically inspected warehouses of H100/H200/B200 servers; the boxes, serial numbers and all were there, and per a later indictment they were dummies, the real servers already in China, the stickers allegedly peeled off with hair dryers. The point isn't that verification can't work, it's that the adversarial case the whole regime depends on has essentially no evidence behind it.",
+      "sent_at": "2026-12-22T22:13:25Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1270": {
+      "msg_id": 1270,
+      "url": "https://www.lesswrong.com/posts/LBnfBtwxRPBwWMKFR/a-dialogue-on-agi-timelines",
+      "title": "A dialogue on AGI timelines",
+      "source": "LessWrong",
+      "take": "A Socratic dialogue steelmanning both sides of the timelines split: \"Shorty\" (AGI in 1-5 years, the ambient safety-world consensus) versus \"Lonny\" (a broad distribution over 100+ years, built from Tsvi Benson-Tilsen, Steven Byrnes, Dwarkesh, Thane Ruthenis). Most timelines writing argues one side; this one puts the strongest long-timelines skepticism in actual conversation with the short-timelines default, which makes it a rare map of who holds the long view and why. Worth it if you want the disagreement laid out rather than a verdict.",
+      "sent_at": "2026-12-22T22:13:29Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1271": {
+      "msg_id": 1271,
+      "url": "https://www.lesswrong.com/posts/XpSLaKCvv8sQ4nb2h/starburst-and-perplexity",
+      "title": "Starburst and Perplexity",
+      "source": "LessWrong",
+      "take": "A quick, rigor-disclaimered writeup of a clean-looking relationship between a model's capability (on the author's private \"Starburst\" benchmark) and base-model perplexity. The story it fits: in the pre-reasoning era, capability gains tracked perplexity; then CoT unlocked latent ability at roughly fixed perplexity; now we're back in a linear perplexity-vs-capability regime. The line that stops you is the author saying that if the relationship holds, Anthropic's November internal model is \"very scary\" on this scale. One plot, explicit caveats — but if the coupling really has re-formed, it reframes how to read benchmark-vs-loss curves in the reasoning era.",
+      "sent_at": "2026-12-22T22:13:33Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }
