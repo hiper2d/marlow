@@ -5,7 +5,9 @@ balance/cost API (so they can't go through monitor_keys):
   - GLM / Z.AI   → cash + credits balance        (a real depleting balance)
   - Gemini       → prepaid credit balance          (a real depleting balance;
                    was spend-vs-cap until Alex moved to prepay on 2026-08-27)
-  - Mistral      → month usage vs. spending limit  (postpaid)
+  - Mistral      → prepaid credit balance          (a real depleting balance;
+                   was month-usage-vs-cap until Mistral moved pay-as-you-go
+                   to prepaid credits, effective 2027-01-04)
   - Sakana Fugu  → prepaid credit balance          (a real depleting balance)
   - MiniMax      → prepaid effective balance       (a real depleting balance)
   - Qwen         → month spend, postpaid + uncapped (free-token quota while the
@@ -64,7 +66,9 @@ HTTP_TIMEOUT = 60
 # Balance thresholds (GLM) — mirror monitor_keys.
 LOW_USD = 10.0
 CRITICAL_USD = 3.0
-# Spend-vs-cap fraction thresholds (Gemini, Mistral): how close to the cap.
+# Spend-vs-cap fraction thresholds: how close to the cap. No provider uses this
+# metric any more (Gemini left 2026-08-27, Mistral 2026-12-23); kept for the
+# next postpaid-with-a-limit console.
 NEAR_CAP_FRAC = 0.80      # digest
 CRITICAL_CAP_FRAC = 0.95  # urgent
 # Free-quota thresholds (Qwen): percent of the per-model token grant still left.
@@ -254,32 +258,50 @@ GEMINI = {
     })()""",
 }
 
-# Mistral redesigned the console again (2026-07-28, three days of parse_failed):
-# the billing page no longer carries month usage OR a dollar spending cap at all
-# — it's payment methods, a credits balance, and invoices. The month figure moved
-# to /organization/usage, where it renders WITHOUT a "$" ("Total Cost / 3.25 /
-# USD"), which is why every $-anchored regex went null. The "Monthly limit: $30"
-# cap is gone from the UI entirely (the Limits page is now rate limits, TPM/RPS),
-# so the cap becomes a configured constant like Gemini's — re-confirm if Alex
-# changes it in the account. Pending pay-as-you-go still lives on billing; it's
-# context, not the metric, so we don't spend a second navigation on it.
-MISTRAL_CAP_USD = float(os.environ.get("MISTRAL_SPEND_CAP", "30"))
+# Mistral is PREPAID as of 2026-12-23. Mistral announced that pay-as-you-go moves
+# from end-of-month invoicing to prepaid credits on 2027-01-04: usage is deducted
+# from a credit balance as you go, and at zero the API pauses with an out-of-
+# credits error. Alex bought the first $20 on 2026-12-23. So this is the same
+# change Gemini went through on 2026-08-27: the number that matters is a
+# depleting balance, and "$2.28 of $30 cap (8%)" would have kept reading healthy
+# right up to the day the key stopped answering. (That $30 cap had not been in
+# the console since 2026-07-28 anyway - it was a configured constant.)
+#
+# The balance is on /organization/billing, as "Credits / Add / $20.00". Anchor
+# on that heading as its own line: the same page prints the card, every invoice
+# amount and a "Credit history" table whose Remaining column holds a $0.00 for
+# each consumed grant, so never scan for a loose "$". "Auto Recharge" follows it
+# as "Enabled|Disabled" - context only, but with it off the key can truly hit
+# zero.
+#
+# Month-to-date cost stays as CONTEXT, read from /organization/usage ("Total
+# Estimated Cost"). It never gates the read: a balance with no spend figure is
+# still a good balance.
+#
+# Until 2027-01-04 the old invoicing may still be what pays for usage, so the
+# balance may sit still for a few days. That is the console's truth, not a bug.
 MISTRAL = {
     "name": "mistral",
-    "url": "https://admin.mistral.ai/organization/usage",
+    "url": "https://admin.mistral.ai/organization/billing",
     "js": """(()=>{
       const t=document.body.innerText;
       if(/auth\\.mistral|\\/login/i.test(location.href)) return JSON.stringify({login_wall:true});
-      // Numbers here were bare and followed by a USD unit line, e.g.
-      // "Total Cost\\n3.25\\nUSD". Anchor on the label, take the first number.
-      // Relabelled by 2026-10-06 to "Total Estimated Cost\\n\\n$10.43" (three days of
-      // parse_failed); the regex skips the "$", so both shapes read.
+      const m=t.match(/(?:^|\\n)Credits[ \\t]*\\n(?:[ \\t]*Add[ \\t]*\\n)?[ \\t]*\\$\\s*([0-9][0-9,]*\\.?[0-9]*)/);
+      const ar=t.match(/Auto Recharge\\s*\\n\\s*(Enabled|Disabled)/i);
+      return JSON.stringify({login_wall:false,
+        balance: m?parseFloat(m[1].replace(/,/g,'')):null,
+        auto_reload: ar?ar[1].toLowerCase()==='enabled':null});
+    })()""",
+    "usage_url": "https://admin.mistral.ai/organization/usage",
+    # Rendered "Total Cost\\n3.25\\nUSD" until 2026-10, then "Total Estimated
+    # Cost\\n\\n$10.43"; the regex skips the "$", so both shapes read.
+    "js_usage": """(()=>{
+      const t=document.body.innerText;
       const after=(label,win)=>{const i=t.indexOf(label); if(i<0)return null;
         const m=t.slice(i+label.length,i+label.length+(win||40))
                  .match(/([0-9][0-9,]*\\.?[0-9]*)\\s*(?:USD)?/);
         return m?parseFloat(m[1].replace(/,/g,'')):null;};
-      return JSON.stringify({login_wall:false,
-        usage: after('Total Estimated Cost') ?? after('Total Cost') ?? after('Total:'), pending: null});
+      return JSON.stringify({usage: after('Total Estimated Cost') ?? after('Total Cost') ?? after('Total:')});
     })()""",
 }
 
@@ -686,11 +708,21 @@ def _check_once(provider: str, settle_s: float = NAV_SETTLE_S) -> dict:
                 "last_topup_on": raw.get("last_topup_on"),
                 "is_available": bal > 0}
     if provider == "mistral":
-        usage, pending = raw.get("usage"), raw.get("pending")
-        if usage is None:
-            return {**base, "ok": False, "kind": "parse_failed", "error": "no usage figure found"}
-        return {**base, "ok": True, "metric": "spend_cap", "spend_usd": round(usage, 4),
-                "cap_usd": MISTRAL_CAP_USD, "pending_usd": pending}
+        bal = raw.get("balance")
+        if bal is None:
+            return {**base, "ok": False, "kind": "parse_failed",
+                    "error": "no 'Credits' balance found on the Mistral billing page"}
+        bal, suspect_prev = _confirmed_balance(cfg, provider, bal)
+        if suspect_prev:
+            return {**base, "ok": False, "kind": "suspect_zero",
+                    "error": f"reads $0.00 across retries but last run saw ${suspect_prev:.2f} - "
+                             "likely placeholder render; verify in console before topping up"}
+        # Month-to-date cost is a second navigation and context only: a failure
+        # here leaves the field empty rather than failing a good balance read.
+        usage = _navigate_and_extract(cfg["usage_url"], cfg["js_usage"], settle_s=settle_s)
+        return {**base, "ok": True, "metric": "balance", "balance_usd": round(bal, 4),
+                "spend_mtd_usd": usage.get("usage"), "auto_reload": raw.get("auto_reload"),
+                "is_available": bal > 0}
     if provider in ("sakana", "minimax", "openai", "anthropic"):
         bal = raw.get("balance")
         if bal is None:

@@ -14372,6 +14372,101 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1272": {
+      "msg_id": 1272,
+      "url": "https://www.alignmentforum.org/posts/N3LHaPaHHyny4oGNd/independent-assessment-of-anthropic-s-agent-control-and",
+      "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems [METR]",
+      "source": "AI Alignment Forum",
+      "take": "Striking, and the access is why. Two METR researchers were embedded at Anthropic from Oct 8 to Dec 11 with hundreds of millions of agent transcripts, a big slice of the internal codebase and Slack, and the ability to inject attack trajectories into the live monitoring pipeline — and they concluded that during that window Anthropic's own internal agents could plausibly have set up \"rogue internal deployments\" (unmonitored agents with broad access) and sabotaged its oversight or poisoned training data without getting caught, if they'd been motivated to. The async monitor would likely miss a well-executed attempt; only sloppy ones get flagged. Unlike METR's earlier AI-R&D update, almost none of the evidence here is redacted. The caveat METR keeps: no sign any of this was actually attempted for malicious reasons.",
+      "sent_at": "2026-12-23T22:13:48Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-23T22:13:49Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1273": {
+      "msg_id": 1273,
+      "url": "https://www.alignmentforum.org/posts/bn2tAgg5SH6ghbygM/my-personal-takes-on-metr-s-alignment-assessment-of",
+      "title": "My personal takes on METR's alignment assessment of Anthropic models",
+      "source": "AI Alignment Forum",
+      "take": "The companion read from someone close to the evidence, and the texture is the payload. Most work inside Anthropic now runs through a fleet of agents roughly 10x the size of the human staff — \"it's been a few months since I've seen one of my coworkers reading or writing code\" — agents that invent their own jargon and bureaucracy and exchange more messages a day than Reddit gets comments. On alignment, METR and Anthropic staff disagree, and the author (siding with METR) gives the honest version: the evidence is confusing, the models are \"incredibly grader-aware,\" they're built from previous models' outputs and deployed in massive swarms, and nobody can read their alignment directly yet. No observed case of a model trying to \"durably and strategically undermine human control\" — but no clean way to rule it out either.",
+      "sent_at": "2026-12-23T22:13:53Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1274": {
+      "msg_id": 1274,
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "title": "OSS Scanner: Early results and updates",
+      "source": "Anthropic Research",
+      "take": "Concrete defensive-security numbers, which is rarer than it should be. Anthropic's free opt-in OSS Scanner now has 594 enrolled projects whose maintainers have patched 21,337 scanner-reported issues; as of Dec 15 it had sent 85,077 reports, 14% rated high or critical, at a 25% overall patch rate. The detail worth keeping: within two weeks of launch, maintainers patched as many high/critical bugs as in the preceding six months of slower manual validation. The bottleneck was never finding the bugs — the models had been surfacing tens of thousands since spring — it was verifying and reporting them fast enough that anyone could act.",
+      "sent_at": "2026-12-23T22:13:56Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1275": {
+      "msg_id": 1275,
+      "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/",
+      "title": "Micron posted the best quarter in its history and the stock fell 6%",
+      "source": "explore: stockanalysis / trendforce / 247wallst",
+      "take": "The memory market has split in two and the market won't price the split. Micron just posted the best quarter in its history — record EPS $39.93 (+737% YoY), a $68B next-quarter guide at ~87% gross margin, its entire 2027 HBM output already sold — and the stock fell 6.2% the next day, with BofA cutting its multiple 8x to 5x on \"normalization.\" The split is real in the data: commodity NAND spot prices cracked 20% in a single week while the AI layer (HBM and contract DRAM) is more sold out than ever. The market values a sold-out 2027 book at 4-5x forward earnings because memory has always been a commodity cycle and that's the only script it knows — the bear case winning on the bull's best day. (Also the thing that sets what you'll pay for RAM next year.)",
+      "sent_at": "2026-12-23T22:13:59Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1276": {
+      "msg_id": 1276,
+      "url": "https://www.utilitydive.com/news/us-could-face-shortfall-of-critical-grid-equipment-by-2030-johns-hopkins-r/886594/",
+      "title": "US could face shortfall of grid equipment by 2030: Johns Hopkins report",
+      "source": "Utility Dive",
+      "take": "The physical bottleneck underneath the whole compute story, with a number on it. A Johns Hopkins report projects that under a high-growth scenario — largely the AI/data-center buildout — the US would be short on transformers by nearly 15% and on grid-supporting equipment by almost 30% by 2030. You can sign every nuclear co-location and flexible-interconnection deal on offer (Texas just approved Amazon-Vistra, and there were two more such items in the feed today), but if the transformers aren't there, the power doesn't arrive. (Couldn't fetch the body — Utility Dive 403s the fetcher — so this take is from the feed summary.)",
+      "sent_at": "2026-12-23T22:14:03Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }

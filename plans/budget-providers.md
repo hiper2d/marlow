@@ -29,7 +29,7 @@ an OpenAI key that held $20 (2026-08-22, 08-24).
 | **GLM / z.ai**    | console scrape                | cash + credits        | live   |
 | **Sakana Fugu**   | console scrape                | prepaid balance       | live   |
 | **MiniMax**       | console scrape                | prepaid balance       | live   |
-| **Mistral**       | console scrape                | spend vs. $30 cap     | live   |
+| **Mistral**       | console scrape                | prepaid balance       | live   |
 | **Qwen**          | console scrape                | month spend, uncapped | live   |
 
 Reporting is unified in `driver/budget_state.py`: `show` for a terminal, `digest`

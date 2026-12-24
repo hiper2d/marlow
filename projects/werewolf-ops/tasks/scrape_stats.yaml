@@ -9,7 +9,12 @@
 #                  in that page's DOM — it renders inside an embedded
 #                  payments.google.com iframe, read via the browser CLI's
 #                  `--frame`. Month-to-date cost is kept as context only.
-#   - Mistral    : month usage vs. $30 spending limit (postpaid; + pending)
+#   - Mistral    : prepaid credit balance        (a real depleting balance).
+#                  Was month usage vs. a $30 cap until 2026-12-23: Mistral
+#                  moves pay-as-you-go to prepaid credits on 2027-01-04 and
+#                  pauses the API at zero. Read from
+#                  admin.mistral.ai/organization/billing ("Credits"); month
+#                  cost from /organization/usage is kept as context only.
 #   - Sakana Fugu: prepaid credit balance        (a real depleting balance)
 #   - MiniMax    : prepaid effective balance     (a real depleting balance)
 #   - OpenAI     : prepaid credit balance        (a real depleting balance)
@@ -73,7 +78,7 @@
 name: scrape_stats
 project: werewolf-ops
 profile: ops
-description: Daily console scrape of the 8 no-API Werewolf providers (GLM, Gemini, Sakana, MiniMax, OpenAI, Anthropic balances; Mistral spend-vs-cap; Qwen postpaid spend) via a logged-in headless Chrome.
+description: Daily console scrape of the 8 no-API Werewolf providers (GLM, Gemini, Mistral, Sakana, MiniMax, OpenAI, Anthropic balances; Qwen postpaid spend) via a logged-in headless Chrome.
 schedule: "0 9 * * *"
 priority: normal
 must_run_within_hours: 12

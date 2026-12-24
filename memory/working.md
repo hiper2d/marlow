@@ -16,71 +16,51 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
   next draft_review Mon -12-28.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-21: 1 new / 1 game ($0.02) /
-  786 users EOD (785→786, reconciliation ok, delta 1) / content screen 48 screened, 0 grey,
-  0 would-block, 0 refusals. Soft watches (all unchanged -12-21 close): Murrieta CA, Manchester NH, and
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-22: 3 new / 1 game ($0.00) /
+  789 users EOD (786→789, reconciliation ok, delta 3) / content screen 49 screened, 0 grey,
+  0 would-block, 0 refusals; guests 12 new/14 games/$0.51. Soft watches (all unchanged -12-22 close): Murrieta CA, Manchester NH, and
   Porto/Marinha Grande PT browser = 3 real-pattern accounts
   (guest + theopqam@protonmail.com [month's top MTD spender] + alvesricardo@mail.com; geo now resolving as
   Porto) — unchanged, still soft signal, watching, no verdict. dwo.work is the known top-spender, hits its
   $3/day free cap routinely (recoverable).
 
 **Outstanding alerts for Alex:**
-- **Poker: Raise button client/server mismatch when human is last vs folded/all-in bots (NEW -12-15, needs Alex, code bug).**
-  Server `canRaise` (`poker-with-ai/lib/engine/betting.ts`) requires a non-folded/non-all-in opponent, but client
-  `humanLegal()` (`components/GameRoom.tsx`) only checks `maxRaiseTo > currentBet` — so the Raise button renders enabled
-  and the server rejects every click ("Illegal action raise; legal: fold,call") once the human is last vs folded/all-in
-  bots. Deterministic. Read-only repo per task YAML — urgent-flagged, not fixed. Correlate further "Illegal action raise"
-  hits as the same known bug, not fresh escalations.
-- **Poker: OpenAI-model betting turns fail deterministically (NEW -21, needs Alex, code bug).** First
-  real-traffic Poker Betterstack scan (02:59Z -21) caught `BettingDecisionSchema.amount` in
-  `poker-with-ai/lib/ai/types.ts:10` as `z.number().int().nonnegative().optional()` with no
-  `.nullable()` — OpenAI's strict structured-outputs mode requires optional fields to also be
-  nullable, so every gpt-mini bot's betting turn that needs `amount` fails (`advanceGame`, 13×
-  in one cyberpunk game, player deleted it after). Not transient/provider-side; will keep
-  recurring until the schema gets `.nullable()` added. Read-only repo per task YAML — flagged,
-  not fixed. Also saw a MiniMax structured-output parse_failure (known model quirk, needs
-  nothing) and a benign `coerced bot action` warn (`bot-player.ts:191`'s illegal-action guard,
-  not a bug) in the same scan — both digest-only.
-- **BetterStack `Game action failed: <char>`** pages urgent on every fresh fingerprint —
-  presence-model design gap, noisy by construction, not a bug.
-- **OpenAI billing is the app's volatile dependency.** A low/dry shared OpenAI org balance
-  lights betterstack with 429 "no credits" across speech-gen, preview-gen, and the Decisions
-  router/screen — one incident, two monitors; correlate, don't fire N alerts. Not covered by
-  the Tier-1 keys tick — track balance via scrape_stats ($24.12 -21, topped to $28.62 -20 from $11 -18).
-- **`previewGameAction` "AI did not return a character sheet for <name>" recurring (ESCALATED urgent -26, needs Alex, app bug).**
-  4th occurrence of this exact fingerprint shape since -10-30 (Zeke, Shamsiel -24, Holmes -25, Quang -26), 3rd consecutive
-  scan day — `preview-generation.ts:170`'s batched character-sheet LLM call returns missing a sheet for one cast member and
-  the assembly step has no fallback. Recommended a retry-on-mismatch / fuzzy-name fallback at that line. Read-only repo per
-  task YAML — flagged, not fixed. Will keep firing (one failed preview per hit) until the fallback lands; treat further hits
-  as the same known incident, not fresh escalations.
-- **`Free tier limit reached: 5 games/day` (NEW -26, also hit -29 via `createStarterGame`)** — fires
-  in `previewGameAction` and now also `createStarterGame`; message matches neither insufficient-balance
-  nor free-spend-limit classifier (`errors.test.ts:122` asserts `isFreeSpendLimitError` is `false` for
-  it), so falls through to the `error` branch and pages **urgent** unlike its sibling caps. Gate works;
-  low-pri werewolf-repo classification nit (`game-actions.ts:407`/`errors.ts`, out of self-heal).
-  Correlate, don't re-investigate. **Sibling fingerprint (-20):** `createStarterGame`'s "That name is taken
-  by a character in this story" wall (`starter-game-actions.ts:168/261`) — its `playerWall` allowlist only
-  treats insufficient-balance/free-spend/guest-refusal as benign-warn, so this equally-benign name-collision
-  falls through to `error` and pages urgent too. Same app-side allowlist gap, same read-only-repo verdict.
-- **`processNightQueue` swallows `ProviderBlockedError` into a generic "System error" (NEW -30, needs Alex, code bug).**
-  `assertProviderNotBlocked` (`bot-utils.ts:49`) throws typed `ProviderBlockedError`, but `processNightQueue`'s
-  catch-all (`night-actions.ts:843-858`) only special-cases `BotResponseError`, rewrapping the rest into a generic
-  "System error occurred during night queue processing" — losing the `.code` `server-action-wrapper.ts` needs for the
-  "pick another model" banner. Triggered by a provider-blocked bot's queued night call right after a same-game refusal;
-  games recover on their own. Read-only repo per task YAML — flagged, not fixed. Correlate this shape as the same gap.
-- **Cooled/cold (watch only, dormant named paths — correlate, don't re-escalate):** `Preview generation
-  failed: Insufficient balance` (app's own per-profile credit balance, distinct from the $5 free-AI cap and
-  the OpenAI-org 429; last seen -11-22, quiet ~4wk), vote-fn/`Game action
-  failed: Y`, preview cast-0-of-11, replayNightImpl, DeepSeek SSL handshake, avatar-pipeline wobble,
-  STALE_ACTION cluster, `Nightfall story generation failed` warn, Kimi/Moonshot `provider_busy` 429
-  (routine provider noise), claude-haiku `rejectEmptyComment` auto-retry (`bot-turn.ts`, benign empty-reply
-  retry like glm `empty_response`), glm-5.4 Stage-1 preview parse_failure (-12-10, first sighting, digest-sev;
-  flag only if it recurs as a glm-5.4 preview-schema catalog problem), mistral-5-nano 16384-token truncation
-  (-20, known ai-agents quirk post cap-raise; flag if it becomes frequent).
-- **Low-balance watch (scrape_stats scan -12-22):** 8/8 read clean — OpenAI $23.59, GLM $10.56, Gemini $19.98
-  (MTD $45.94), Mistral $2.16/$30, MiniMax $15.57, Anthropic $17.06. Standing digest-low: Sakana $7.61 and
+- **Poker: Raise button client/server mismatch (NEW -12-15, needs Alex, code bug).** Server `canRaise`
+  (`poker-with-ai/lib/engine/betting.ts`) requires a non-folded/non-all-in opponent; client `humanLegal()`
+  (`components/GameRoom.tsx`) only checks `maxRaiseTo > currentBet`, so Raise renders enabled and the server
+  rejects every click ("Illegal action raise; legal: fold,call") when the human is last vs folded/all-in bots.
+  Deterministic, read-only repo. Correlate "Illegal action raise" hits as this bug.
+- **Poker: OpenAI-model betting turns fail deterministically (NEW -21, needs Alex, code bug).**
+  `BettingDecisionSchema.amount` (`poker-with-ai/lib/ai/types.ts:10`) is `.optional()` without `.nullable()`;
+  OpenAI strict structured-outputs needs optional fields nullable, so every gpt-mini betting turn needing
+  `amount` fails (`advanceGame`). Recurs until `.nullable()` added. Read-only repo. (Same-scan MiniMax
+  parse_failure + benign `coerced bot action` warn `bot-player.ts:191` = needs nothing.)
+- **BetterStack `Game action failed: <char>`** pages urgent on every fresh fingerprint — presence-model
+  design gap, noisy by construction, not a bug.
+- **OpenAI billing = the app's volatile dependency.** A low/dry shared OpenAI org balance lights betterstack
+  with 429 "no credits" across speech-gen, preview-gen, Decisions router/screen — one incident, many monitors;
+  correlate, don't fire N alerts. Not in the Tier-1 keys tick — track via scrape_stats ($22.58 -23).
+- **`previewGameAction` "AI did not return a character sheet for <name>" (ESCALATED -26, needs Alex, app bug).**
+  `preview-generation.ts:170`'s batched char-sheet call returns missing one cast member's sheet, no fallback.
+  Recommended retry-on-mismatch / fuzzy-name fallback. Read-only repo. Correlate further hits as this bug.
+- **`Free tier limit reached: 5 games/day` (NEW -26) + sibling name-collision walls** — benign app-side
+  caps/walls that page **urgent** because the werewolf-repo classifier allowlist only treats
+  insufficient-balance/free-spend/guest-refusal as benign-warn: `previewGameAction`/`createStarterGame` 5-games
+  cap (`game-actions.ts:407`/`errors.ts`), and `createStarterGame` "name taken" (`starter-game-actions.ts:168/261`).
+  App-side classification gaps, out of self-heal. Correlate, don't re-investigate.
+- **`processNightQueue` swallows `ProviderBlockedError` into generic "System error" (NEW -30, needs Alex, code bug).**
+  Catch-all (`night-actions.ts:843-858`) only special-cases `BotResponseError`, losing the `.code`
+  `server-action-wrapper.ts` needs for the "pick another model" banner (typed throw at `bot-utils.ts:49`).
+  Games self-recover. Read-only repo. Correlate this shape as the same gap.
+- **Cooled/cold (watch only, correlate, don't re-escalate):** `Preview generation failed: Insufficient balance`
+  (app per-profile credit, ≠ $5 free-AI cap ≠ OpenAI-org 429; quiet since -11-22), vote-fn/`Game action failed: Y`,
+  preview cast-0-of-11, replayNightImpl, DeepSeek SSL, avatar-pipeline wobble, STALE_ACTION, Nightfall-story warn,
+  Kimi/Moonshot `provider_busy` 429, claude-haiku `rejectEmptyComment` retry (`bot-turn.ts`, benign), glm-5.4
+  Stage-1 preview parse_failure (-12-10, flag if it recurs), mistral-5-nano 16384-token truncation (-20, flag if frequent).
+- **Low-balance watch (scrape_stats scan -12-23):** 8/8 read clean — OpenAI $22.58, GLM $10.51, Gemini $18.19
+  (MTD $46.72), Mistral $2.28/$30, MiniMax $15.55, Anthropic $17.01. Standing digest-low: Sakana $7.60 and
   moonshot $9.53 (both <$10, unchanged for weeks). Qwen all three model grants exhausted (0% remaining).
-  Tier-1 keys (-12-22): deepseek $16.71, xai $11.62.
+  Tier-1 keys (-12-23): deepseek $16.67, xai $11.62.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
@@ -101,6 +81,13 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   alphabetical/no-lastmod limitation stays regardless. Not urgent.
 
 ## Daily rollups
+
+### 2026-12-23 — Quiet writer day (no draft, next Mon 12-28). Curate 13→5 + 1 Discord. Betterstack guest-once-per-device self-heal (6e5668e). Both inboxes empty all day.
+Wednesday. Nothing needs Alex beyond Outstanding alerts; no new alert fired.
+
+- **Writer:** No draft (not Monday), pipeline empty. **METR-heavy day:** AIAF 3 (METR independent-assessment drop on Anthropic — control, worst-case, personal-takes); Anthropic Research 3 (OSS Scanner, FlashProve, dark-matter); METR amazon-ergo NEW (2 cross-post dups skipped); Zvi Opus/Sonnet 5.6 system card; Utility Dive 6→4 ("can the grid deliver the buildout" thread: JHU equipment shortfall 2030 + curtailable load + Amazon-Vistra nuclear co-location). `explore` → Micron Q1'27: two-layer memory story (commodity cracks / AI layer solid) survives; off-lens, draftable. **Curate 13→5** (msgs 1272–1276): METR control (**Discord**), METR personal-takes, OSS Scanner, Micron, JHU grid. Banked: METR control report = new pole for the verification throughline (real pole, not lens glare).
+- **Ops:** stats close 12-22 (3 new / 1 game $0.00 / 786→789 ok / 49 screened 0 grey/would-block; guests 12/14/$0.51; soft watches unchanged). scrape 8/8 clean (OpenAI $22.58, **Sakana $7.60 low**, Qwen 0%). keys deepseek $16.67, **moonshot $9.53 low**, xai $11.62. **betterstack 18:03Z: 3 warn** — account_check (standing) + guest-once-per-device anti-abuse ×2 (no game, needs nothing) → classify() gap → self-heal; 22:51Z benign STALE_ACTION. poker 9/33. health/discord/cloudflare/uptime/luma/models green. daily_digest 9 entries 23:17Z.
+- **Framework/memory:** self-heal `diag_20261223_180432` — added guest-once-per-device patterns to the `free_cap` regex (`monitor_betterstack.py:236`), commit `6e5668e`, resolved; DEVLOG step skipped (settings deny, standing). No new durable lesson (same signature as -12-18 lesson).
 
 ### 2026-12-22 — Quiet writer day (no draft, next Mon 12-28). Curate 11→5 + 1 Discord. No self-heal, no editorial feedback. Both inboxes empty all day.
 Tuesday. Nothing needs Alex beyond Outstanding alerts; no new alerts fired.

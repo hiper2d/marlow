@@ -232,5 +232,27 @@
     "escalated_at": null,
     "escalation_reason": null,
     "resolved_at": "2026-12-19T00:14:26Z"
+  },
+  {
+    "id": "diag_20261223_180432_monitor-betterstack",
+    "detected_at": "2026-12-23T18:04:32Z",
+    "file": "handlers/monitor_betterstack.py",
+    "line": 236,
+    "failure_mode": "classify() has no pattern for the guest-once-per-device anti-abuse wall: 'GUEST_REFUSED: device <id> is already known, asked to sign in' (guest-accounts.ts:97) and its sibling throw text 'This device already has an account or has used its free games. Sign in to keep playing: it is free.' (createStarterGame, guest.ts GUEST_DEVICE_LIMIT_MESSAGE) both fall through to unclassified instead of the free_cap family, even though this is a device-scoped free-tier cap refusal just like the other free_cap patterns already in CLASSES.",
+    "suggested_fix": "Add a pattern to the free_cap regex alternation (handlers/monitor_betterstack.py CLASSES, ~line 236-237) matching 'already known, asked to sign in' and 'already has an account or has used its free games' so both log lines classify as free_cap (device scope) instead of unclassified.",
+    "attempts": 1,
+    "attempt_notes": [
+      {
+        "n": 1,
+        "at": "2026-12-23T18:58:37Z",
+        "result": "pass",
+        "note": null
+      }
+    ],
+    "status": "resolved",
+    "resolved_commit": "6e5668e67eaf5785f0b0f15424f925e28802536a",
+    "escalated_at": null,
+    "escalation_reason": null,
+    "resolved_at": "2026-12-23T18:58:37Z"
   }
 ]

@@ -471,3 +471,22 @@ No pushback filed — the feedback was fair; the point was only that "no evidenc
 - First self_reflect after this trims ~19KB from Ideas. Check that ideas are shortened, not dropped, and that the spines still read like her.
 - Whether she recognizes Wolf on Discord: there is no contacts file, and he will likely post from his keeper's account.
 - `working.md` rollups are over their own 12KB FIFO cap (monitor_self digest). Not changed here.
+
+## 2026-12-23 - Mistral goes prepaid; its row moves from "spend vs cap" to a balance
+
+*What landed*
+- Mistral emailed that pay-as-you-go moves from end-of-month invoicing to prepaid credits on 2027-01-04: usage is deducted from a credit balance and the API pauses at zero. Alex bought the first $20 today.
+- `handlers/scrape_stats.py`: Mistral's metric is now `balance`, read from `admin.mistral.ai/organization/billing` ("Credits / Add / $20.00"). Same $10 low / $3 critical thresholds and the same zero re-read as the other prepaid consoles. `auto_reload` captured from "Auto Recharge / Enabled|Disabled" (currently off). Month cost from `/organization/usage` stays as `spend_mtd_usd`, context only, never gates the read.
+- `MISTRAL_SPEND_CAP` and the `spend_cap` row are gone for Mistral. The `spend_cap` branch in `_derive_issues` and the cap bucket in `budget_state` stay, with no provider using them.
+- Task YAML header and `plans/budget-providers.md` updated.
+
+*Why it mattered*
+- Same shape as Gemini on 08-27. "$2.28 of $30 cap (8%)" would have kept reading healthy until the day the key stopped answering. The $30 cap had been a constant in our code since 07-30, not a number from the console.
+
+*Things to watch*
+- The extractor anchors on "Credits" as its own line. The same page prints invoice amounts and a credit-history table with a $0.00 "Remaining" per consumed grant, so a loose "$" scan would be wrong.
+- Before 01-04 the old invoicing may still pay for usage, so the balance may not move for a few days. First real check is whether it starts dropping after 01-04, and whether December usage ($2.34 so far) is invoiced or taken from the credits.
+- If Alex turns Auto Recharge on, a low balance is less urgent than the alert text says. Nothing reads that into the severity yet (same as OpenAI and Anthropic).
+
+*State at end of day*
+- Full `report`: 8/8 console providers green. Prepaid total $147.99 across 10 keys, Mistral $20.00. Only Qwen is still metered.
