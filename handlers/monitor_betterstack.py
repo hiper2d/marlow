@@ -245,6 +245,7 @@ CLASSES: tuple[tuple[str, str], ...] = (
     ("firestore_contention", r"transaction (?:has )?expired|\bABORTED\b|contention|too much contention"),
     ("empty_response", r"empty (?:or undefined )?response|returned no content|empty content"),
     ("account_check", r"ACCOUNT_CHECK_(?:LINKED|FLAGGED|UNVERIFIABLE)"),
+    ("avatar_mismatch", r"AVATAR_GRID_MISMATCH"),
     ("parse_failure", r"\bJSON\b|schema|zod|parse|validation"),
 )
 
