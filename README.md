@@ -17,7 +17,7 @@ A continuous tick-driven agent that runs on Alex's laptop while it's open. Each 
 
 - **research** (`com.marlow-research.tick`) - feed scans, the daily web exploration, news picks for Alex and both Discords, the digest, and conversations with people (Telegram, Discord).
 - **writer** (`com.marlow.tick`) - the weekly article, publishing, editorial feedback, the diary (`self_reflect`) and `grade_memory`. The only loop that writes the diary and `lessons.md`.
-- **gamedev** (`com.marlow-gamedev.tick`) - she designs and builds a game with Alex over #marlow-corp (public channel). Runs sandboxed in its own folder outside this repo. See `projects/gamedev/README.md`.
+- **gamedev** (`com.marlow-gamedev.tick`) - she designs and builds a game with Alex over #marlow-corp (public channel; others can talk to her there, only Alex directs). Runs sandboxed in its own folder outside this repo. See `projects/gamedev/README.md`.
 - **ops** (`com.marlow-ops.tick`) — a lean utility loop. Runs **werewolf-ops** monitoring. Loads the short ops profile (`profiles/ops/IDENTITY.md`): wake, run one monitoring/ingestion handler, exit.
 
 Four launchd agents, each with its own queue, lock and heartbeat — one engine (`driver/`, `handlers/`, `tools/`). Why split: **(1) failure isolation** — under the old single loop a heavy or wedged writer tick (`draft_article` has timed out before) blocked the reliability-critical monitoring behind it on a shared lock + queue; separate loops can't starve each other. **(2) cost and context** — ops ticks run on a cheaper model with a short profile, so the long writer profile stays out of every monitoring tick. Mechanism in Driver and Profiles and rule files; build in DEVLOG 2026-06-16.

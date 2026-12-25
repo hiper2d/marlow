@@ -254,5 +254,49 @@
     "escalated_at": null,
     "escalation_reason": null,
     "resolved_at": "2026-12-23T18:58:37Z"
+  },
+  {
+    "id": "diag_20261225_035921_process-sitemap-feed",
+    "detected_at": "2026-12-25T03:59:21Z",
+    "file": "handlers/process_sitemap_feed.py",
+    "line": 52,
+    "failure_mode": "fetch_new assumes reverse-chronological ordering: it breaks on the first entry whose id==last_entry_id. For dateless, alphabetically-sorted sitemaps (Apollo Research) the stored last_entry_id is the alphabetically-first URL, so every scan breaks on entry 0 and returns [] \u2014 the source can never surface new papers.",
+    "suggested_fix": "Track a per-feed set of seen URL ids instead of a single last_entry_id for dateless sitemaps, returning entries whose id is not in the set. Requires deciding how to handle the lossy transition from old single-id state (backfill all 31 existing URLs as candidates vs. reset-and-only-surface-future) and updating the mark-seen contract \u2014 a state-model + workflow design decision.",
+    "attempts": 1,
+    "attempt_notes": [
+      {
+        "n": 1,
+        "at": "2026-12-25T04:23:33Z",
+        "result": "pass",
+        "note": null
+      }
+    ],
+    "status": "resolved",
+    "resolved_commit": "222fdd3",
+    "escalated_at": null,
+    "escalation_reason": null,
+    "resolved_at": "2026-12-25T04:23:33Z"
+  },
+  {
+    "id": "diag_20261225_184106_monitor-betterstack",
+    "detected_at": "2026-12-25T18:41:06Z",
+    "file": "handlers/monitor_betterstack.py",
+    "line": 234,
+    "failure_mode": "classify() CLASSES has no pattern for AVATAR_GRID_MISMATCH, the deliberate onMismatch warn marker werewolf's avatar-generation.ts logs when the AI-generated 5x3 portrait sheet has no clean divider lines (falls back to an equal split); it falls through to unclassified and pages as a mystery instead of a known cosmetic fallback.",
+    "suggested_fix": "Add (\"avatar_mismatch\", r\"AVATAR_GRID_MISMATCH\") to the CLASSES tuple (handlers/monitor_betterstack.py, ~line 246-247), severity stays warn/digest since the fallback is self-contained and never blocks the game.",
+    "attempts": 1,
+    "attempt_notes": [
+      {
+        "n": 1,
+        "at": "2026-12-25T19:02:42Z",
+        "result": "pass",
+        "note": null
+      }
+    ],
+    "status": "resolved",
+    "resolved_commit": "b3f8bd24ab8b1ad08e704bcc4bb370d420b1dd28",
+    "escalated_at": null,
+    "escalation_reason": null,
+    "resolved_at": "2026-12-25T19:02:42Z"
   }
 ]

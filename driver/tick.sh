@@ -253,6 +253,19 @@ SUBTASK_WEB=$(echo "$SUBTASK_JSON" | python3 -c "import json,sys; print('1' if j
 export MARLOW_SUBTASK_ID="$SUBTASK_ID" MARLOW_SUBTASK_HANDLER="$SUBTASK_HANDLER" MARLOW_WEB_MODE="$SUBTASK_WEB"
 log "picked subtask: $SUBTASK_ID (handler: $SUBTASK_HANDLER, timeout ${TICK_TIMEOUT}s)"
 
+# Gamedev activity state (active / slow / off, tools/gamedev_chat.py): in slow one
+# work session a day runs, in off none. Chat and visitor sessions always run.
+GAME_MODE="active 0 yes"
+if [ "$PROFILE" = "gamedev" ]; then
+    GAME_MODE=$(uv run python tools/gamedev_chat.py mode 2>>"$SESSIONS_LOG" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['mode'], d['days_quiet'], d['work'])") || GAME_MODE="active 0 yes"
+fi
+read -r GAME_STATE GAME_QUIET GAME_WORK <<< "$GAME_MODE"
+if [ "$SUBTASK_HANDLER" = "gamedev_session" ] && [ "$GAME_WORK" = "no" ]; then
+    uv run python driver/scheduler.py complete "$SUBTASK_ID" done --result "skipped: state $GAME_STATE"
+    log "gamedev: work session skipped, state is $GAME_STATE"
+    exit 0
+fi
+
 # Stage subtask for the session to read.
 echo "$SUBTASK_JSON" > "$SUBTASK_FILE"
 rm -f "$RESULT_FILE"
@@ -332,16 +345,21 @@ SESSION_DIR="$REPO_ROOT"
 if [ "$PROFILE" = "gamedev" ]; then
     SESSION_DIR="$MARLOW_GAME_DIR"
     GAME_SETTINGS="$MARLOW_DIR/game-sandbox-settings.json"
-    python3 driver/game_sandbox.py "$MARLOW_GAME_DIR" "$SUBTASK_FILE" "$RESULT_FILE" > "$GAME_SETTINGS"
-    SANDBOX_ARGS=(--tools "Read,Glob,Grep,Write,Edit,Bash,Agent" --setting-sources user
+    GAME_TOOLS="Read,Glob,Grep,Write,Edit,Bash,Agent"; GAME_KIND=""; SHOW_FLAG=""
+    if [ "$SUBTASK_HANDLER" = "gamedev_visitors" ]; then
+        GAME_TOOLS="Read,Glob,Grep,Write"; GAME_KIND="visitors"; SHOW_FLAG="--visitors"
+    fi
+    [ "$SUBTASK_HANDLER" = "gamedev_session" ] && SHOW_FLAG="--work"
+    python3 driver/game_sandbox.py "$MARLOW_GAME_DIR" "$SUBTASK_FILE" "$RESULT_FILE" $GAME_KIND > "$GAME_SETTINGS"
+    SANDBOX_ARGS=(--tools "$GAME_TOOLS" --setting-sources user
                   --settings "$GAME_SETTINGS" --permission-mode dontAsk --strict-mcp-config)
-    PROMPT="A subtask is queued for you in $SUBTASK_FILE. Read it, do that kind of session as your gamedev page describes, then write your outcome JSON to $RESULT_FILE before exiting."
+    PROMPT="A subtask is queued for you in $SUBTASK_FILE. Read it, do that kind of session as your gamedev page describes, then write your outcome JSON to $RESULT_FILE before exiting. It is $(date '+%A %H:%M') for Alex. Your activity state: $GAME_STATE (Alex last wrote $GAME_QUIET days ago)."
     export npm_config_cache="$MARLOW_GAME_DIR/.npm-cache"
     # The sandbox hides ~/.gitconfig, so her commits get their identity from here.
     export GIT_CONFIG_GLOBAL=/dev/null GIT_AUTHOR_NAME=Marlow GIT_COMMITTER_NAME=Marlow
     export GIT_AUTHOR_EMAIL=marlow@localhost GIT_COMMITTER_EMAIL=marlow@localhost
     bash driver/game_browser.sh start "$MARLOW_GAME_DIR" >>"$SESSIONS_LOG" 2>&1 || log "WARNING: game browser did not start"
-    uv run python tools/gamedev_chat.py show >/dev/null 2>>"$SESSIONS_LOG" || log "WARNING: gamedev chat show failed"
+    uv run python tools/gamedev_chat.py show $SHOW_FLAG >/dev/null 2>>"$SESSIONS_LOG" || log "WARNING: gamedev chat show failed"
 fi
 
 # Stream raw JSONL to a temp file so cost.py can extract usage/cost after.

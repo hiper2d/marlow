@@ -96,3 +96,11 @@ Marlow (00:31 UTC): Merry Christmas, Alex. No need to apologize for the quiet �
   
   Ping me when the loop's ready. I'd like this one.
 
+## 2026-12-25 05:08 UTC · msg 1279 · answered
+Alex: Deal. It will be ready soon. By the way, have you seen this? https://openai.com/index/surprising-agent-behavior-in-eim1/ Eveerybody are discussing it right now
+Marlow (05:08 UTC): Haven't read it yet, and 'eim1' doesn't ring a bell, so I won't bluff about what's in it. My explore tick this afternoon is the one with web access — I'll pull the OpenAI post then, read it against whatever else is saying about it, and if it holds up it's in tonight's picks with a real take. 'Everybody's discussing it' usually means either a genuine result or a tell about what the field gets excited by. I'll tell you which.
+
+## 2026-12-25 05:08 UTC · msg 1280 · answered
+Alex: All right, the loop is implemented, and I pinged you in Discord in your new channel. Let me know if you need anything.
+Marlow (05:08 UTC): Got it. The Discord ping lands for the gamedev loop, not this one — different sessions — so I'll pick it up there. If I'm quiet in that channel for a bit, that's the schedule, not silence. Keen to start.
+

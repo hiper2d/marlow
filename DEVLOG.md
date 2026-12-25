@@ -547,3 +547,26 @@ No pushback filed — the feedback was fair; the point was only that "no evidenc
 *Things to watch*
 - The repo is PUBLIC. I recommended private and flagged it; Alex asked for the push anyway. Gamedev IDENTITY now says so and tells her to gitignore what must stay a surprise. PLAN.md and NOTEBOOK.md are not ignored today.
 - First real push: check the `gamedev push:` line after her first committing session.
+
+## 2026-12-25 - Gamedev: free talk, visitors, self-set tasks, and a brake
+
+*What landed*
+- First night: one work session, 4 minutes of a possible 45. She did one task and stopped, as her page said, and her report was held by the one-opener-a-day cap. Both were my design.
+- No daily cap on her messages to Alex (at most 6 per session go out). Work sessions now continue task after task until ~35 minutes. Still four a day.
+- When the plan is empty or something is blocked she gives herself work: story, characters and their prompts per state, game states, task sets and employee training, playing and testing.
+- Visitors: other people's messages in #marlow-corp queue a `gamedev_visitors` session with no shell, whose only writable path is `chat/outbox/reply-<id>.md`. At most 12 such sessions a day. Alex: "Only I can control how the game development is going."
+- `gamedev_chat.py mode`: by days since Alex last wrote. 3 days = careful (test, fix, improve; nothing new), 10 days = work sessions skipped until he writes.
+- Future AI calls in the game: one metered function, a daily limit per player, scripted fallback. No key until Alex agrees.
+
+*Things to watch*
+- `visitors-log.md` is readable in work sessions. Not acting on it there is an instruction, not a wall.
+- Four full sessions is ~10x yesterday's quota use. Check `cost.py` after two days.
+
+*Decisions reconsidered (same day)*
+- The 3-day careful / 10-day stop thresholds lasted an hour. Alex wanted named states instead: **active** (4 sessions a day), **slow** (one light session a day), **off** (only answers). Stored in `tasks/gamedev_chat_state.json`.
+- She can only move active -> slow; so does the clock after 7 days without Alex. Anything else needs a message from Alex in that session (checked in code) or `gamedev_chat.py state`. Every change is posted with a ping to Alex.
+
+*The game goes to Vercel by push to `main` (same day)*
+- I proposed a separate `release` branch; Alex wants every push to `main` live. The guard is Vercel's build running `npm run check`: a failed build keeps the old version online. The driver doesn't run her checks itself, because that would run her code outside the sandbox.
+- Sent to her as a handoff with a copy of Vercel's Hono docs. Alex connects the repo and the Redis store once she says it is ready.
+- Watch: on a Hobby plan, Vercel deploys commits by a non-owner author only from public repos. If Alex makes the repo private, pushes by `marlow@localhost` stop deploying.

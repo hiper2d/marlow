@@ -7,21 +7,29 @@ the game folder ($MARLOW_GAME_DIR/chat/):
 
     chat/new/<msg_id>.md      messages from Alex she hasn't handled yet
     chat/outbox/<name>.md     what she wants to say; <name>.png/.jpg is attached
+    chat/state-request.md     her wish to change the activity state, `slow: reason`
     chat/log.md               the whole conversation, both sides
     chat/sent/                outbox files after delivery
 
-  poll     before a session: file Alex's new messages. No tag needed: every message
-           he writes in the channel counts. Everyone else is ignored.
-           If something is new, queue one `gamedev_chat` session to answer it.
+    chat/visitors/<msg_id>.md messages from everyone else
+    chat/visitors-log.md      what visitors said and what she answered
+
+  poll     before a session: file new messages. No tag needed. Alex's queue a
+           `gamedev_chat` session. Everyone else's queue a `gamedev_visitors` session,
+           which has no shell and can only write chat/outbox/reply-<msg_id>.md: she can
+           talk to visitors, but only Alex can steer the game (Alex, 2026-12-25).
+  state    show or change her activity state: active / slow / off (see set_state).
+  mode     the state as tick.sh needs it.
   settle   after a session that finished: move the messages it was shown to the log,
            then post the outbox.
 
 The channel is public since 2026-12-24 (Alex opened it: others may want to watch).
-Anyone can read and write there, but only Alex's messages are filed. Nothing here
+Nothing here
 goes to the daily digest or the marlow repo: plot details stay behind spoiler bars
 in the channel and out of everything else.
 
-CLI: python tools/gamedev_chat.py poll | settle [--failed]
+CLI: python tools/gamedev_chat.py poll | mode | show [--visitors] | settle [--failed]
+     python tools/gamedev_chat.py state [active|slow|off --reason "..."]     (Alex or Simona)
 """
 from __future__ import annotations
 
@@ -29,7 +37,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -42,8 +50,13 @@ ALEX_ID = "215111151699099648"      # server owner; the only person who directs 
 STATE = REPO_ROOT / "tasks" / "gamedev_chat_state.json"
 MAX_ATTACHMENT = 60_000             # Discord turns a long paste into message.txt
 DISCORD_LIMIT = 1900
-OPENERS_PER_DAY = 1                 # messages she starts when Alex hasn't written
-POSTS_PER_SETTLE = 6
+POSTS_PER_SETTLE = 6                # per session; the rest goes out after the next one
+VISITOR_SESSIONS_PER_DAY = 12       # sessions strangers can cause; one answers all that wait
+VISITOR_MAX_WAITING = 20
+VISITOR_MAX_CHARS = 1500
+STATES = ("active", "slow", "off")
+SLOW_AFTER_DAYS = 7                 # Alex quiet this long: active -> slow
+SLOW_SESSION_EVERY_HOURS = 20       # slow = one work session a day
 IMAGE_EXT = (".png", ".jpg", ".jpeg")
 MAX_IMAGE = 8_000_000
 
@@ -57,7 +70,7 @@ def chat_dir() -> Path:
     if not raw:
         raise SystemExit("MARLOW_GAME_DIR is not set (driver/agent.conf)")
     d = Path(raw).expanduser() / "chat"
-    for sub in ("new", "outbox", "sent"):
+    for sub in ("new", "visitors", "outbox", "sent"):
         (d / sub).mkdir(parents=True, exist_ok=True)
     return d
 
@@ -107,25 +120,127 @@ def poll() -> dict:
                 when = m.get("timestamp", "")[:16].replace("T", " ")
                 (d / "new" / f"{m['id']}.md").write_text(f"Alex, {when} UTC\n\n{quote}{_body(m)}\n")
                 filed.append(m["id"])
+                st["last_alex_at"] = m.get("timestamp") or _now().isoformat()
+            elif not (m.get("author") or {}).get("bot") and m.get("type", 0) in (0, 19):
+                _file_visitor(d, m)
             cursor = st["cursor"] = m["id"]
             _save(st)
         if len(page) < 100:
             break
+    _announce(st)       # a state change Discord refused last time
+    _auto_slow(st)
     waiting = sorted(p.stem for p in (d / "new").glob("*.md"))
-    return {"ok": True, "filed": filed, "waiting": waiting, "queued": bool(waiting) and _queue_reply()}
+    visitors = sorted(p.stem for p in (d / "visitors").glob("*.md"))
+    out = {"ok": True, "filed": filed, "waiting": waiting, "queued": bool(waiting) and _queue_reply(),
+           "visitors": len(visitors), "queued_visitors": False}
+    if visitors:
+        today = _now().strftime("%Y-%m-%d")
+        used = st.get("visitor_sessions", {}).get(today, 0)
+        if used < VISITOR_SESSIONS_PER_DAY and _queue_reply("gamedev_visitors", "normal", 600):
+            st["visitor_sessions"] = {today: used + 1}
+            _save(st)
+            out["queued_visitors"] = True
+    return out
 
 
-def _queue_reply() -> bool:
-    """One high-priority chat session, unless some session is already waiting to run."""
+def _file_visitor(d: Path, m: dict) -> None:
+    if len(list((d / "visitors").glob("*.md"))) >= VISITOR_MAX_WAITING:
+        return
+    a = m.get("author") or {}
+    name = " ".join((a.get("global_name") or a.get("username") or "?").split())[:40]
+    ref = m.get("referenced_message") or {}
+    quote = f"> replying to: {discord.message_text(ref)[:300]}\n\n" if ref else ""
+    when = m.get("timestamp", "")[:16].replace("T", " ")
+    text = (m.get("content") or "").strip()[:VISITOR_MAX_CHARS] or "(no text)"
+    text = "\n".join("  " + line for line in text.splitlines())   # indented: can't fake a header
+    (d / "visitors" / f"{m['id']}.md").write_text(f"Visitor {name} (not Alex), {when} UTC\n\n{quote}{text}\n")
+
+
+# ─── activity state (Alex, 2026-12-25) ────────────────────────────────────────
+#   active  full work sessions, all of them
+#   slow    one light session a day: testing, small fixes, ideas, nothing major
+#   off     no work sessions; she still answers in the channel
+# Alex moves it anywhere, through her or through Simona (`state` below). On her own
+# she can only go active -> slow, and so can the clock, after SLOW_AFTER_DAYS without
+# a word from him. Every change is announced in the channel and pings him.
+
+def _state(st: dict) -> dict:
+    return st.get("activity") or {"state": "active", "since": "2026-12-25T00:00:00+00:00", "reason": "", "by": "default"}
+
+
+def _days_quiet(st: dict) -> int:
+    last = st.setdefault("last_alex_at", _now().isoformat())
+    return (_now() - datetime.fromisoformat(last)).days
+
+
+def set_state(st: dict, new: str, by: str, reason: str) -> dict:
+    """Change the state, tell Alex, and queue a work session when she goes active."""
+    old = _state(st)["state"]
+    if new not in STATES:
+        return {"ok": False, "detail": f"unknown state {new!r}"}
+    if new == old:
+        return {"ok": True, "detail": f"already {new}"}
+    st["activity"] = {"state": new, "since": _now().isoformat(), "reason": reason, "by": by}
+    st["announce"] = f"**{old} -> {new}.** {reason}".strip()
+    _save(st)
+    _announce(st)
+    if new == "active":
+        _queue_reply("gamedev_session", "normal", 2700)
+    return {"ok": True, "detail": f"{old} -> {new}"}
+
+
+def _announce(st: dict) -> None:
+    """Post a pending state change. If Discord fails it stays pending for the next poll."""
+    text = st.get("announce")
+    if text and _post(f"<@{ALEX_ID}> {text}"[:DISCORD_LIMIT], ping=True).get("ok"):
+        st["announce"] = None
+        _save(st)
+        _log(chat_dir(), f"## Marlow, {_now():%Y-%m-%d %H:%M} UTC\n\n{text}")
+
+
+def _auto_slow(st: dict) -> None:
+    cur = _state(st)
+    since = max(datetime.fromisoformat(cur["since"]), datetime.fromisoformat(st.setdefault("last_alex_at", _now().isoformat())))
+    if cur["state"] == "active" and _now() - since >= timedelta(days=SLOW_AFTER_DAYS):
+        set_state(st, "slow", "clock", f"I haven't heard from you in {SLOW_AFTER_DAYS} days, so I'm only testing, "
+                  "fixing small things and trying ideas until you're back. Tell me to go active when you want me to.")
+
+
+def _apply_request(d: Path, st: dict, alex_wrote: bool) -> str | None:
+    """chat/state-request.md, first line `<state>: <reason>`. Anything but active -> slow
+    needs a message from Alex in the session that asked for it."""
+    f = d / "state-request.md"
+    if f.is_symlink() or not f.is_file():
+        return None
+    new, _, reason = f.read_text().strip().partition(":")
+    new, reason = new.strip().lower(), " ".join(reason.split())[:600]
+    f.unlink()
+    if not alex_wrote and not (new == "slow" and _state(st)["state"] == "active"):
+        return f"refused {new!r}: only Alex can ask for that"
+    return set_state(st, new, "Alex, through Marlow" if alex_wrote else "Marlow", reason)["detail"]
+
+
+def mode() -> dict:
+    """What tick.sh needs: the state, days since Alex wrote, and whether a work session may run."""
+    st = _load()
+    cur = _state(st)
+    last = st.get("last_slow_session")
+    rested = not last or _now() - datetime.fromisoformat(last) >= timedelta(hours=SLOW_SESSION_EVERY_HOURS)
+    run = cur["state"] == "active" or (cur["state"] == "slow" and rested)
+    return {"ok": True, "mode": cur["state"], "days_quiet": _days_quiet(st), "work": "yes" if run else "no", **cur}
+
+
+def _queue_reply(handler: str = "gamedev_chat", priority: str = "high", timeout: int = 1200) -> bool:
+    """One session of this kind, unless one is already waiting or something is mid-run."""
     from driver.scheduler import QueueItem, iso, load_queue, save_queue
     queue = load_queue()
-    if any(i.handler == "gamedev_chat" or i.status == "in_progress" for i in queue):
+    if any(i.handler == handler or i.status == "in_progress" for i in queue):
         return False
     now = _now()
     queue.append(QueueItem(
-        id=f"gamedev_chat_{now:%Y%m%d_%H%M%S}", parent_task="gamedev_chat", project="gamedev",
-        handler="gamedev_chat", context={"gamedev": True, "timeout_sec": 1200},
-        status="pending", priority="high", queued_at=iso(now)))
+        id=f"{handler}_{now:%Y%m%d_%H%M%S}", parent_task=handler, project="gamedev",
+        handler=handler, context={"gamedev": True, "timeout_sec": timeout},
+        status="pending", priority=priority, queued_at=iso(now)))
     save_queue(queue)
     return True
 
@@ -143,9 +258,14 @@ def _chunks(text: str) -> list[str]:
     return out + ([text] if text else [])
 
 
-def _post(content: str, image: Path | None = None) -> dict:
+def _post(content: str, image: Path | None = None, reply_to: str | None = None, ping: bool = False) -> dict:
+    if ping:            # state changes notify Alex, and only him
+        r = requests.post(f"{discord.API_BASE}/channels/{discord.CHANNELS[CHANNEL]}/messages",
+                          headers=discord._headers(discord._token()), timeout=30,
+                          json={"content": content, "allowed_mentions": {"users": [ALEX_ID]}})
+        return {"ok": r.status_code in (200, 201), "detail": r.text[:200]}
     if image is None:
-        return discord.post_message(CHANNEL, content=content)
+        return discord.post_message(CHANNEL, content=content, reply_to=reply_to)
     headers = {k: v for k, v in discord._headers(discord._token()).items() if k != "Content-Type"}
     with open(image, "rb") as f:
         r = requests.post(f"{discord.API_BASE}/channels/{discord.CHANNELS[CHANNEL]}/messages",
@@ -164,24 +284,23 @@ def settle(failed: bool = False) -> dict:
     d, st = chat_dir(), _load()
     if failed:
         return {"ok": True, "sent": [], "detail": "session failed: messages stay new, outbox waits"}
-    answered = False
+    if st.get("shown_visitors") is not None:
+        return _settle_visitors(d, st)
+    alex_wrote = bool(st.get("shown"))
     for mid in st.get("shown", []):
         p = d / "new" / f"{mid}.md"
         if p.exists():
             _log(d, f"## {p.read_text().strip()}")
             p.unlink()
-            answered = True
     st["shown"] = []
     _save(st)
     notes = _handoffs_out(d.parent)
-    today = _now().strftime("%Y-%m-%d")
-    openers = st.get("openers", {}).get(today, 0)
     sent, errors, held = [], [], 0
     box = d / "outbox"
     for f in sorted(box.glob("*.md")):
         if f.is_symlink() or not f.is_file():
             continue
-        if len(sent) >= POSTS_PER_SETTLE or (not answered and openers >= OPENERS_PER_DAY):
+        if len(sent) >= POSTS_PER_SETTLE:
             held += 1
             continue
         text = f.read_text().strip()
@@ -201,15 +320,35 @@ def settle(failed: bool = False) -> dict:
         if chunks:
             _log(d, f"## Marlow, {_now():%Y-%m-%d %H:%M} UTC\n\n{text}" + (f"\n\n[attached {image.name}]" if image else ""))
             sent.append(f.name)
-            if not answered:
-                openers += 1
         stamp = _now().strftime("%Y%m%d-%H%M%S")
         for p in (f, image):
             if p:
                 p.replace(d / "sent" / f"{stamp}-{p.name}")
-    st["openers"] = {today: openers}
+    state = _apply_request(d, st, alex_wrote)
+    return {"ok": not errors, "sent": sent, "held_for_next": held, "state": state, "handoffs": notes, "errors": errors}
+
+
+def _settle_visitors(d: Path, st: dict) -> dict:
+    """Post one threaded reply per visitor message she answered; log and clear the rest."""
+    sent, errors = [], []
+    for mid in st["shown_visitors"]:
+        p, f = d / "visitors" / f"{mid}.md", d / "outbox" / f"reply-{mid}.md"
+        if not p.exists():
+            continue
+        text = f.read_text().strip() if f.is_file() and not f.is_symlink() else ""
+        if text:
+            r = _post(text[:DISCORD_LIMIT], reply_to=mid)
+            if not r.get("ok"):
+                errors.append(f"{mid}: {r.get('detail')}")
+                continue
+            sent.append(f.name)
+            f.replace(d / "sent" / f.name)
+        with open(d / "visitors-log.md", "a") as log:
+            log.write(f"## {p.read_text().strip()}\n\n" + (f"Marlow: {text}\n\n" if text else ""))
+        p.unlink()
+    st["shown_visitors"] = None
     _save(st)
-    return {"ok": not errors, "sent": sent, "held_for_tomorrow": held, "handoffs": notes, "errors": errors}
+    return {"ok": not errors, "sent": sent, "errors": errors}
 
 
 def _handoffs_out(game: Path) -> int:
@@ -241,9 +380,17 @@ def _handoffs_in(game: Path) -> int:
     return len(notes)
 
 
-def show() -> dict:
+def show(visitors: bool = False, work: bool = False) -> dict:
     """Record which messages the starting session can see; settle clears only those."""
     d, st = chat_dir(), _load()
+    if visitors:
+        st["shown_visitors"] = sorted(p.stem for p in (d / "visitors").glob("*.md"))
+        _save(st)
+        return {"ok": True, "shown_visitors": st["shown_visitors"]}
+    st["shown_visitors"] = None
+    (d / "state-request.md").unlink(missing_ok=True)      # leftovers from a failed session
+    if work:
+        st["last_slow_session"] = _now().isoformat()
     st["shown"] = sorted(p.stem for p in (d / "new").glob("*.md"))
     _save(st)
     return {"ok": True, "shown": st["shown"], "handoffs_in": _handoffs_in(d.parent)}
@@ -253,10 +400,19 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("poll")
-    sub.add_parser("show")
+    sub.add_parser("mode")
+    sh = sub.add_parser("show")
+    sh.add_argument("--visitors", action="store_true")
+    sh.add_argument("--work", action="store_true")      # a work session is starting
+    sp = sub.add_parser("state")
+    sp.add_argument("to", nargs="?", choices=STATES)
+    sp.add_argument("--reason", default="")
     sub.add_parser("settle").add_argument("--failed", action="store_true")
     a = ap.parse_args()
-    out = poll() if a.cmd == "poll" else show() if a.cmd == "show" else settle(a.failed)
+    out = (poll() if a.cmd == "poll" else mode() if a.cmd == "mode"
+           else show(a.visitors, a.work) if a.cmd == "show"
+           else _state(_load()) | {"ok": True} if a.cmd == "state" and not a.to
+           else set_state(_load(), a.to, "Simona", a.reason) if a.cmd == "state" else settle(a.failed))
     print(json.dumps(out, ensure_ascii=False))
     sys.exit(0 if out["ok"] else 1)
 
