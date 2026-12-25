@@ -3,14 +3,14 @@ Marlow status — at-a-glance dashboard. Pulls from queue, schedule state,
 completed archives, recent memory, editorial outputs, and digest state.
 
 Usage:
-    uv run python driver/status.py                    # both loops (writer + ops)
+    uv run python driver/status.py                    # all loops
     uv run python driver/status.py --profile writer   # one loop
     uv run python driver/status.py --json             # machine-readable
 
 Profile-aware since 2026-12-17: before that it read the pre-split legacy
 files (queue.json, last_scheduled.json, completed/<date>/), which froze at
 the 2026-11-03 writer/ops split, so every task looked "43d ago". With no
---profile it uses MARLOW_PROFILE, and if that is unset it shows both loops.
+--profile it uses MARLOW_PROFILE, and if that is unset it shows every loop.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from glob import glob
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PROFILES = ["writer", "ops"]
+PROFILES = ["research", "writer", "gamedev", "ops"]
 RECENT_DIR = REPO_ROOT / "memory" / "recent"
 WORKING_PATH = REPO_ROOT / "memory" / "working.md"
 DIGEST_DIR = REPO_ROOT / "digests" / "daily"
@@ -319,7 +319,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--json", action="store_true", help="Output machine-readable JSON")
     parser.add_argument("--profile", choices=PROFILES,
-                        help="One loop only (default: MARLOW_PROFILE, else both)")
+                        help="One loop only (default: MARLOW_PROFILE, else all)")
     args = parser.parse_args()
 
     chosen = args.profile or os.environ.get("MARLOW_PROFILE")

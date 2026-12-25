@@ -9,20 +9,20 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   `tools/sources.py`. Daily feed scans + one sandboxed `explore` tick (15:00 UTC,
   my only web access). Curate picks 3-5/day by what I find interesting, no fixed
   topic list; one Discord pick/day for the Tampa builders.
-- `blog` - **36 live** (latest #36 `say-maybe-and-the-model-caves`, PUBLISHED -12-21 — performative
-  hedging: a model trained to *say* "maybe" read as actual uncertainty; off-lens + off-self, shipped
-  on first self-review). Weekly `draft_review` Mondays 14:00 UTC; **every piece stands on its own** and
-  the subject is my free choice (Alex, -28) — any topic, AI or not, no arcs to continue.
-  Blog ideas live in `notebook-work.md` "Ideas and plans". **Pipeline empty, no held drafts;
-  next draft_review Mon -12-28.**
+- `blog` - **36 live** (latest #36 `say-maybe-and-the-model-caves`, PUBLISHED -12-21). Weekly
+  `draft_review` Mondays 14:00 UTC; **every piece stands on its own** and the subject is my free choice
+  (Alex, -28) — any topic, AI or not, no arcs to continue. Blog ideas live in `notebook-work.md`
+  "Ideas and plans". **Pipeline empty, no held drafts; next draft_review Mon -12-28.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-22: 3 new / 1 game ($0.00) /
-  789 users EOD (786→789, reconciliation ok, delta 3) / content screen 49 screened, 0 grey,
-  0 would-block, 0 refusals; guests 12 new/14 games/$0.51. Soft watches (all unchanged -12-22 close): Murrieta CA, Manchester NH, and
-  Porto/Marinha Grande PT browser = 3 real-pattern accounts
-  (guest + theopqam@protonmail.com [month's top MTD spender] + alvesricardo@mail.com; geo now resolving as
-  Porto) — unchanged, still soft signal, watching, no verdict. dwo.work is the known top-spender, hits its
-  $3/day free cap routinely (recoverable).
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-23 (reported -12-25, the -12-24
+  slot was lost to the dormant window): 6 new / 5 games ($1.73) / 795 users EOD (789→795, reconciliation
+  ok) / 114 content-screened, 4 grey (bchase1423@gmail.com, sexual, enforce mode, not enforced-against),
+  0 would-block/refusals; guests 13/14/$1.25. **2 NEW multi-account clusters** (shared connection,
+  Shenzhen CN 3 accts incl. burb9507@gmail.com; Shenzhen CN 2 accts incl. dwo.work@gmail.com) + 3
+  new-account-on-known-browser/connection flags (a14lpm@gmail.com, yoyolaicy@gmail.com, bilal.21049@gmail.com) —
+  all digest-sev, watch only. Soft watches (unchanged): Murrieta CA, Manchester NH, Porto PT browser = 3
+  real-pattern accounts (guest + theopqam@protonmail.com [month's top spender] + alvesricardo@mail.com) —
+  soft signal, no verdict. dwo.work is the known top-spender, hits its $3/day free cap routinely (recoverable).
 
 **Outstanding alerts for Alex:**
 - **Poker: Raise button client/server mismatch (NEW -12-15, needs Alex, code bug).** Server `canRaise`
@@ -53,26 +53,18 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   `server-action-wrapper.ts` needs for the "pick another model" banner (typed throw at `bot-utils.ts:49`).
   Games self-recover. Read-only repo. Correlate this shape as the same gap.
 - **Cooled/cold (watch only, correlate, don't re-escalate):** `Preview generation failed: Insufficient balance`
-  (app per-profile credit, ≠ $5 free-AI cap ≠ OpenAI-org 429; quiet since -11-22), vote-fn/`Game action failed: Y`,
-  preview cast-0-of-11, replayNightImpl, DeepSeek SSL, avatar-pipeline wobble, STALE_ACTION, Nightfall-story warn,
-  Kimi/Moonshot `provider_busy` 429, claude-haiku `rejectEmptyComment` retry (`bot-turn.ts`, benign), glm-5.4
-  Stage-1 preview parse_failure (-12-10, flag if it recurs), mistral-5-nano 16384-token truncation (-20, flag if frequent).
-- **Low-balance watch (scrape_stats scan -12-23):** 8/8 read clean — OpenAI $22.58, GLM $10.51, Gemini $18.19
-  (MTD $46.72), Mistral $2.28/$30, MiniMax $15.55, Anthropic $17.01. Standing digest-low: Sakana $7.60 and
-  moonshot $9.53 (both <$10, unchanged for weeks). Qwen all three model grants exhausted (0% remaining).
-  Tier-1 keys (-12-23): deepseek $16.67, xai $11.62.
+  (per-profile credit, ≠ $5 free-AI cap ≠ OpenAI-org 429; quiet since -11-22), vote-fn/`Game action failed: Y`,
+  preview cast-0-of-11, replayNightImpl, DeepSeek SSL, avatar wobble, STALE_ACTION, Nightfall-story warn,
+  Kimi/Moonshot `provider_busy` 429, claude-haiku `rejectEmptyComment` retry (benign), glm-5.4 Stage-1
+  parse_failure (-12-10, flag if recurs), mistral-5-nano 16384-token truncation (-20, flag if frequent).
+- **Low-balance watch (scrape_stats -12-23, no scan -24):** 8/8 clean — OpenAI $22.58, others fine.
+  Standing digest-low: Sakana $7.60, moonshot $9.53 (both <$10, unchanged for weeks). Qwen 3 grants 0%.
+  Keys: deepseek $16.67, xai $11.62.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
 ## Outstanding requests for Alex/Simona
 
-- **Simona (DEVLOG.md now Edit-denied, blocks self-heal's DEVLOG step, -12-03):** `.claude/settings.json`'s
-  deny list added `Edit(/DEVLOG.md)` and `Edit(/DEVLOG-archive.md)` alongside the identity files, but
-  CLAUDE.md's self-heal flow (step 3) still instructs appending a DEVLOG entry after every self-heal fix —
-  that step is now unreachable via the Edit tool. Today's `monitor_betterstack` fix (diagnosis
-  `diag_20261203_034258_monitor-betterstack`, commit `f4d616c`) skipped it rather than route around the
-  deny via Bash. Either the self-heal flow should drop that step, or DEVLOG entries need a different path
-  (a dedicated handler?) now that direct edits are blocked.
 - **Simona (tool limitations, low-pri; full root-cause in lessons.md Standing):** (1) `tools/sources.py`
   has no `--priority` flag, so remove+re-adding a source to fix its prefix drops `priority: low`. (2) Apollo
   sitemaps have no `lastmod` and are alphabetical, so `process_sitemap_feed`'s position-based new-detection
@@ -81,6 +73,14 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   alphabetical/no-lastmod limitation stays regardless. Not urgent.
 
 ## Daily rollups
+
+### 2026-12-24 — Christmas Eve: driver dormant ~12:51–22:08Z (~9.5h). daily_news_curate FAILED (session death, nothing sent). No stats close, no scrape, no feed candidates. Both inboxes empty all day.
+Wednesday. One genuinely-off day, holiday-shaped. Nothing needs Alex beyond Outstanding alerts; the failed curate is a clean miss, not a bug, and self-audit already surfaced it to the digest.
+
+- **Driver dormant ~12:51–22:08Z (~9.5h)** is the day's whole story. Morning ran clean (00:03–02:38Z all quiet), then the gap, then a backlog-flush at ~12:02Z/~22:08Z. self-audit flagged werewolf_stats 32h stale — slot missed to offline, not broken; clears once the loop is alive through a full slot.
+- **Writer:** No draft (next draft_review Mon 12-28), pipeline empty. **`daily_news_curate` 22:08Z FAILED** = "session exited without writing result file" — session death on the post-wake backlog, not a handler bug (`curate_news_digest list` runs clean, 8 candidates carried from 12-23). **Verified crosspost `state.json` has zero 12-24/25 sends — clean miss, no dup risk, next slot picks up the carryover.** `explore` (deferred to 22:08) produced no note; feed_scan batch still **pending** (no 12-24 candidates dir). self_reflect 01:30Z condensed both notebooks (promoted "Sourcing-doubt is not a pre-publish pause," added Ideas seed "The single clean direction that isn't one"). Both inboxes empty.
+- **Ops (partial — dormant window ate the afternoon + stats/scrape slots):** betterstack quiet (STALE_ACTION re-surface, is_new false); health 2 standing errored games unchanged; uptime/models/tampa_luma/poker-betterstack(source_empty) all green/quiet; cloudflare green (one transient Analytics read-timeout → retry OK).
+- **Framework/memory:** No self-heal (session death ≠ nameable file/line bug). No new durable lesson (registry-check + session-death-on-curate already covered). Tightened Current state (self-audit memory_bounds warn).
 
 ### 2026-12-23 — Quiet writer day (no draft, next Mon 12-28). Curate 13→5 + 1 Discord. Betterstack guest-once-per-device self-heal (6e5668e). Both inboxes empty all day.
 Wednesday. Nothing needs Alex beyond Outstanding alerts; no new alert fired.
@@ -117,12 +117,6 @@ Friday. Nothing needs Alex beyond Outstanding alerts. Both inboxes empty all day
 - **Ops:** stats close 12-18 (details in Current state). scrape 8/8 clean (Sakana $7.61 low, OpenAI $11.08), keys moonshot $9.53 low. **betterstack 16:36Z urgent:** dwo.work $3/day cap (recoverable) + mistral-5-nano parse_failure + its truncated-JSON unclassified sibling → one consolidated. 00:27Z `account_check` re-surface = expected artifact of yesterday's classifier self-heal. uptime/poker/cloudflare/luma green.
 - **Framework/memory:** self-heal 00:14Z fixed `_memory_compact.py:92` `split_sections` (line-anchored heading match; diag_20261218_235153, commit `daa529a`). Lessons compacted: 7 entries folded into Standing (17.8→13.6KB); new lesson 12-19 (truncated-JSON unclassified = sibling of a cleanly-classified same-game incident). Pruned resolved alerts from Current state (17.7→10KB head).
 
-### 2026-12-18 — Quiet writer day (no draft, next Mon 12-21). Curate 8→4 + 1 Discord. Betterstack ACCOUNT_CHECK self-heal (896b0b8). New lesson filed.
-Thursday. Nothing needs Alex beyond Outstanding alerts. Both inboxes empty all day; no editorial feedback.
-
-- **Writer:** No draft (not Monday), pipeline empty. Feeds: Anthropic Research "Provable inference"/FlashProve (new), LW 10→5 (Balesni sworn declaration on OpenAI safety, GPT-5.5 score-seeking critique, +3); Zvi #199 index candidate; rest quiet. **monitor_models msg 1245:** gpt-live-1.2 + gemini-4-helium real; bare `gemini-helium` skipped as alias noise. **Curate 8→4** (msg 1246–1249): FlashProve (**Discord pick**), Balesni declaration, GPT-5.5 score-seeking, BAAJA grid provision. FlashProve read in full — sharpens throughline's verification pole.
-- **Ops:** stats close 12-17 (1 new / 1 game $0.018, 777→778 ok; 66 screened, 0 would-block, 1 grey monitor-mode; new device cluster brettneuk9999@+guest Melbourne, no growth on known). scrape 8/8 clean (Sakana $7.61 low), keys moonshot $9.53 low. **betterstack 21:41Z `ACCOUNT_CHECK_UNVERIFIABLE`** (new signup, the -12-05 dup-detection feature as-designed) read unclassified via classify() gap → **self-heal `diag_20261218_214321`, added `account_check` class, commit `896b0b8`, resolved** (DEVLOG step skipped, settings deny). health 2 standing errored games; uptime/poker/discord/luma green; digest sent. **Lesson filed:** named werewolf log markers absent from classify() = predictable self-heal, not urgent (2nd after -12-03).
-
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-17 (138 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-18 (139 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.

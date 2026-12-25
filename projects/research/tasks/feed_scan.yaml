@@ -8,7 +8,7 @@
 # Cadence: daily at 7:00 UTC, one source per tick.
 name: feed_scan
 project: research
-profile: writer
+profile: research
 description: Scan Marlow's own research sources (RSS + sitemap) for new entries.
 schedule: "0 7 * * *"
 priority: normal

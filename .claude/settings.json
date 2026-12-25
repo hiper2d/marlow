@@ -16,7 +16,7 @@
       "Read(~/.gnupg/**)",
       "Read(~/.claude/.credentials.json)",
       "Read(~/.claude.json)",
-      "Read(~/Library/LaunchAgents/com.marlow.tick.plist)",
+      "Read(~/Library/LaunchAgents/com.marlow*)",
       "Edit(/CLAUDE.md)",
       "Edit(/README.md)",
       "Edit(/DEVLOG.md)",

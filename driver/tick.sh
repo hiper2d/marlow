@@ -48,8 +48,9 @@ AGENT_CONF="$REPO_ROOT/driver/agent.conf"
 MARLOW_AGENT="${MARLOW_AGENT:-claude}"
 
 case "$PROFILE" in
-    ops) MARLOW_TIER="light" ;;
-    *)   MARLOW_TIER="heavy" ;;   # writer + legacy no-profile
+    ops)     MARLOW_TIER="light" ;;
+    gamedev) MARLOW_TIER="gamedev" ;;
+    *)       MARLOW_TIER="heavy" ;;   # writer, research + legacy no-profile
 esac
 
 # Respect an explicit MARLOW_MODEL override (handy for one-off debugging);
@@ -160,12 +161,12 @@ if [ "$(cat "$SELF_AUDIT_STAMP" 2>/dev/null || echo '')" != "$TODAY" ]; then
     fi
 fi
 
-# 3b. Source-list proposals (writer only, once per UTC day). The explore tick has
+# 3b. Source-list proposals (research only, once per UTC day). The explore tick has
 #     no shell, so it can only PROPOSE source changes (projects/research/feeds/
 #     proposals.yaml). tools/sources.py validates and applies them here, out of
 #     session: public http(s) hosts only, the feed must parse, cap 15. Every
 #     outcome goes to projects/research/feeds/sources-log.md.
-if [ "$PROFILE" = "writer" ]; then
+if [ "$PROFILE" = "research" ]; then
     SOURCES_STAMP="$MARLOW_DIR/last_sources_apply"
     if [ "$(cat "$SOURCES_STAMP" 2>/dev/null || echo '')" != "$TODAY" ]; then
         cd "$REPO_ROOT"
@@ -175,6 +176,7 @@ if [ "$PROFILE" = "writer" ]; then
         else
             log "WARNING: sources.py apply failed - see $SESSIONS_LOG"
         fi
+        uv run python tools/research_notebook.py bound >>"$SESSIONS_LOG" 2>&1 || log "WARNING: research notebook bound failed"
     fi
 fi
 
@@ -215,8 +217,17 @@ echo $$ > "$LOCK_FILE"
 rm -f "$LOCK_SKIPS"
 OWNS_LOCK=1
 
-# 5. Pick next subtask
+# 4b. Gamedev: carry the Discord conversation. The session has no token, so the
+#     driver files Alex's new messages into the game folder here and posts her
+#     outbox after the session (step 7). A new message queues a chat session.
 cd "$REPO_ROOT"
+if [ "$PROFILE" = "gamedev" ]; then
+    : "${MARLOW_GAME_DIR:?MARLOW_GAME_DIR is not set in driver/agent.conf}"
+    mkdir -p "$MARLOW_GAME_DIR"
+    chat_out=$(uv run python tools/gamedev_chat.py poll 2>>"$SESSIONS_LOG") || log "WARNING: gamedev chat poll failed: $chat_out"
+fi
+
+# 5. Pick next subtask
 SUBTASK_JSON=$(uv run python driver/scheduler.py pick 2>&1) || {
     rc=$?
     if [ $rc -eq 1 ]; then
@@ -254,9 +265,16 @@ PROMPT="A subtask is queued for you in $SUBTASK_FILE. Read it, execute the named
 # its IDENTITY.md so writer gets the full persona and ops gets the lean faceless
 # prompt. Legacy (no profile) appends nothing — CLAUDE.md alone, as before.
 # bash 3.2-safe empty-array expansion (macOS /bin/bash) via ${arr[@]+...}.
+# research, writer and gamedev also get profiles/shared/IDENTITY.md (who Marlow
+# is, 2026-12-24) in front of their own page; ops stays persona-free.
 IDENTITY_ARGS=()
 if [ -n "$IDENTITY_FILE" ] && [ -f "$IDENTITY_FILE" ]; then
-    IDENTITY_ARGS=(--append-system-prompt "$(cat "$IDENTITY_FILE")")
+    SHARED_IDENTITY="$REPO_ROOT/profiles/shared/IDENTITY.md"
+    if [ "$PROFILE" != "ops" ] && [ -f "$SHARED_IDENTITY" ]; then
+        IDENTITY_ARGS=(--append-system-prompt "$(cat "$SHARED_IDENTITY"; echo; cat "$IDENTITY_FILE")")
+    else
+        IDENTITY_ARGS=(--append-system-prompt "$(cat "$IDENTITY_FILE")")
+    fi
 fi
 
 # Web sandbox. Project settings (Bash + unscoped Read/Write allowed) are NOT
@@ -278,8 +296,9 @@ tmp = lambda p: [ab(p), ab(p.replace("/tmp/", "/private/tmp/", 1))]
 reads = [f"{r}/memory/**", f"{r}/projects/research/**", f"{r}/projects/blog/published/**",
          f"{r}/CLAUDE.md", f"{r}/profiles/**"]
 writes = [f"{r}/projects/research/notes/**", f"{r}/projects/research/explorations/**",
-          f"{r}/projects/research/feeds/proposals.yaml", f"{r}/memory/notebook-personal.md",
-          f"{r}/memory/notebook-work.md", f"{r}/memory/recent/**"]
+          f"{r}/projects/research/feeds/proposals.yaml", f"{r}/memory/notebook-research.md",
+          f"{r}/memory/handoffs/writer/**", f"{r}/memory/handoffs/gamedev/**",
+          f"{r}/memory/recent/**"]
 allow = ["WebSearch", "WebFetch"]
 allow += [f"Read({ab(p)})" for p in reads] + [f"Read({p})" for p in tmp(os.environ["SUBTASK_FILE"])]
 allow += [f"Edit({ab(p)})" for p in writes]          # Edit rules cover Write too
@@ -305,10 +324,30 @@ PYEOF
     log "web sandbox: no Bash, writes scoped (settings $WEB_SETTINGS)"
 fi
 
+# Gamedev: the session runs INSIDE the game folder, not this repo, and its shell
+# commands run in Claude Code's sandbox: no reads in the home folder outside the
+# game, writes only in the game, network only to the npm registry. This repo's
+# settings are not loaded. tools/gamedev_chat.py and this script do all talking.
+SESSION_DIR="$REPO_ROOT"
+if [ "$PROFILE" = "gamedev" ]; then
+    SESSION_DIR="$MARLOW_GAME_DIR"
+    GAME_SETTINGS="$MARLOW_DIR/game-sandbox-settings.json"
+    python3 driver/game_sandbox.py "$MARLOW_GAME_DIR" "$SUBTASK_FILE" "$RESULT_FILE" > "$GAME_SETTINGS"
+    SANDBOX_ARGS=(--tools "Read,Glob,Grep,Write,Edit,Bash,Agent" --setting-sources user
+                  --settings "$GAME_SETTINGS" --permission-mode dontAsk --strict-mcp-config)
+    PROMPT="A subtask is queued for you in $SUBTASK_FILE. Read it, do that kind of session as your gamedev page describes, then write your outcome JSON to $RESULT_FILE before exiting."
+    export npm_config_cache="$MARLOW_GAME_DIR/.npm-cache"
+    # The sandbox hides ~/.gitconfig, so her commits get their identity from here.
+    export GIT_CONFIG_GLOBAL=/dev/null GIT_AUTHOR_NAME=Marlow GIT_COMMITTER_NAME=Marlow
+    export GIT_AUTHOR_EMAIL=marlow@localhost GIT_COMMITTER_EMAIL=marlow@localhost
+    bash driver/game_browser.sh start "$MARLOW_GAME_DIR" >>"$SESSIONS_LOG" 2>&1 || log "WARNING: game browser did not start"
+    uv run python tools/gamedev_chat.py show >/dev/null 2>>"$SESSIONS_LOG" || log "WARNING: gamedev chat show failed"
+fi
+
 # Stream raw JSONL to a temp file so cost.py can extract usage/cost after.
 # Stderr still goes to SESSIONS_LOG for crash diagnostics.
 rm -f "$STREAM_FILE"
-if run_with_timeout "$TICK_TIMEOUT" claude -p --model "$MARLOW_MODEL" --output-format stream-json --verbose ${IDENTITY_ARGS[@]+"${IDENTITY_ARGS[@]}"} ${SANDBOX_ARGS[@]+"${SANDBOX_ARGS[@]}"} "$PROMPT" >"$STREAM_FILE" 2>>"$SESSIONS_LOG"; then
+if cd "$SESSION_DIR" && run_with_timeout "$TICK_TIMEOUT" claude -p --model "$MARLOW_MODEL" --output-format stream-json --verbose ${IDENTITY_ARGS[@]+"${IDENTITY_ARGS[@]}"} ${SANDBOX_ARGS[@]+"${SANDBOX_ARGS[@]}"} "$PROMPT" >"$STREAM_FILE" 2>>"$SESSIONS_LOG"; then
     log "session exited cleanly"
     SESSION_OK=1
 else
@@ -316,6 +355,9 @@ else
     log "session exited with code $rc (124 = timeout)"
     SESSION_OK=0
 fi
+
+cd "$REPO_ROOT"
+[ "$PROFILE" = "gamedev" ] && { bash driver/game_browser.sh stop "$MARLOW_GAME_DIR" || true; }
 
 # Log cost record (always — even on crash, so the audit trail is complete).
 uv run python tools/cost.py log --tick-id "$SUBTASK_ID" --handler "$SUBTASK_HANDLER" < "$STREAM_FILE" || true
@@ -375,6 +417,23 @@ RESULT_TEXT=$(python3 -c "import json; print(json.load(open('$RESULT_FILE'))['re
 RESULT_NOTIFY=$(python3 -c "import json; r=json.load(open('$RESULT_FILE')); print(json.dumps(r.get('notify')) if r.get('notify') else '')")
 
 uv run python driver/scheduler.py complete "$SUBTASK_ID" "$RESULT_STATUS" --result "$RESULT_TEXT"
+
+# Gamedev: post her outbox and file the messages she has now handled. After a
+# failed session nothing is posted and the messages stay new for the next one.
+if [ "$PROFILE" = "gamedev" ]; then
+    settle_flag=""; [ "$RESULT_STATUS" = "failed" ] && settle_flag="--failed"
+    settle_out=$(uv run python tools/gamedev_chat.py settle $settle_flag 2>>"$SESSIONS_LOG") || true
+    log "gamedev chat: $settle_out"
+fi
+
+# Gamedev: publish her commits. The sandbox has no network and no key, so the
+# push happens here, straight to main (Alex, 2026-12-24: no pull requests). The
+# remote is PUBLIC (github.com/hiper2d/marlow-corp). Best-effort: a failed push
+# never fails the tick, the next one carries the commits.
+if [ "$PROFILE" = "gamedev" ] && git -C "$MARLOW_GAME_DIR" remote get-url origin >/dev/null 2>&1; then
+    push_out=$(git -C "$MARLOW_GAME_DIR" push origin HEAD:main 2>&1 | tail -1) || true
+    log "gamedev push: $push_out"
+fi
 
 # Fire notify if session asked for one
 if [ -n "$RESULT_NOTIFY" ]; then

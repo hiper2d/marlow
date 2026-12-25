@@ -23,6 +23,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _memory_compact  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from tools import handoff  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MEMORY = REPO_ROOT / "memory"
@@ -144,6 +146,9 @@ def materials() -> dict:
         "needs_compaction": personal["needs_compaction"] or work["needs_compaction"] or work["ideas_over_cap"],
         # Everything else she has: her state, her conversation with Alex, the
         # last piece she actually wrote.
+        # What her other loops lived through (2026-12-24): research and gamedev
+        # don't write the diary, they leave notes here.
+        "handoffs": handoff.list_open("writer"),
         "inbox_from_alex": _read(INBOX),
         "inbox_archive_tail": _read(INBOX_ARCHIVE)[-15000:],   # was 6000 (2026-12-17)
         "lessons": _read(LESSONS),

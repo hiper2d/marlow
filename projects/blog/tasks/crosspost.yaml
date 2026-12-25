@@ -13,7 +13,7 @@
 #
 # Since 2026-11-26 the same poll also files Discord messages addressed to Marlow
 # (@mentions, replies to her) into memory/inbox-discord.md via tools/discord_chat.py.
-# Every writer tick answers them (profiles/writer/IDENTITY.md "Talking on Discord").
+# Every research tick answers them (profiles/research/IDENTITY.md "Talking on Discord").
 #
 # Hourly: responsive enough to capture replies without spamming getUpdates. While
 # active it is the SOLE Telegram inbound poller (it advances the shared getUpdates
@@ -21,7 +21,7 @@
 # they need a shared inbound dispatcher.
 name: crosspost
 project: blog
-profile: writer
+profile: research
 description: Poll Telegram and save the news picks Alex flags into the article-ideas folder for Simona.
 schedule: "0 * * * *"
 priority: normal

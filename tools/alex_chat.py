@@ -4,7 +4,7 @@ alex_chat — Marlow's conversation with Alex in the news Telegram chat.
 Every message Alex sends in the news chat lands in memory/inbox-from-alex.md
 (the hourly `crosspost poll` files it there, whatever it is: a reply to a news
 pick, a reaction to an article, or just a message). Marlow reads the inbox on
-every writer tick and answers when she has something to say. She can also
+every research tick and answers when she has something to say. She can also
 start a conversation: change requests, problems, observations.
 
 Inbox format: one section per Alex message, newest at the bottom.
@@ -27,6 +27,8 @@ CLI:
 from __future__ import annotations
 
 import argparse
+import fcntl
+import functools
 import json
 import re
 import sys
@@ -49,7 +51,7 @@ INBOX_CAP_BYTES = 30_000   # Alex 2026-12-17: was 10KB; letters (Wolf) fell out 
 HEADER = (
     "# Inbox from Alex\n\n"
     "Alex's messages from the news Telegram chat, oldest first, with your replies.\n"
-    "Read it every writer tick. Answer with `tools/alex_chat.py reply`, or `mark-read`\n"
+    "The research loop reads it every tick. Answer with `tools/alex_chat.py reply`, or `mark-read`\n"
     "when no reply is needed. Code moves old handled messages to inbox-archive.md.\n\n"
 )
 _SECTION = re.compile(r"^## (.+?) · msg (\d+) · (new|answered|read|from-marlow)\s*$", re.M)
@@ -57,6 +59,16 @@ _SECTION = re.compile(r"^## (.+?) · msg (\d+) · (new|answered|read|from-marlow
 
 def _now() -> datetime:
     return datetime.now(timezone.utc)
+
+
+def _locked(fn):
+    """Read-modify-write of the inbox under a file lock: research and writing run at once."""
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        with open(REPO_ROOT / "tasks" / ".inbox-from-alex.lock", "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            return fn(*args, **kwargs)
+    return wrapper
 
 
 def _read() -> str:
@@ -88,6 +100,7 @@ def _bound(text: str) -> str:
     return text
 
 
+@_locked
 def append_from_alex(msg_id: int, text: str, reply_to_text: str | None = None,
                      context: str | None = None) -> None:
     """File one incoming Alex message as a `new` section. Called by crosspost poll."""
@@ -114,6 +127,7 @@ def list_new() -> list[dict]:
     return out
 
 
+@_locked
 def _set_status(msg_id: int, status: str, add_line: str | None = None) -> bool:
     text = _read()
     for a, b, m in _sections(text):
@@ -150,6 +164,11 @@ def _load_state() -> dict:
         return {}
 
 
+@_locked
+def _log_opener(section: str) -> None:
+    _write(_read().rstrip("\n") + "\n\n" + section + "\n\n")
+
+
 def send(text: str) -> dict:
     """Marlow starts a message to Alex. Capped at DAILY_SEND_CAP per UTC day."""
     if not text.strip():
@@ -167,8 +186,7 @@ def send(text: str) -> dict:
     STATE.write_text(json.dumps(st))
     stamp = _now().strftime("%Y-%m-%d %H:%M UTC")
     flat = text.strip().replace("\n", "\n  ")
-    body = _read()
-    _write(body.rstrip("\n") + f"\n\n## {stamp} · msg {res.get('message_id')} · from-marlow\nMarlow: {flat}\n\n")
+    _log_opener(f"## {stamp} · msg {res.get('message_id')} · from-marlow\nMarlow: {flat}")
     return {"ok": True, "sent_msg_id": res.get("message_id"), "sent_today": sent_today + 1, "cap": DAILY_SEND_CAP}
 
 

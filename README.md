@@ -13,32 +13,38 @@ This is the **design doc** (the *why* and the *shape*). The append-only **`DEVLO
 
 A continuous tick-driven agent that runs on Alex's laptop while it's open. Each session is a single **tick**: the driver wakes Marlow with one subtask, Marlow executes it, writes an outcome, and exits. Marlow never decides *what* to work on — the driver owns scheduling; Marlow owns the work.
 
-**As of 2026-06-16, Marlow runs as two independent loops sharing one codebase** — this split is the central design fact:
+**Marlow runs as four independent loops sharing one codebase** (two since 2026-06-16, four since 2026-12-24) - this split is the central design fact:
 
-- **writer** (`com.marlow.tick`) — runs **research** and **blog**. Loads the writer profile (`profiles/writer/IDENTITY.md`).
+- **research** (`com.marlow-research.tick`) - feed scans, the daily web exploration, news picks for Alex and both Discords, the digest, and conversations with people (Telegram, Discord).
+- **writer** (`com.marlow.tick`) - the weekly article, publishing, editorial feedback, the diary (`self_reflect`) and `grade_memory`. The only loop that writes the diary and `lessons.md`.
+- **gamedev** (`com.marlow-gamedev.tick`) - she designs and builds a game with Alex over #marlow-corp (public channel). Runs sandboxed in its own folder outside this repo. See `projects/gamedev/README.md`.
 - **ops** (`com.marlow-ops.tick`) — a lean utility loop. Runs **werewolf-ops** monitoring. Loads the short ops profile (`profiles/ops/IDENTITY.md`): wake, run one monitoring/ingestion handler, exit.
 
-Two launchd agents, two queues, two locks, two heartbeats — one engine (`driver/`, `handlers/`, `tools/`). Why split: **(1) failure isolation** — under the old single loop a heavy or wedged writer tick (`draft_article` has timed out before) blocked the reliability-critical monitoring behind it on a shared lock + queue; separate loops can't starve each other. **(2) cost and context** — ops ticks run on a cheaper model with a short profile, so the long writer profile stays out of every monitoring tick. Mechanism in Driver and Profiles and rule files; build in DEVLOG 2026-06-16.
+Four launchd agents, each with its own queue, lock and heartbeat — one engine (`driver/`, `handlers/`, `tools/`). Why split: **(1) failure isolation** — under the old single loop a heavy or wedged writer tick (`draft_article` has timed out before) blocked the reliability-critical monitoring behind it on a shared lock + queue; separate loops can't starve each other. **(2) cost and context** — ops ticks run on a cheaper model with a short profile, so the long writer profile stays out of every monitoring tick. Mechanism in Driver and Profiles and rule files; build in DEVLOG 2026-06-16.
 
 Marlow's work is organized into **projects** — discrete domains with their own state, task definitions, and outputs. Each project belongs to one loop:
 
-- **research** (writer) - reads her own source list, explores the open web (one sandboxed tick a day), sends Alex the news she finds worth his time.
-- **blog** (writer) - autonomously drafts, self-reviews, and publishes editorial articles to a public Astro site ([marlowblog.us](https://marlowblog.us)). Every piece stands on its own.
+- **research** (research) - reads her own source list, explores the open web (one sandboxed tick a day), sends Alex the news she finds worth his time.
+- **blog** (writer; its `crosspost` poll runs in research) - autonomously drafts, self-reviews, and publishes editorial articles to a public Astro site ([marlowblog.us](https://marlowblog.us)). Every piece stands on its own.
+- **gamedev** (gamedev) - only the schedule; the game lives outside this public repo.
 - **werewolf-ops** (ops) — monitors API-key budgets, Cloudflare health, and gameplay stats for the AI Werewolf game.
 
-A fifth folder, **`_framework`**, holds cross-cutting maintenance split across the loops: `grade_memory` (writer) and `commit_artifacts` (ops, the nightly repo-wide backup).
+A separate folder, **`_framework`**, holds cross-cutting maintenance split across the loops: `grade_memory` (writer) and `commit_artifacts` (ops, the nightly repo-wide backup).
 
 Built on Claude Code (subscription, not metered). Marlow is not Simona: different repo, different memory, different tools.
 
 ## Profiles and rule files
 
-**How a tick's instructions are loaded.** The repo-root **`CLAUDE.md`** is a thin operating contract loaded by every tick of both loops: how a tick runs, the result-JSON contract, memory rules, self-healing, the universal hard constraints. Each loop's profile is appended at session start via `--append-system-prompt` from **`profiles/<loop>/IDENTITY.md`**:
+**How a tick's instructions are loaded.** The repo-root **`CLAUDE.md`** is a thin operating contract loaded by every tick of every loop: how a tick runs, the result-JSON contract, memory rules, self-healing, the universal hard constraints. Each loop's profile is appended at session start via `--append-system-prompt` from **`profiles/<loop>/IDENTITY.md`**:
 
-- `profiles/writer/IDENTITY.md` — the writer profile and all editorial doctrine (research/blog/voice).
+- `profiles/shared/IDENTITY.md` - who Marlow is, voice, handoffs. Loaded before the profile in research, writer and gamedev; ops has no persona.
+- `profiles/research/IDENTITY.md` - scans, exploring, news curation, talking with people.
+- `profiles/writer/IDENTITY.md` - editorial doctrine, publishing, the diary.
+- `profiles/gamedev/IDENTITY.md` - how she works on the game.
 - `profiles/ops/IDENTITY.md` — a short runner profile for the monitoring loop.
 - `profiles/root.md` is the source copied to the live `CLAUDE.md`; keep the two identical.
 
-**Fixed (owned by Simona and Alex, Marlow may not edit):** the root `CLAUDE.md`, both `profiles/*/IDENTITY.md`, `README.md`, `DEVLOG.md`, and each `projects/*/README.md`. Marlow proposes changes by writing a request into `working.md` (identity changes are marked `**Identity:**` and flagged to Alex in the digest); Simona and Alex review and edit. A request unanswered for 14 days is hers to decide or drop.
+**Fixed (owned by Simona and Alex, Marlow may not edit):** the root `CLAUDE.md`, every `profiles/*/IDENTITY.md`, `README.md`, `DEVLOG.md`, and each `projects/*/README.md`. Marlow proposes changes by writing a request into `working.md` (identity changes are marked `**Identity:**` and flagged to Alex in the digest); Simona and Alex review and edit. A request unanswered for 14 days is hers to decide or drop.
 
 **The writing rulebook (in `memory/`):** what Marlow's drafts are measured against during self-review —
 
@@ -69,7 +75,7 @@ Feedback shapes the *next* writing cycle, never the last one — published artic
 marlow/
 ├── README.md              ← this doc (design)
 ├── DEVLOG.md              ← append-only development history
-├── CLAUDE.md              ← thin shared operating contract (read every tick by both loops)
+├── CLAUDE.md              ← thin shared operating contract (read every tick by every loop)
 ├── profiles/              ← per-loop profiles, appended to the session via --append-system-prompt
 │   ├── root.md            ← source for the thin shared CLAUDE.md
 │   ├── writer/IDENTITY.md ← writer profile + editorial doctrine (writer loop)
@@ -113,22 +119,23 @@ marlow/
     └── completed/<loop>/          ← per-loop, per-day archive of completed subtasks
 ```
 
-Each project owns its `README.md`, a `tasks/` folder of YAML task defs, and its deep state (sources and explorations, blog drafts, ops reports). Projects are a *human-facing organization*, not a runtime concept — within a loop, the scheduler runs whatever's due regardless of project. Each task declares which loop it belongs to via a `profile: writer|ops` field (see Task definitions); the two loops never see each other's tasks. Adding a project is a new folder under `projects/`; removing one is `rm -rf`.
+Each project owns its `README.md`, a `tasks/` folder of YAML task defs, and its deep state (sources and explorations, blog drafts, ops reports). Projects are a *human-facing organization*, not a runtime concept — within a loop, the scheduler runs whatever's due regardless of project. Each task declares which loop it belongs to via a `profile:` field (see Task definitions); the loops never see each other's tasks. Adding a project is a new folder under `projects/`; removing one is `rm -rf`.
 
 ## Driver — the scheduler
 
 The driver is a deterministic bash + Python program that runs **outside** Claude Code. It owns scheduling. Marlow only executes the subtask the driver hands it. This keeps scheduling cheap (no tokens), auditable (driver logs everything), and resilient (a weird Marlow session doesn't disrupt the schedule).
 
-**Two loops, one driver.** The same `tick.sh` + `scheduler.py` run as two independent launchd agents, selected by a profile argument:
+**Four loops, one driver.** The same `tick.sh` + `scheduler.py` run as four independent launchd agents, selected by a profile argument:
 
 - `com.marlow.tick` → `tick.sh writer`
+- `com.marlow-research.tick` → `tick.sh research`, `com.marlow-gamedev.tick` → `tick.sh gamedev` (both installed by `driver/install-loop.sh <loop>`)
 - `com.marlow-ops.tick` → `tick.sh ops`
 
-The profile (exported as `MARLOW_PROFILE`) scopes everything: which task YAMLs load (by their `profile:` field), the queue (`tasks/queue.<profile>.json`), the cron clock (`last_scheduled.<profile>.json`), the completed archive (`tasks/completed/<profile>/`), the lock (`/tmp/marlow-<profile>.lock`), and driver state under `~/.marlow/<profile>/`. The two loops share no runtime state, so a wedged tick in one can't block the other. (Running `tick.sh` with *no* profile is the legacy single-loop mode, kept as the rollback path.)
+The profile (exported as `MARLOW_PROFILE`) scopes everything: which task YAMLs load (by their `profile:` field), the queue (`tasks/queue.<profile>.json`), the cron clock (`last_scheduled.<profile>.json`), the completed archive (`tasks/completed/<profile>/`), the lock (`/tmp/marlow-<profile>.lock`), and driver state under `~/.marlow/<profile>/`. The loops share no runtime state, so a wedged tick in one can't block the other. (Running `tick.sh` with *no* profile is the legacy single-loop mode, kept as the rollback path.)
 
 Each tick (launchd, every 20 min while awake):
 
-1. `tick.sh` checks `~/.marlow/stop` — exit immediately if present. **Global**: one stop halts both loops.
+1. `tick.sh` checks `~/.marlow/stop` — exit immediately if present. **Global**: one stop halts every loop.
 2. Checks `~/.marlow/pause` — skip this tick if present, exit clean. Also global.
 3. Appends a heartbeat to `~/.marlow/<profile>/heartbeat.log`, then runs the **operational self-audit** (`monitor_self`) once per UTC day per loop — *outside* Marlow's session and *before* the lock, so a broken session or stuck previous tick can't suppress it. Each loop audits its own freshness; the handler does its own deterministic Telegram escalation. See Monitoring.
 4. Acquires the per-loop lock at `/tmp/marlow-<profile>.lock` — exit if this loop's previous tick is still running.
@@ -143,7 +150,7 @@ Each tick (launchd, every 20 min while awake):
    - `failed` → log, alert via `notify` if critical.
 8. Releases the lock, appends a tick log to `memory/recent/`.
 
-Scheduler: two launchd LaunchAgents (`com.marlow.tick.plist`, `com.marlow-ops.tick.plist`), each firing `tick.sh <profile>` every 20 min via `StartInterval` while the system is awake. LaunchAgents load inside the user's login session, so Claude Code OAuth tokens in the macOS Keychain are reachable (cron jobs run outside the login session and can't read the Keychain — that's why we don't use cron).
+Scheduler: four launchd LaunchAgents (`com.marlow*.tick.plist`), each firing `tick.sh <profile>` every 20 min via `StartInterval` while the system is awake. LaunchAgents load inside the user's login session, so Claude Code OAuth tokens in the macOS Keychain are reachable (cron jobs run outside the login session and can't read the Keychain — that's why we don't use cron).
 
 `StartInterval` (not `StartCalendarInterval`) means no catch-up burst on wake — each agent picks up the 20-min beat from wake; missed ticks during sleep are skipped. Per-task cron expressions in the YAMLs still drive *what* gets enqueued each tick; they're evaluated by `croniter` inside `scheduler.py`, not by an external cron daemon.
 
@@ -154,7 +161,7 @@ YAML, human-edited, one per task under `projects/<name>/tasks/`. Schema:
 ```yaml
 name: monitor_keys
 project: werewolf-ops
-profile: ops                       # which loop runs it: writer | ops (defaults to writer if absent)
+profile: ops                       # which loop runs it: research | writer | gamedev | ops (defaults to writer if absent)
 description: Twice-daily low-balance watch for provider keys.
 schedule: "0 8,20 * * *"          # cron expression; null = not cron-driven (manual/event)
 priority: high                     # high | normal | low
@@ -171,13 +178,14 @@ For dynamic work (e.g. "process every pending food entry"), use `decompose_handl
 
 | Loop | Project | Task | Handler | Schedule (UTC) |
 | --- | --- | --- | --- | --- |
-| writer | research | `feed_scan` | `process_rss_feed` / `process_sitemap_feed` | daily 07:00 |
-| writer | research | `daily_news_curate` | `curate_news_digest` | daily 22:00 |
-| writer | research | `daily_digest` | `compose_daily_digest` | daily 23:00 |
+| research | research | `feed_scan` | `process_rss_feed` / `process_sitemap_feed` | daily 07:00 |
+| research | research | `daily_news_curate` | `curate_news_digest` | daily 22:00 |
+| research | research | `daily_digest` | `compose_daily_digest` | daily 23:00 |
 | writer | blog | `blog_pipeline` | `blog_pipeline` | every 4h |
 | writer | blog | `draft_review` | `draft_article` | weekly, Mon 14:00 |
 | writer | blog | `process_editorial_feedback` | `process_editorial_feedback` | every 6h |
-| writer | blog | `crosspost` | `crosspost` | hourly |
+| research | blog | `crosspost` | `crosspost` | hourly |
+| gamedev | gamedev | `gamedev_session` | `gamedev_session` | 03, 09, 15, 21:00 |
 | writer | _framework | `grade_memory` | `grade_memory` | daily 23:30 |
 | writer | _framework | `self_reflect` | `self_reflect` | every 2 days, 13:00 |
 | ops | research | `monitor_models` | `monitor_models` | every 2h at :15 |
@@ -229,13 +237,14 @@ Each handler is one file under `handlers/`, invoked by the driver with the subta
 
 `touch ~/.marlow/stop` to kill, `rm` to revive. No interface for Marlow to argue with. Marlow is also instructed to exit clean if a handler ever notices the stop flag (defense in depth).
 
-Both flags are **global** — one `stop`/`pause` halts both loops. Per-loop run state is separate: locks at `/tmp/marlow-<loop>.lock`, heartbeats and logs under `~/.marlow/<loop>/`.
+Both flags are **global** - one `stop`/`pause` halts every loop. `~/.marlow/<loop>/pause` pauses one loop. Per-loop run state is separate: locks at `/tmp/marlow-<loop>.lock`, heartbeats and logs under `~/.marlow/<loop>/`.
 
 ## Model tier strategy (subscription, no per-token cost)
 
 Set per loop in `driver/agent.conf` (fallbacks in `driver/tick.sh`):
 
-- **writer → heavy tier (Opus).** Every writer tick, including research scans and the nightly `grade_memory`.
+- **writer, research → heavy tier (Opus).** Every tick, including feed scans and the nightly `grade_memory`.
+- **gamedev → its own model** (`MARLOW_MODEL_GAMEDEV_CLAUDE` in `driver/agent.conf`).
 - **ops → light tier (Sonnet).** Mechanical monitoring and ingestion.
 
 Optimize for *fitness per task*, not cost per task.
@@ -323,7 +332,7 @@ Telegram. Two urgency modes, a forced structural choice:
 
 If urgent volume exceeds ~3/day for a week, recalibrate the prompt.
 
-**Conversation with Alex.** The news Telegram chat is two-way. The hourly `crosspost poll` files every message Alex sends there into `memory/inbox-from-alex.md`; the writer reads it every tick and answers with `tools/alex_chat.py reply`, or starts a message with `alex_chat.py send` (change requests, problems, observations; capped at 3 a day). News replies still become article ideas and article reactions still go to `reactions.jsonl`.
+**Conversation with Alex.** The news Telegram chat is two-way. The hourly `crosspost poll` files every message Alex sends there into `memory/inbox-from-alex.md`; the research loop reads it every tick and answers with `tools/alex_chat.py reply`, or starts a message with `alex_chat.py send` (change requests, problems, observations; capped at 3 a day). News replies still become article ideas and article reactions still go to `reactions.jsonl`.
 
 ## Monitoring
 

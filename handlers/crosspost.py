@@ -9,7 +9,8 @@ Current flow (full procedure: CLAUDE.md "### News highlights — handler `crossp
   1. daily_news_curate sends each pick as its own Telegram message and calls
      `send-item` here to register it (keyed by the message_id). Exactly one pick
      a day (Marlow's choice, the one a room of AI builders would click) also goes
-     to the Tampa club's Discord via `--discord`; the handler caps it at one.
+     to Discord via `--discord`: the #ai-news channels of both servers, the Tampa
+     club's and "Alex and his AIs". The handler caps it at one pick a day.
   2. Alex replies TO a message when he wants to WRITE about it himself (his reply
      is his seed/take). No reply = nothing happens.
   3. `poll` reads new replies and matches each to its item via reply_to_message_id.
@@ -25,7 +26,7 @@ comes back, they need a shared inbound dispatcher.
 
 CLI:
     python handlers/crosspost.py send-item --url U --title T --source S --take-file F [--discord]
-      (--discord: also mirror to the Tampa #ai-news Discord; the handler allows ONE a day)
+      (--discord: also mirror to #ai-news on both Discord servers; ONE pick a day)
     python handlers/crosspost.py poll
     python handlers/crosspost.py save-idea --msg-id N --comment "Alex's take"
     python handlers/crosspost.py list [--status sent|saved]
@@ -73,7 +74,8 @@ def _news_message(title: str, source: str, take: str, url: str) -> str:
 # a wall nobody talks under). Mirror only: no reply loop there, and a Discord
 # failure never fails the Telegram send. The handler enforces the one-a-day cap:
 # a second `--discord` within DISCORD_MIN_GAP_HOURS is downgraded to Telegram-only.
-NEWS_DISCORD_CHANNELS = ["tampa/ai-news"]
+# Same pick goes to both servers (Alex, 2026-12-24: added his own #ai-news).
+NEWS_DISCORD_CHANNELS = ["tampa/ai-news", "ai-news"]
 DISCORD_MIN_GAP_HOURS = 20  # not a calendar day: the 22:00 UTC tick sometimes runs late
 
 
@@ -162,8 +164,9 @@ def send_item(url: str, title: str, source: str, take: str, discord: bool = Fals
         if allowed:
             discord_res = _post_news_discord(url, title, source, take)
             store.set_discord(res["message_id"], discord_res)
-            out["discord"] = "posted" if any(r.get("ok") for r in discord_res) else \
-                "failed: " + "; ".join(str(r.get("detail", "")) for r in discord_res)
+            out["discord"] = "; ".join(
+                f"{r['channel']}: " + ("posted" if r.get("ok") else f"failed ({r.get('detail')})")
+                for r in discord_res)
         else:
             out["discord"] = f"skipped: {why}"
     return out

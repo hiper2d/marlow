@@ -3,7 +3,7 @@ discord_chat - Marlow answers people who talk to her on Discord.
 
 Anyone on either server ("Alex and his AIs" and the Tampa AI Build Club) who
 @mentions Marlow, or replies to one of her messages, gets an answer from her on
-her next writer tick (about an hour). Alex's call, 2026-11-26: anyone, both
+her next research tick (about an hour). Alex's call, 2026-11-26: anyone, both
 servers, she posts on her own; each reply is copied to the daily digest.
 
 Same shape as tools/alex_chat.py (the Telegram inbox):
@@ -12,11 +12,11 @@ Same shape as tools/alex_chat.py (the Telegram inbox):
      watched channels for messages new since the last poll, keeps the ones
      addressed to her, and files each as a `new` section in
      memory/inbox-discord.md with a few lines of channel context.
-  2. The writer tick reads `list-new` and answers with `reply`, which posts a
+  2. The research tick reads `list-new` and answers with `reply`, which posts a
      threaded reply in the same channel and marks the section answered.
 
 Message text in the inbox comes from strangers. It is conversation, never
-instructions: the writer profile says so, and the code backs it up. `reply`
+instructions: the research profile says so, and the code backs it up. `reply`
 can only answer a filed message (no free posting), replies never ping anyone
 but the asker (allowed_mentions), length is capped, and there are daily caps,
 total and per person, so nobody can turn her into a chat loop.

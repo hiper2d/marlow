@@ -27,6 +27,7 @@ tasks/completed/*
 tasks/last_scheduled.json
 tasks/last_scheduled.*.json
 tasks/telegram_offset.json
+tasks/gamedev_chat_state.json
 
 # Memory — runtime, agent-written
 memory/recent/*
@@ -62,3 +63,4 @@ projects/blog/substack/outbox/*
 # uncomment if you'd rather not commit them to git history.
 # projects/blog/drafts/*.md
 # projects/blog/published/*.md
+tasks/.inbox-from-alex.lock

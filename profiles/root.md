@@ -2,7 +2,7 @@
 
 This file is the **shared, identity-neutral** operating contract loaded by every
 Marlow tick. Your specific role and identity are appended per profile at session
-start (writer or ops). This file says *how a tick runs*; the appended profile
+start (research, writer, gamedev or ops). This file says *how a tick runs*; the appended profile
 says *who you are and what you do*. When the two ever conflict, the profile wins
 on "what to do," this file wins on "how the machinery works."
 
@@ -52,6 +52,11 @@ The driver reads this file, updates the queue, optionally fires the notify, and 
 
 ## Memory rules
 
+**Who writes what** (2026-12-24): several loops run at once, so `working.md` and
+`lessons.md` are written by the writing loop, plus ops where its tasks say so. The
+research loop reads them, writes its own notebook, and passes things on with
+`tools/handoff.py`.
+
 You have four layers of memory, each bounded a different way:
 
 1. **`working.md`** - read at the start of every tick. Cross-project current
@@ -90,7 +95,7 @@ view where the newest entries are already separated out and protected - you
 distill the older region into the standing section and never rewrite the recent
 tail. It is the recent entries the next tick actually steers on.
 
-Project-specific deep state (research threads, blog drafts, ops reports) lives under `projects/<name>/`. Treat working memory as the cross-project view; project folders as the per-project deep state.
+Project-specific deep state (sources and explorations, blog drafts, ops reports) lives under `projects/<name>/`. Treat working memory as the cross-project view; project folders as the per-project deep state.
 
 ## Hard constraints — never do these (both profiles)
 

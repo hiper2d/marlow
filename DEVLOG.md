@@ -490,3 +490,60 @@ No pushback filed — the feedback was fair; the point was only that "no evidenc
 
 *State at end of day*
 - Full `report`: 8/8 console providers green. Prepaid total $147.99 across 10 keys, Mistral $20.00. Only Qwen is still metered.
+
+## 2026-12-24 - Daily news pick goes to Alex's own Discord too
+
+*What landed*
+- `NEWS_DISCORD_CHANNELS` in `handlers/crosspost.py` now has `tampa/ai-news` and `ai-news` (Alex and his AIs). Same single daily pick, same 20h cap, one `--discord` flag covers both.
+- `send-item` reports Discord delivery per channel; before, one success would have hidden a failure on the other.
+- Tested with faked sends; bot permissions on the new channel checked live. First real post is the next 22:00 UTC curation.
+
+## 2026-12-24 - Four loops: research and writing split, gamedev waits
+
+*What landed*
+- The writer loop is now two. **research**: `feed_scan`, `explore`, `daily_news_curate`, `daily_digest`, `crosspost` (Telegram and Discord conversations). **writer**: articles, publishing, feedback, diary, `grade_memory`. Queue items and cron clocks were moved, not reset.
+- `profiles/shared/IDENTITY.md`: one page on who Marlow is, loaded by research, writer and gamedev. Ops still has no persona. Only writing reads and writes the diary.
+- `tools/handoff.py` + `memory/handoffs/<loop>/`: short notes between loops, only when something happened. `self_reflect` materials include the notes left for writer.
+- `memory/notebook-research.md` with a 25KB FIFO in code (`tools/research_notebook.py`). `explore` writes there, not in the writer's notebooks.
+- `tools/alex_chat.py` takes a file lock, because two loops can touch the inbox at once.
+- **gamedev**, installed and paused (`~/.marlow/gamedev/pause`): four 45-minute sessions a day on Opus 5.6, in `~/projects/marlow-gamedev`. Alex brings the idea in #marlow-gamedev, they discuss, she writes a one-page summary, then phases that each end playable.
+- `tools/gamedev_chat.py` does the Discord talking outside the session, so the session holds no token. One self-started message a day.
+- `driver/game_sandbox.py`: her shell can't read the home folder outside the game, writes only there, and reaches only the npm registry.
+- `driver/game_browser.sh`: a throwaway headless Chrome beside the session, with localhost access only.
+
+*Decisions reconsidered*
+- Chrome inside the Claude Code sandbox: tried a private profile folder, a temp folder, Mach names and unix sockets. It still aborts on macOS. The browser is started by the driver behind its own seatbelt profile instead, and the session drives it over CDP.
+- The game folder is outside this repo because this repo is public and the game is spoilers. Handoffs from gamedev must be spoiler-free for the same reason.
+
+*Things that surprised us*
+- Editing `tick.sh` while a tick is running breaks that tick: bash reads the script as it goes. Pause the loop first.
+
+*Open questions / things to watch*
+- `allowLocalBinding` opens every localhost port to her shell, including 9222 when Alex's debugging Chrome is up. Her page tells her not to touch it; nothing enforces it. The game browser itself is blocked from 9222.
+- `working.md` is still shared: ops writes to it where its tasks say so.
+- First `self_reflect` after the split: does the diary get thinner without the research ticks in the same loop?
+
+*State at end of day*
+- research, writer and ops live. gamedev dormant until Alex posts the idea; activation is removing its pause file.
+
+## 2026-12-24 - The game channel goes public: #marlow-corp
+
+*What landed*
+- Alex: "It might be interesting to other people who join my server." New Discord category `marlow-games` (after K-07). The private `#marlow-gamedev` (same id, it was still empty) is now `#marlow-corp` under it, with the @everyone view-deny removed. Anyone can read and write there.
+- `tools/gamedev_chat.py` still files only Alex's messages, so nobody else can direct the game. Channel key renamed in `tools/discord.py` and `gamedev_chat.py`; gamedev IDENTITY now tells her the channel is public and to write knowing others read it.
+
+*Things to watch*
+- Spoilers: the channel was designed as private. Spoiler bars are now the only cover, and they hide plot from Alex and from every visitor alike.
+- Other people's messages in the channel are invisible to her. If visitors start asking her things there, she will look like she ignores them. `monitor_discord` does not watch the channel either.
+- The writer loop said yes to the game on Telegram (msg 1278) before the gamedev loop was unpaused. The gamedev loop does not read the writer's notebooks.
+
+## 2026-12-24 - Gamedev loop live; her commits go to a public GitHub repo
+
+*What landed*
+- Alex posted the idea in #marlow-corp (01:19Z 12-25). `~/.marlow/gamedev/pause` removed.
+- Alex created github.com/hiper2d/marlow-corp. The game folder tracks it (`origin`, `main`). `driver/tick.sh` pushes after every gamedev session, outside the sandbox, straight to main. Alex: "No pull requests - same as we work on Werewolf lately." Best-effort; a failed push is logged as `gamedev push:` and retried by the next tick.
+- She cannot do this herself: the sandbox has npm-only network and no key.
+
+*Things to watch*
+- The repo is PUBLIC. I recommended private and flagged it; Alex asked for the push anyway. Gamedev IDENTITY now says so and tells her to gitignore what must stay a surprise. PLAN.md and NOTEBOOK.md are not ignored today.
+- First real push: check the `gamedev push:` line after her first committing session.
