@@ -7,7 +7,7 @@ the game folder ($MARLOW_GAME_DIR/chat/):
 
     chat/new/<msg_id>.md      messages from Alex she hasn't handled yet
     chat/outbox/<name>.md     what she wants to say; <name>.png/.jpg is attached
-    chat/state-request.md     her wish to change the activity state, `slow: reason`
+    chat/state-request.md     her wish to change the mode, `improvement: reason`
     chat/log.md               the whole conversation, both sides
     chat/sent/                outbox files after delivery
 
@@ -18,7 +18,7 @@ the game folder ($MARLOW_GAME_DIR/chat/):
            `gamedev_chat` session. Everyone else's queue a `gamedev_visitors` session,
            which has no shell and can only write chat/outbox/reply-<msg_id>.md: she can
            talk to visitors, but only Alex can steer the game (Alex, 2026-12-25).
-  state    show or change her activity state: active / slow / off (see set_state).
+  state    show or change her mode: active / improvement / slow / off (see set_state).
   mode     the state as tick.sh needs it.
   settle   after a session that finished: move the messages it was shown to the log,
            then post the outbox.
@@ -29,7 +29,7 @@ goes to the daily digest or the marlow repo: plot details stay behind spoiler ba
 in the channel and out of everything else.
 
 CLI: python tools/gamedev_chat.py poll | mode | show [--visitors] | settle [--failed]
-     python tools/gamedev_chat.py state [active|slow|off --reason "..."]     (Alex or Simona)
+     python tools/gamedev_chat.py state [active|improvement|slow|off --reason "..."]     (Alex or Simona)
 """
 from __future__ import annotations
 
@@ -42,6 +42,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
+os.environ.setdefault("MARLOW_PROFILE", "gamedev")   # run by hand, the scheduler would use the old shared queue
 import requests  # noqa: E402
 from tools import discord  # noqa: E402
 
@@ -54,8 +55,9 @@ POSTS_PER_SETTLE = 6                # per session; the rest goes out after the n
 VISITOR_SESSIONS_PER_DAY = 12       # sessions strangers can cause; one answers all that wait
 VISITOR_MAX_WAITING = 20
 VISITOR_MAX_CHARS = 1500
-STATES = ("active", "slow", "off")
-SLOW_AFTER_DAYS = 7                 # Alex quiet this long: active -> slow
+STATES = ("active", "improvement", "slow", "off")
+HER_CHOICE = ("active", "improvement")   # she moves between these two by herself
+SLOW_AFTER_DAYS = 7                 # Alex quiet this long: slow
 SLOW_SESSION_EVERY_HOURS = 20       # slow = one work session a day
 IMAGE_EXT = (".png", ".jpg", ".jpeg")
 MAX_IMAGE = 8_000_000
@@ -156,13 +158,15 @@ def _file_visitor(d: Path, m: dict) -> None:
     (d / "visitors" / f"{m['id']}.md").write_text(f"Visitor {name} (not Alex), {when} UTC\n\n{quote}{text}\n")
 
 
-# ─── activity state (Alex, 2026-12-25) ────────────────────────────────────────
-#   active  full work sessions, all of them
-#   slow    one light session a day: testing, small fixes, ideas, nothing major
-#   off     no work sessions; she still answers in the channel
-# Alex moves it anywhere, through her or through Simona (`state` below). On her own
-# she can only go active -> slow, and so can the clock, after SLOW_AFTER_DAYS without
-# a word from him. Every change is announced in the channel and pings him.
+# ─── modes (Alex, 2026-12-25, redone 2026-12-26) ──────────────────────────────
+#   active       builds features, all work sessions
+#   improvement  makes what exists better, all work sessions
+#   slow         improvement with one session a day
+#   off          no work sessions; she still answers in the channel
+# She chooses between active and improvement herself, at the end of a feature or of an
+# improvement round. Slow comes from the clock after SLOW_AFTER_DAYS without a word from
+# Alex, and only he ends it. He can set any mode, through her or through Simona (`state`
+# below). Every change is announced in the channel and pings him.
 
 def _state(st: dict) -> dict:
     return st.get("activity") or {"state": "active", "since": "2026-12-25T00:00:00+00:00", "reason": "", "by": "default"}
@@ -174,17 +178,19 @@ def _days_quiet(st: dict) -> int:
 
 
 def set_state(st: dict, new: str, by: str, reason: str) -> dict:
-    """Change the state, tell Alex, and queue a work session when she goes active."""
+    """Change the mode, tell Alex, and queue a work session when she wakes up from slow or off."""
     old = _state(st)["state"]
     if new not in STATES:
         return {"ok": False, "detail": f"unknown state {new!r}"}
     if new == old:
         return {"ok": True, "detail": f"already {new}"}
     st["activity"] = {"state": new, "since": _now().isoformat(), "reason": reason, "by": by}
+    if by != "Marlow":      # her own changes don't restart the clock for slow
+        st["set_for_alex_at"] = _now().isoformat()
     st["announce"] = f"**{old} -> {new}.** {reason}".strip()
     _save(st)
     _announce(st)
-    if new == "active":
+    if new in HER_CHOICE and old not in HER_CHOICE:
         _queue_reply("gamedev_session", "normal", 2700)
     return {"ok": True, "detail": f"{old} -> {new}"}
 
@@ -200,22 +206,23 @@ def _announce(st: dict) -> None:
 
 def _auto_slow(st: dict) -> None:
     cur = _state(st)
-    since = max(datetime.fromisoformat(cur["since"]), datetime.fromisoformat(st.setdefault("last_alex_at", _now().isoformat())))
-    if cur["state"] == "active" and _now() - since >= timedelta(days=SLOW_AFTER_DAYS):
-        set_state(st, "slow", "clock", f"I haven't heard from you in {SLOW_AFTER_DAYS} days, so I'm only testing, "
-                  "fixing small things and trying ideas until you're back. Tell me to go active when you want me to.")
+    last = st.setdefault("last_alex_at", _now().isoformat())
+    since = max(datetime.fromisoformat(last), datetime.fromisoformat(st.get("set_for_alex_at") or last))
+    if cur["state"] in HER_CHOICE and _now() - since >= timedelta(days=SLOW_AFTER_DAYS):
+        set_state(st, "slow", "clock", f"I haven't heard from you in {SLOW_AFTER_DAYS} days, so I only improve "
+                  "what we have, one session a day, until you're back. Tell me to go active when you want me to.")
 
 
 def _apply_request(d: Path, st: dict, alex_wrote: bool) -> str | None:
-    """chat/state-request.md, first line `<state>: <reason>`. Anything but active -> slow
-    needs a message from Alex in the session that asked for it."""
+    """chat/state-request.md, first line `<state>: <reason>`. Anything but a move between
+    active and improvement needs a message from Alex in the session that asked for it."""
     f = d / "state-request.md"
     if f.is_symlink() or not f.is_file():
         return None
     new, _, reason = f.read_text().strip().partition(":")
     new, reason = new.strip().lower(), " ".join(reason.split())[:600]
     f.unlink()
-    if not alex_wrote and not (new == "slow" and _state(st)["state"] == "active"):
+    if not alex_wrote and not (new in HER_CHOICE and _state(st)["state"] in HER_CHOICE):
         return f"refused {new!r}: only Alex can ask for that"
     return set_state(st, new, "Alex, through Marlow" if alex_wrote else "Marlow", reason)["detail"]
 
@@ -226,7 +233,7 @@ def mode() -> dict:
     cur = _state(st)
     last = st.get("last_slow_session")
     rested = not last or _now() - datetime.fromisoformat(last) >= timedelta(hours=SLOW_SESSION_EVERY_HOURS)
-    run = cur["state"] == "active" or (cur["state"] == "slow" and rested)
+    run = cur["state"] in HER_CHOICE or (cur["state"] == "slow" and rested)
     return {"ok": True, "mode": cur["state"], "days_quiet": _days_quiet(st), "work": "yes" if run else "no", **cur}
 
 

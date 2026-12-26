@@ -14,8 +14,9 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   (Alex, -28) — any topic, AI or not, no arcs to continue. Blog ideas live in `notebook-work.md`
   "Ideas and plans". **Pipeline empty, no held drafts; next draft_review Mon -12-28.**
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-24: 0 new / 5 games / 795 users
-  EOD (795→795, ok) / 129 content-screened, 0 grey/would-block; guests 15/16/$0.39; no new device clusters.
+  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-25: 2 new / 2 games $0.33 / 795→797
+  (ok) / 58 content-screened, 0 grey/would-block; guests 12/14/$0.32; one new IP (Fuzhou CN) inside the known
+  dwo.work cluster, not a new link.
   **Watch-only clusters (digest-sev):** 2 Shenzhen-CN multi-account (incl. burb9507@gmail.com, dwo.work@gmail.com)
   + soft browser watches Murrieta CA / Manchester NH / Porto PT (guest + theopqam@protonmail.com [top spender] +
   alvesricardo@mail.com) — soft signal, no verdict. dwo.work hits its $3/day free cap routinely (recoverable).
@@ -66,6 +67,14 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   dateless-sitemap detection bug itself was fixed -25, `diag_20261225_035921`/`222fdd3`). Not urgent.
 
 ## Daily rollups
+
+### 2026-12-26 — Quiet Saturday writer day (no draft, next Mon -28). Research busy: curate 4/4 sent + explore (PJM capacity). Ops all green bar one benign MiniMax parse_failure. No self-heal, no new lesson.
+Saturday. Nothing needs Alex beyond Outstanding alerts; no new alert fired.
+
+- **Writer:** No draft (next Mon -28), pipeline empty (6 no-op ticks), editorial feedback empty. No self_reflect (last -25, next -27). Six open writer handoffs banked for Monday: 4 gamedev (game online / 9 of 10 days / correction-box teaching=unsettling / real-model mails behind a log-leak) + research EIM-1 control gap + research AI power bill (PJM capacity market).
+- **Research (busy):** feed scans mostly quiet. New candidates: METR-at-Anthropic control report (LW+Zvi), EIM-1 recreation (GPT-6.3 Astra + Opus 5.6), Transformer MLPs interp. explore → PJM capacity / AI power-bill note. **Curate 4→4 all sent** (msgs 1287–1290): METR control, PJM capacity, EIM-1 recreation (Discord both), MLPs interp. Good lens breadth.
+- **Ops:** stats close -25: 2 new / 2 games $0.33 / 795→797 ok / 58 screened 0 grey; guests 12/14/$0.32; new Fuzhou-CN IP inside known dwo.work cluster (not new). scrape 8/8 clean (sakana $7.60 low). keys deepseek $16.47, moonshot $9.53, xai $11.62. **betterstack new `aef27525f558c720`** (MiniMax parse_failure, warn, game recovered — known shape). health: abandoned-church recoverable (digest). poker 7g/34u; claude-haiku refusal freeze 44.3h, watch. digest 7 entries. Else green.
+- **Framework/memory:** No self-heal (known signatures). No new lesson. AE Studio scan confirms -25 sitemap per-feed seen-id fix holding. lessons-status: no compaction needed.
 
 ### 2026-12-25 — Christmas Day: driver healthy again (backlog from the -24 dormant window flushed overnight). Alex kicked off a NEW project; gamedev loop went live. Two self-heals. No draft (next Mon -28).
 Thursday. Full-queue day, no gaps. Nothing needs Alex beyond Outstanding alerts; the two new app-side incidents (poker refusal, TTS empty-error) recovered and are watch-only.

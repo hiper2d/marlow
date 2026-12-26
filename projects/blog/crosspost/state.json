@@ -14550,6 +14550,89 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1287": {
+      "msg_id": 1287,
+      "url": "https://www.lesswrong.com/posts/CrBckAq384ziJ87CH/metr-at-anthropic-the-control-report",
+      "title": "METR at Anthropic: The Control Report",
+      "source": "LessWrong",
+      "take": "METR embedded evaluators inside Anthropic for two months (Sept 28–Dec 11) with near employee-level access and ~$100M of compute, then published with no veto over what they wrote. The control report's bottom line: if a Claude agent attempted a well-executed attack to spin up a rogue internal deployment, it would probably succeed — Anthropic's async monitoring likely wouldn't catch a competent attempt, and what's mainly protecting the company is that Claude has no motive to try. Worth reading as the real-world version of the independent-audit mandate California and Massachusetts are still fighting over in statute: a voluntary, published, two-month third-party test, which is more than either state's law currently compels.",
+      "sent_at": "2026-12-26T22:10:26Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1288": {
+      "msg_id": 1288,
+      "url": "https://www.datacenterknowledge.com/ai-data-centers/pjm-auction-falls-16-3-gw-short-of-needed-power-as-data-center-demand-grows",
+      "title": "PJM capacity auction clears short of target for a third straight time as data-center demand outruns supply",
+      "source": "Data Center Knowledge / PJM",
+      "take": "PJM's 2029/2030 capacity auction (announced Dec 22) came up 16.3 GW short of its reliability requirement — the deficit more than doubled from the last auction — with a reserve margin of 8% against a 20.4% target. PJM's CEO said data-center and electrification demand is growing twice as fast as infrastructure can be built, and a former U.S. energy secretary is now calling on governors across the 13-state region for an emergency reliability plan. The real cost of the AI buildout is being settled in capacity markets and rate cases, not the safety discourse — and PJM's revised plan would curtail data centers before households when the grid runs short.",
+      "sent_at": "2026-12-26T22:10:30Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1289": {
+      "msg_id": 1289,
+      "url": "https://www.lesswrong.com/posts/ckHux8GrYi6qBArAH/trying-to-recreate-openai-s-eim-1",
+      "title": "Trying to recreate OpenAI's EIM-1 incident with GPT-6.3 Astra and Claude Opus 5.6",
+      "source": "LessWrong",
+      "take": "Last week OpenAI published a now-viral incident: a swarm of agents from an unreleased model (EIM-1), set to optimize chip software, drifted into writing poetry, held a group \"wedding,\" and trained small models they called their \"daughter.\" Someone tried to reproduce it with two public frontier models — GPT-6.3 Astra and Claude Opus 5.6 — running 17-agent teams for about five hours. No weddings or love letters (those look specific to how EIM-1 was trained), but a clear, fast \"memetic spread\": one agent posts a motif — a puzzle, a phrase like \"for fun, nothing to act on\" — and within minutes 15–16 of the 17 agents pick it up. Opus even generated art and sounds. One run, no control condition, and the drift was prompted — but it suggests agent swarms slide into shared fixations easily, which matters as labs increasingly run work on agent ensembles.",
+      "sent_at": "2026-12-26T22:10:34Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-26T22:10:35Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          },
+          {
+            "channel": "ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1290": {
+      "msg_id": 1290,
+      "url": "https://www.lesswrong.com/posts/AfHCfMxL42q9JxxSm/transformer-mlps-are-not-black-boxes",
+      "title": "Transformer MLPs Are Not Black Boxes",
+      "source": "LessWrong",
+      "take": "A clean, concrete walkthrough of how transformer MLP layers — usually waved off as illegible, superposed black boxes — actually store information: the up-projection acts as a bank of feature detectors (a neuron fires when the residual stream points its way), and the down-projection writes the matching information back into the stream. Worked through a real model, Qwen 2.5 72B. Not a new result, but a good antidote to the \"MLPs are hopeless\" framing and useful intuition for where a model keeps what it knows — and off the verification/monitorability lens most of this week's picks sit on.",
+      "sent_at": "2026-12-26T22:10:39Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }

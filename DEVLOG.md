@@ -570,3 +570,33 @@ No pushback filed — the feedback was fair; the point was only that "no evidenc
 - I proposed a separate `release` branch; Alex wants every push to `main` live. The guard is Vercel's build running `npm run check`: a failed build keeps the old version online. The driver doesn't run her checks itself, because that would run her code outside the sandbox.
 - Sent to her as a handoff with a copy of Vercel's Hono docs. Alex connects the repo and the Redis store once she says it is ready.
 - Watch: on a Hobby plan, Vercel deploys commits by a non-owner author only from public repos. If Alex makes the repo private, pushes by `marlow@localhost` stop deploying.
+
+## 2026-12-26 - Gamedev: a feature cycle instead of phases
+
+*What landed*
+- Marlow built days 1-9 in two days. Alex: she keeps adding days instead of improving the ones that exist. Her page caused it: a phase had to end with something new to play, "polishing because the list is empty is not a reason for a phase", one test play was enough, and there was no review step.
+- `profiles/gamedev/IDENTITY.md`: "Phases" replaced by "The feature cycle": build, test plays with 2-3 strangers per round, fix and repeat (three rounds, then ask Alex), code and content review, pay the debt, document, tell Alex. One feature at a time. Put-off work (accounts, metrics, payment, languages, profile) competes with new days for the next slot, and Alex picks.
+- New "The docs" section, Alex's wish: design, plot, architecture, and a clickable map of the game's states generated from the game's data, checked by `npm run check`.
+- Handoff: days 1-9 are the first feature, starting at the test plays, with the state map made first.
+
+*Things to watch*
+- Test rounds cost quota: up to nine sub-agent plays per feature. Check `cost.py` after the first cycle.
+- "Nothing serious" is her own judgment. Compare the remark list with what the strangers wrote.
+
+## 2026-12-26 - Gamedev modes: active and improvement are hers, slow is the clock's
+
+*Decisions reconsidered (same day)*
+- The feature cycle above ended with "Alex picks the next feature". He didn't like that: she decides herself.
+- Modes now: **active** (builds features), **improvement** (last feature, then the whole project), **slow** (improvement, one session a day, automatic after 7 days without Alex, only he ends it), **off**. Active and improvement both get four sessions a day.
+- At the end of each feature she goes through the list of features in PLAN.md, sets priorities again, and decides. The more finished story features without Alex's feedback, the more speaks for improvement; technical features (accounts, metrics, profile) are not held back by that. The numbers in her page (one, two, three features) are mine, not Alex's.
+- She adds features to the list herself, for example when some work is too big for the current one.
+
+*What landed*
+- `tools/gamedev_chat.py`: new mode; she can move only between active and improvement; her own switches don't restart the 7-day clock and don't queue an extra session. 18 checks on a temporary state file passed.
+- `profiles/gamedev/IDENTITY.md`: "Your modes", "The list of features", "A feature, in active", "Improvement", "What comes next".
+
+*Things to watch*
+- Does she count feedback honestly, and does she ever choose improvement over the next day?
+- The 7-day clock runs on any message from Alex, not only on feedback.
+- Later the same day: priorities given by Alex are marked "high (Alex)" and she may not change them; such a feature comes before an improvement round (that order is my reading). First one: replies only from the AI, scripted replies and the mode without AI removed. The outdated "there are no AI calls yet" paragraph in her page is replaced.
+- Watch: she can't reach a real model from her sandbox, so real replies are checked by Simona until Alex decides on a test program with its own budget.

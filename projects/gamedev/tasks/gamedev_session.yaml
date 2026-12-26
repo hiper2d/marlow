@@ -4,8 +4,8 @@
 # she shares Alex's Claude quota. Raise it by adding hours to the cron line.
 # Messages from Alex in #marlow-corp start extra short `gamedev_chat` sessions,
 # queued by tools/gamedev_chat.py poll. Other people's start `gamedev_visitors`
-# sessions, which can only reply. Her activity state (active / slow / off,
-# tools/gamedev_chat.py) decides how many of these sessions really run: 4 / 1 / 0 a day.
+# sessions, which can only reply. Her mode (active / improvement / slow / off,
+# tools/gamedev_chat.py) decides how many of these sessions really run: 4 / 4 / 1 / 0 a day.
 #
 # The loop is dormant while ~/.marlow/gamedev/pause exists. Activate: remove it.
 # In-tick flow: profiles/gamedev/IDENTITY.md.
