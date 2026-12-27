@@ -246,6 +246,7 @@ CLASSES: tuple[tuple[str, str], ...] = (
     ("empty_response", r"empty (?:or undefined )?response|returned no content|empty content"),
     ("account_check", r"ACCOUNT_CHECK_(?:LINKED|FLAGGED|UNVERIFIABLE)"),
     ("avatar_mismatch", r"AVATAR_GRID_MISMATCH"),
+    ("bill_wait", r"share the bill|TABLE_BILL_WAITING"),
     ("parse_failure", r"\bJSON\b|schema|zod|parse|validation"),
 )
 
