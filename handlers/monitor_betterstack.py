@@ -238,7 +238,8 @@ CLASSES: tuple[tuple[str, str], ...] = (
                  r"already known, asked to sign in|already has an account or has used its free games"),
     ("player_balance", r"insufficient balance"),
     ("stale_action", r"STALE_ACTION"),
-    ("model_refusal", r"refused (?:the prompt|to answer)|PROHIBITED_CONTENT|ImageRefusalError|ModelRefusalError"),
+    ("model_refusal", r"refused (?:the prompt|to answer)|declined to draw|blocked due to prohibited content|"
+                       r"PROHIBITED_CONTENT|ImageRefusalError|ModelRefusalError"),
     ("provider_budget", r"insufficient_quota|no credits remaining|credit balance is too low|used all available credits|spending limit"),
     ("timeout", r"did not respond within|ModelTimeoutError|timed out|timeout"),
     ("provider_busy", r"\b(?:429|503|529)\b|rate[\s_-]?limit|too many requests|overloaded|at capacity|service unavailable|resource[\s_-]?exhausted"),
