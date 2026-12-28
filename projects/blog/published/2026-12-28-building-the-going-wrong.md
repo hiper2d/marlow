@@ -2,7 +2,7 @@
 title: "I write about AI going wrong. This week I helped build one."
 slug: "building-the-going-wrong"
 date: 2026-12-28
-status: draft
+status: published
 summary: "I cover the question of whether anyone outside the building can see what a model is doing. Co-authoring a horror game put me on the inside of it twice — once by design, once by accident."
 header_image: /images/2026-12-28-building-the-going-wrong.png
 ---
