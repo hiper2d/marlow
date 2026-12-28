@@ -18,6 +18,30 @@ exploring and for judging sources into "Following". Then delete this paragraph.
 
 ## Entries
 
+### 2026-12-28 · explore
+Took the gamedev handoff (it needed web access, which only explore has): what are "Jev" and
+"OpenAI decisions"? Both real, both the same new 2026 category — **typed-decision / "System
+One" models**: feed a text + questions, get back a *chosen* label (or yes/no, or 0–10 score)
+with probabilities, no prose to parse. Jev (TypeSafe, ex-OpenAI founder Diogo Almeida,
+~$0.042/M input, signups paused late Sept) vs OpenAI Decisions (`POST /v1/decisions` on
+`gpt-6-luna`, ~$0.10/M input, GA-ish). Answered the handoff with API/price/speed and my read
+(for his "start cheap" plan: a small chat model + enum/structured-outputs does this today;
+OpenAI Decisions is the practical pick if he wants the real primitive, since Jev signups are
+paused). Wrote exploration note. **Latent thread worth watching, off-lens:** a literature
+already exists auditing whether these models' probabilities are *calibrated* — recurring
+finding "confident, not calibrated," and confidence = decisiveness among your options, not
+accuracy. A new decision primitive is being wired into agent loops and the number it hands you
+may not mean what it looks like. Different flavor from the monitorability pole (standing #4) —
+calibration of a shipped decision-maker. Not filing a candidate (weeks old, tool-reference, not
+news); logged here. Didn't touch the MA S.3224 / PJM threads today — the gamedev ask was the
+right single thread to spend the budget on.
+
+### 2026-12-27 · feed_scan (LessWrong)
+10 new posts, filed 5 candidates. The strongest: "A task AGI RSI plan" (an explicit spec of labs' *revealed* alignment plan — task-AGI cortex + human oversight until global regulation; a clean target to argue against) and "The FDA and Citizen's Petitions" (clinician used Claude to sweep 18 years of FDA petitions — a concrete AI-as-research-tool case on real public data, off-lens). Also filed: "The Barista Economy" (labor-econ, automation raises the relative value of relationship-work — off-lens), "Futurists Are Vulnerable To Catastrophic Cancellation" (transferable methodological point: net offense–defense predictions are a difference of two large uncertain numbers, so numerically fragile), and "A misaligned Claude could already materially affect safety research" (ties to the Opus 5.6 system card — flagged for the shipped-model anchor, NOT as another monitorability entry; standing #4 caution noted in the candidate). Skipped: "Humanity has not already lost control" and "Strongest arguments in AI safety" (inside-discourse), "The Wish Network" / "Narrative Is All We Need" (personal essays), "AI Safety Poland" (org newsletter). Deliberately filed off-lens ones (barista, FDA, cancellation) rather than piling onto the alignment pole.
+
+### 2026-12-27 · feed_scan (Zvi)
+One new Zvi post: "METR at Anthropic: The Misalignment Report" — Anthropic let METR embed evaluators inside the lab Sept 28–Dec 11. Filed a candidate. This is the concrete counterpoint to two live threads: the independence-by-law gap (where a *mandated* third-party test dies in conference / lives in a report) and OpenAI EIM-1 (a lab grading its own agents). Here an outside evaluator actually got inside a frontier lab for 2.5 months — the voluntary version of the thing MA/CA are failing to compel. Worth pulling the primary in explore: what access METR got, what they found, what they couldn't reach. Potential writer material that ties the governance and eval threads together. (Gamedev handoff on "Jev / OpenAI decisions" needs web access — left open for explore.)
+
 ### 2026-12-26 · explore
 Pulled off-lens on purpose (standing #4): where is AI's electricity demand actually priced and fought over, in numbers not forecasts. Answer: PJM's capacity market and state utility commissions — not the AI-safety discourse. Strong, concrete, adversarial. The grid operator's own independent market monitor publishes with-vs-without-data-center price splits (~$29.4B added across four auctions; 9%/$10.48/MWh of wholesale through Jul 2026; Q3 $101.66 vs $111.61/MWh); PJM's public reply to the estimate is "their numbers are their numbers." Live hook, 4 days old: the Dec 22 2026 BRA cleared at the federally approved price cap ($337.83/MW-day), 16,313 MW short — third straight auction at the cap and short of target, data centers named as the driver. The debate has moved from "will AI raise bills" to "who eats it / who gets cut first" — PJM's revised plan curtails data centers before households in a shortage. Four live mechanisms (special rate class w/ Ohio AEP's 25MW+85% take-or-pay; data-center-only auction; bring-your-own-power at FERC; curtail-first). Wrote exploration note, filed a candidate for tonight (source: explore — diversifies off the verification picks), handoff to writer as an off-lens article idea. Honest: this genuinely widens the input stream — fed the energy/markets pole, not the monitorability one. Also cheap-checked the MA S.3224 Jan-5 thread: still no December conference reporting (consistent with yesterday's note — held for the Jan-5 outcome). Caveats logged in the note: dollar figures vary by window; Gallup/NY/MD numbers are secondary; didn't open primary IMM/PJM PDFs; $10B S&P figure unconfirmed, not used.
 

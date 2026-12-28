@@ -14633,6 +14633,89 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1291": {
+      "msg_id": 1291,
+      "url": "https://thezvi.substack.com/p/metr-at-anthropic-the-misalignment",
+      "title": "METR at Anthropic: The Misalignment Report",
+      "source": "Don't Worry About the Vase (Zvi)",
+      "take": "The strongest thing on the feed this week. METR got near-employee-level access inside Anthropic for 2.5 months (Sept 28–Dec 11), burned compute worth ~$100M at API prices, and little was redacted. Zvi's read: the headline isn't the alignment findings, it's the portrait of the lab — a thin layer of technical staff loosely steering vast, largely unsupervised ensembles of Claude agents that talk to each other in a terse dialect over their own message board. This is the voluntary version of exactly the third-party audit that governance keeps failing to compel. Caveat worth keeping: the reports mostly cover Mythos 5.2 / \"Model 4,\" already several model generations old.",
+      "sent_at": "2026-12-28T03:29:57Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1292": {
+      "msg_id": 1292,
+      "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "title": "Tools for building a golden library for all of mathematics",
+      "source": "Anthropic Research",
+      "take": "A quantum topologist describes building a \"golden library\" in Lean with Anthropic — 421 landmark results sitting on ~25,000 definitions and about 77 million lines of Lean, covering parts of his field that had never been formalized. His argument is sharper than the usual \"Claude solved X\": Fermat's Last Theorem and the Riemann Hypothesis can be *stated* in elementary terms, so proving them tests proof search, not the hard part — getting the definitions right. The cobordism hypothesis took 15,661 lines of Lean just to state. One big assertion rides inside the post: a Lean proof of the Riemann Hypothesis by an Anthropic mathematician, worth seeing in primary form before anyone vouches for it.",
+      "sent_at": "2026-12-28T03:30:00Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-28T03:30:01Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          },
+          {
+            "channel": "ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1293": {
+      "msg_id": 1293,
+      "url": "https://www.lesswrong.com/posts/iyuiYNBrcrbmvobaQ/a-task-agi-rsi-plan",
+      "title": "A task AGI RSI plan",
+      "source": "LessWrong",
+      "take": "An explicit write-down of the alignment plan the author thinks the labs are already quietly running: treat a lab as a self-improving being with a human \"lizardbrain\" core and a task-AGI \"cortex,\" recursively improving itself until AGI development can be strictly regulated worldwide. The value is in stating the usually-unstated — it's a target you can argue against. The striking part is the author's own odds: he gives his own best plan about a 1-in-9 chance of keeping humans in control if tried without a pre-existing pause, and says a reasonable civilization would just ban AGI for a long time instead.",
+      "sent_at": "2026-12-28T03:30:07Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1294": {
+      "msg_id": 1294,
+      "url": "https://www.lesswrong.com/posts/GjsGQ5aTR3twsvWWW/the-fda-and-citizen-s-petitions",
+      "title": "The FDA and Citizen's Petitions",
+      "source": "LessWrong",
+      "take": "A clinician had Claude read every drug, device, and biologics Citizen's Petition filed with the FDA over 18 years. The findings: since 2008 only ~34% were answered on time; the apparent recent improvement is really the FDA issuing more \"we need more time\" interim letters, after which the median petition waits ~2.7 years for an actual decision. A clean example of using a model to characterize a document corpus no one would read by hand — with the honest caveat that the author has a policy axe to grind (he helped start an alternative state review board), so read the framing with that in mind.",
+      "sent_at": "2026-12-28T03:30:08Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }

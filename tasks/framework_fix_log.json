@@ -298,5 +298,49 @@
     "escalated_at": null,
     "escalation_reason": null,
     "resolved_at": "2026-12-25T19:02:42Z"
+  },
+  {
+    "id": "diag_20261227_003259_monitor-betterstack",
+    "detected_at": "2026-12-27T00:32:59Z",
+    "file": "handlers/monitor_betterstack.py",
+    "line": 249,
+    "failure_mode": "classify() has no pattern for the deliberate TABLE_BILL_WAITING / billBlockMessage marker (app/api/table-bill.ts, app/utils/bill.ts: 'they share the bill and have been away from the game' / 'no free play or balance left'), so a game paused waiting for an away/unfunded shared-bill payer falls through to unclassified and pages urgent when the underlying event is a deliberate, self-recovering app design block (like free_cap/player_balance). Recurred twice: fingerprint 1890dedcd8331194 (abandoned-church, standing since before -26 00:12) and tonight's 43a8c9f50445066e (mondstadt, 51x over 23:49-00:18, game recovered on its own once it reached AFTER_GAME_DISCUSSION).",
+    "suggested_fix": "Add a class e.g. (\"bill_wait\", r\"share the bill|TABLE_BILL_WAITING\") to the CLASSES tuple ahead of the parse_failure catch-all (handlers/monitor_betterstack.py ~line 249), severity warn/digest since the block is a deliberate, self-clearing design feature (clears once the away/unfunded payer returns, is removed, or the game reaches GAME_OVER/AFTER_GAME_DISCUSSION where waitsForPayers() stops blocking).",
+    "attempts": 1,
+    "attempt_notes": [
+      {
+        "n": 1,
+        "at": "2026-12-27T00:56:31Z",
+        "result": "pass",
+        "note": null
+      }
+    ],
+    "status": "resolved",
+    "resolved_commit": "b5e23bd",
+    "escalated_at": null,
+    "escalation_reason": null,
+    "resolved_at": "2026-12-27T00:56:31Z"
+  },
+  {
+    "id": "diag_20261227_093437_monitor-betterstack",
+    "detected_at": "2026-12-27T09:34:37Z",
+    "file": "handlers/monitor_betterstack.py",
+    "line": 241,
+    "failure_mode": "classify() model_refusal regex misses the image-generation refusal phrasing 'declined to draw the image ... blocked due to prohibited content guidelines' (Gemini image gen), so it fell through to unclassified",
+    "suggested_fix": "add 'declined to draw|blocked due to prohibited content' to the model_refusal pattern",
+    "attempts": 1,
+    "attempt_notes": [
+      {
+        "n": 1,
+        "at": "2026-12-27T09:56:26Z",
+        "result": "pass",
+        "note": null
+      }
+    ],
+    "status": "resolved",
+    "resolved_commit": "cc78e32",
+    "escalated_at": null,
+    "escalation_reason": null,
+    "resolved_at": "2026-12-27T09:56:26Z"
   }
 ]
