@@ -114,9 +114,15 @@
 #                       `device` = the refusal hit a browser with several accounts
 #                       → report it under the multi-account heading, it is the
 #                       strongest shared-account signal there is. Never urgent.
-#   device_link         A keyless browser inherited a device id from the same IP
-#                       within 12h (anti multi-account). Informational. Only
-#                       interesting together with a free_cap on the same device.
+#   account_check       A NEW duplicate account: at sign-up or its first check the
+#                       game tied it to an older account (LINKED) or saw one sign
+#                       of it (FLAGGED). Alex wants these. Name both accounts, say
+#                       when each was made. Never call it test traffic: Alex's own
+#                       account is hiper2d@gmail.com, everything else is a player.
+#   guest_refused, device_link, account_unverifiable, account_relink
+#                       QUIET (Alex, 2026-12-29: only new cases). Counted, never
+#                       marked NEW, never in a message: not duplicate accounts, or
+#                       old ones already known. Do not write about them.
 #   stale_action        A late or duplicate click reached the server after the
 #                       game moved on; the server no-ops and logs STALE_ACTION at
 #                       warn. Expected, needs nothing.

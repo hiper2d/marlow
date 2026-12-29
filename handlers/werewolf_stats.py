@@ -1374,9 +1374,11 @@ def _cluster_rows(devices: list[dict], excluded: set[str] | None = None) -> dict
     """
     excluded = {e.lower() for e in (excluded or set())}
 
+    # Guests are not accounts: a visitor who plays and then signs in is one person doing
+    # what the game asks, and was reported as a duplicate every day until 2026-12-29.
     def keep(emails) -> list[str]:
         return sorted({e for e in (emails or []) if isinstance(e, str)
-                       and e.lower() not in excluded})
+                       and e.lower() not in excluded and not _is_guest(e)})
 
     by_device = []
     for d in devices:
@@ -1486,7 +1488,8 @@ def _new_account_links(new_emails: list[str], devices: list[dict],
 
     def others(emails, me) -> list[str]:
         return sorted({e for e in (emails or []) if isinstance(e, str)
-                       and e.lower() not in excluded and e.lower() != me.lower()})
+                       and e.lower() not in excluded and e.lower() != me.lower()
+                       and not _is_guest(e)})
 
     out = []
     for email in new_emails:
@@ -2187,6 +2190,17 @@ def render(report: dict) -> str:
 
 # Above these counts, the detail lists collapse to bare counts so a busy day
 # can't flood the digest. Tune via editorial feedback if the cap feels wrong.
+def _changes_not_said(changes: dict, links: list[dict]) -> dict:
+    """The cluster changes the NEW ACCOUNT lines above have not told already: a change
+    is left out when at most one account in it is not a new account with its own line."""
+    said = {l["email"] for l in links}
+    return {
+        **changes,
+        "new": [r for r in changes.get("new", []) if len(set(r["users"]) - said) > 1],
+        "grown": [r for r in changes.get("grown", []) if set(r["new_users"]) - said],
+    }
+
+
 def _cluster_change_lines(changes: dict) -> list[str]:
     """Digest lines for multi-account leads that are NEW since the last snapshot:
     a cluster that appeared, or one that grew by an account. Nothing else prints
@@ -2407,7 +2421,8 @@ def render_digest(report: dict) -> str:
         lines.append(line.strip())
 
     # Only clusters that appeared or grew since yesterday; the standing list is in `show`.
-    lines.extend(l.strip() for l in _cluster_change_lines(clusters.get("changes") or {}))
+    lines.extend(l.strip() for l in _cluster_change_lines(
+        _changes_not_said(clusters.get("changes") or {}, clusters.get("new_account_links") or [])))
     # High-risk player text and provider refusals (2026-09-19): the rows Alex
     # reads to decide when the screen moves from monitor to enforce.
     lines.extend(l.strip() for l in _screen_digest_lines(report.get("content_screen") or {}))
@@ -2533,6 +2548,13 @@ def selftest() -> bool:
           _new_account_lines(links[:1])[0],
           "  *** NEW ACCOUNT ON A KNOWN BROWSER: fresh@x - same browser as old@x (Tampa, US) ***")
 
+    GUEST = "guest-831cdc82-3964-4454-8aba-dde892d8a10d@guest.aiwerewolf.net"
+    CONV = [{"deviceId": "dev-G", "ips": ["8.8.4.4"], "users": [GUEST, "signed@x"]}]
+    check("a guest who signed in is not a second account",
+          _new_account_links(["signed@x"], CONV, {"signed@x": {"knownDeviceIds": ["dev-G"]}}), [])
+    check("...nor a shared browser or connection",
+          (_cluster_rows(CONV)["by_device"], _cluster_rows(CONV)["by_ip"]), ([], []))
+
     print("_cluster_rows")
     FARM = [
         {"deviceId": "dev-A", "ips": ["1.1.1.1"], "geo": {"city": "Tampa", "country": "US"},
@@ -2598,6 +2620,8 @@ def selftest() -> bool:
     ch = _cluster_changes(farm, _cluster_rows(grown_devs))
     check("a cluster that grew names only the new account", [r["new_users"] for r in ch["grown"] if r["kind"] == "browser"], [["bchase1425@x"]])
     check("...and the digest says grew to N", "grew to" in _cluster_change_lines(ch)[0] and "+bchase1425@x" in _cluster_change_lines(ch)[0], True)
+    check("a new account with its own line is not told twice", _changes_not_said(ch, [{"email": "bchase1425@x"}])["grown"], [])
+    check("a cluster nobody told about stays", len(_changes_not_said(_cluster_changes(farm, newer), [])["new"]), 1)
     check("not instrumented -> not baselined, nothing", _cluster_changes(farm, {"instrumented": False}), {"baselined": False, "new": [], "grown": []})
 
     print("_paid_tier_line")

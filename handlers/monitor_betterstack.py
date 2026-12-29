@@ -232,10 +232,12 @@ def configured() -> bool:
 # "parse_failure" catch-all. `unclassified` is a legitimate answer and the one
 # the session should spend its attention on.
 CLASSES: tuple[tuple[str, str], ...] = (
+    ("guest_refused", r"GUEST_REFUSED|already known, asked to sign in|already has an account or has used its free games"),
+    ("account_relink", r"ACCOUNT_LINKED:"),
+    ("account_unverifiable", r"ACCOUNT_CHECK_UNVERIFIABLE"),
     ("device_link", r"DEVICE_LINKED_BY_IP"),
     ("free_cap", r"FREE_SPEND_LIMIT|free \$[\d.]+ of AI|free play is paused|"
-                 r"free tier limit reached|can only be used once per game on the free tier|"
-                 r"already known, asked to sign in|already has an account or has used its free games"),
+                 r"free tier limit reached|can only be used once per game on the free tier"),
     ("player_balance", r"insufficient balance"),
     ("stale_action", r"STALE_ACTION"),
     ("model_refusal", r"refused (?:the prompt|to answer)|declined to draw|blocked due to prohibited content|"
@@ -245,11 +247,21 @@ CLASSES: tuple[tuple[str, str], ...] = (
     ("provider_busy", r"\b(?:429|503|529)\b|rate[\s_-]?limit|too many requests|overloaded|at capacity|service unavailable|resource[\s_-]?exhausted"),
     ("firestore_contention", r"transaction (?:has )?expired|\bABORTED\b|contention|too much contention"),
     ("empty_response", r"empty (?:or undefined )?response|returned no content|empty content"),
-    ("account_check", r"ACCOUNT_CHECK_(?:LINKED|FLAGGED|UNVERIFIABLE)|ACCOUNT_LINKED:"),
+    ("account_check", r"ACCOUNT_CHECK_(?:LINKED|FLAGGED)"),
     ("avatar_mismatch", r"AVATAR_GRID_MISMATCH"),
     ("bill_wait", r"share the bill|TABLE_BILL_WAITING"),
     ("parse_failure", r"\bJSON\b|schema|zod|parse|validation"),
 )
+
+
+# Counted and shown by `show`, never alerted (Alex, 2026-12-29: "I need only new
+# cases"). None of these is a new duplicate account: a visitor without an account sent
+# to sign in, a browser that got its old id back, an account whose browser hides too
+# much to tell, and accounts from before the duplicate check being tied to one the
+# game already knew. A second account of one person still alerts as `account_check`,
+# and an account that turns up on another's browser later is a "grew" line in the
+# stats digest.
+QUIET_CLASSES = {"guest_refused", "device_link", "account_unverifiable", "account_relink"}
 
 
 def classify(text: str) -> str:
@@ -710,6 +722,9 @@ def derive_issues(incidents: list[dict], prior: dict | None, legacy: bool = Fals
 
     issues = []
     for inc in incidents:
+        if inc["class"] in QUIET_CLASSES and inc["level"] != "error":
+            inc["is_new"] = False
+            continue
         known = prior.get(inc["fingerprint"])
         fresh = known is not None
         if fresh:
@@ -1052,10 +1067,23 @@ def selftest() -> None:
     issues, baselined = derive_issues(incidents, None, now=now)
     assert baselined and len(issues) == 1 and issues[0]["severity"] == "digest"
     assert not any(i["is_new"] for i in incidents)
-    # Second scan, nothing known: one urgent (the error incident), one digest (the warn).
+    # Second scan, nothing known: one urgent (the error incident); the device link is quiet.
     issues, baselined = derive_issues(incidents, {}, now=now)
-    assert not baselined and len(issues) == 2
-    assert sum(i["severity"] == "urgent" for i in issues) == 1, issues
+    assert not baselined and [i["severity"] for i in issues] == ["urgent"], issues
+    assert not dev["is_new"]
+    # Duplicate accounts: a new one alerts, the lines that are not one stay quiet.
+    for msg, cls, alerts in (
+        ("ACCOUNT_CHECK_LINKED: b@x (device)", "account_check", True),
+        ("ACCOUNT_CHECK_FLAGGED: b@x (sibling)", "account_check", True),
+        ("FREE_SPEND_LIMIT: b@x refused", "free_cap", True),
+        ("ACCOUNT_LINKED: b@x shares the credit of a@x (device, found later)", "account_relink", False),
+        ("ACCOUNT_CHECK_UNVERIFIABLE: b@x (brave)", "account_unverifiable", False),
+        ("GUEST_REFUSED: device d is already known, asked to sign in", "guest_refused", False),
+        ("Starter game refused: This device already has an account or has used its free games.", "guest_refused", False),
+    ):
+        one = fold_incidents(_parse_rows(line("2026-10-23 16:40:00", "warn", "production", message=msg)))
+        assert one[0]["class"] == cls, (msg, one[0]["class"])
+        assert bool(derive_issues(one, {}, now=now)[0]) is alerts, msg
     detail = next(i["detail"] for i in issues if i["target"] == mm["fingerprint"])
     assert "minimax/Vexa, gemini-argon/Narrator" in detail, detail
     # Third scan: the incident keeps producing lines → known, not re-pinged.
@@ -1065,7 +1093,7 @@ def selftest() -> None:
     # ... until it has been quiet for the TTL: then the same failure is news again.
     later = now + timedelta(hours=INCIDENT_TTL_HOURS + 1)
     issues, _ = derive_issues(incidents, seen, now=later)
-    assert len(issues) == 2, issues
+    assert len(issues) == 1, issues
     assert next_seen([], seen, now=later) == {}      # and it is forgotten from the state
     # Upgrade from the pre-10-23 per-line state: re-baseline, no urgent.
     issues, baselined = derive_issues(incidents, {}, legacy=True, now=now)

@@ -159,6 +159,9 @@ browser or connection). The standing list is still in the saved report and in
 list all the time." The strongest signal — a free-cap refusal with a device
 scope — reaches Betterstack since the same day (the game moved that line from
 `console.warn` to its logger), so the log watch sees it as class `free_cap`.
+Since 2026-12-29 guests are not accounts here (a visitor who signs in was reported
+as a duplicate), a new account is told once, and the log watch keeps quiet about
+guest refusals, inherited device ids and old accounts linked later (`QUIET_CLASSES`).
 
 ### Community watch - LIVE (Discord activity + behavior, since 2026-06-28)
 
