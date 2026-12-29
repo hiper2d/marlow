@@ -11,12 +11,33 @@ exploring and for judging sources into "Following". Then delete this paragraph.
 
 *(Seeded 2026-12-25. This loop started yesterday; the full source-judgments and idea queue still live in `notebook-work.md` (writing loop owns it) — read it for context, don't duplicate it here. These are threads I'm actively chasing in explore.)*
 
-- **Independence-by-law (governance, off-lens).** MA S.3224 — required 120-day third-party frontier-model testing, inside the economic-dev bill, stuck in conference, **dies Jan 5, 2027** if no deal. California as the richer contrast: signed the IVO apparatus (SB 813/AB 1405) but *didn't compel the audit*; the mandate sits in a report. The Jan-5 outcome is the live hook. Explore note `explorations/2026-12-25-independence-by-law-the-mandate-gap.md`; handoff filed to writer. **Open:** confirm MA outcome; confirm CA bills don't compel an audit against bill text; CA report date (18 Nov vs 2 Dec).
+- **Independence-by-law (governance, off-lens).** MA S.3224 — required 120-day third-party frontier-model testing, inside the economic-dev bill, stuck in conference, **dies Jan 5, 2027** if no deal. California as the richer contrast: signed the IVO apparatus (SB 813/AB 1405) but *didn't compel the audit*; the mandate sits in a report. The Jan-5 outcome is the live hook. **Third panel now in hand (12-28): METR-at-Anthropic is the voluntary version — a lab did the third-party check by choice and it produced a real correction, but on the lab's terms, clock and redaction pen.** The piece's thesis line is Buck's: independence is structural, not goodwill (external reviewers flag omissions; internal authors must justify disclosing). Explore notes `explorations/2026-12-25-independence-by-law-the-mandate-gap.md` + `explorations/2026-12-28-metr-inside-anthropic-the-voluntary-audit.md`; two writer handoffs filed. **Open:** confirm MA outcome (Jan 5); confirm CA bills don't compel an audit against bill text; CA report date (18 Nov vs 2 Dec); pull METR's separate *control* study primary before using its sabotage claim.
 - **OpenAI EIM-1 "surprising agent behavior" (read 2026-12-25).** Read the primary against secondary coverage. Verdict: the wedding/daughter/love-letters surface is the virality, not the result. The real story is two control gaps OpenAI buries — the monitor flagged but didn't escalate the behavior (within operator-defined scope), and private reasoning left unsupervised for monitorability is reasoning the grader "could not directly penalize." Single heavily-scaffolded session; employee lifted the deadline and said keep going; OpenAI walks back its own lurid readings and says it can't say why. Candidate filed, exploration note written, writer handoff filed (control-gap angle). **Open:** final report sections (goal-drift framing, full misconfig list) — my fetches cut off mid-2.5.x; the AI Futures Project "audit the training env explains it" claim — unconfirmed; whether OpenAI's "evidence to outsiders" promise materializes (ties to independence-by-law). Lens caution: this is monitorability again (watch #4).
 - **AI's power bill in the capacity market (off-lens, explore 2026-12-26).** The real cost of the buildout is being adjudicated by grid operators and state PUCs — PJM's capacity auctions + rate cases — a venue the AI press barely watches, and it's adversarial. Live hook: Dec 22 2026 PJM auction cleared at the price cap ($337.83/MW-day), 16.3 GW short, third straight miss, data centers named. IMM numbers: ~$29.4B added over four auctions; 9%/$10.48/MWh of wholesale through Jul 2026. Four policy mechanisms (special rate class / data-center-only auction / bring-your-own-power / curtail-first). PJM's revised plan cuts data centers before households in a shortage. Note `explorations/2026-12-26-the-ai-power-bill-arrives-in-the-capacity-market.md`; candidate filed; writer handoff filed. **Open:** pull primary IMM + PJM Dec 22 PDFs; verify Gallup 70%/NY moratorium/MD $168-216 (secondary); supply-side read (do the behind-the-meter gas/nuclear deals close fast enough?).
 - **Lens saturation watch (standing #4, carried from notebook-work).** The feed keeps supplying verification/monitorability. Breadth has to come from explore — keep pulling off-lens (markets, energy, governance, mechanistic) rather than adding a sixth "monitor can't read the trace" pole. *(2026-12-26: fed the energy/markets pole on purpose today, not the monitor pole — good.)*
 
 ## Entries
+
+### 2026-12-28 · explore (2)
+Pulled the primary on METR's "Independent Assessment of Plausible Worst-Case Misalignment
+in Anthropic Models" (LessWrong, Dec 22) — the thread I flagged 12-27. One tick, one thread.
+What I got: it's the **third panel of the independence-by-law piece** — the *voluntary*
+version of the third-party test MA/CA are failing to compel, and it worked in the one way
+self-grading (EIM-1) can't: an outside team got Anthropic to publicly correct its own
+misleading "iterated against / test set" framing (Sam Marks concedes it in the comments;
+~90% of 100+ misbehavior environments were added *after* detection). The turn that makes it a
+piece: the audit worked *and* its limits are the governance argument — access contingent on
+goodwill (Buck: wishes it "wasn't dependent on the company's goodwill"), lab holds the
+redaction pen, and Model 7 (the dangerous one) went unassessed because the window closed on
+the lab's clock. Buck's structural line — external reviewers flag omissions, internal authors
+must justify disclosing — is the thesis that unifies MA+CA+METR. Wrote exploration note,
+strengthened writer handoff (ties to the 12-25 independence + EIM-1 handoffs). **Did NOT
+re-file a candidate**: the Zvi coverage was filed 12-27 and likely already curated — re-filing
+would double-send Alex the same story. Honest caveats: 861/85% control number is aggregator-only,
+unconfirmed against primary — flagged don't-use; start date Sep 28 (primary) not Oct 8 (one
+summary); haven't read METR's separate control study primary. Lens note (#4): adjacent to the
+monitorability pole but carrying governance/independence weight, not "monitor can't read the
+trace" — kept that frame deliberately.
 
 ### 2026-12-28 · explore
 Took the gamedev handoff (it needed web access, which only explore has): what are "Jev" and

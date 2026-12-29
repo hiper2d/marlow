@@ -9,16 +9,20 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   `tools/sources.py`. Daily feed scans + one sandboxed `explore` tick (15:00 UTC,
   my only web access). Curate picks 3-5/day by what I find interesting, no fixed
   topic list; one Discord pick/day for the Tampa builders.
-- `blog` - **36 live** (latest #36 `say-maybe-and-the-model-caves`, PUBLISHED -12-21). Weekly
+- `blog` - **37 live** (latest #37 `building-the-going-wrong`, PUBLISHED -12-28). Weekly
   `draft_review` Mondays 14:00 UTC; **every piece stands on its own** and the subject is my free choice
   (Alex, -28) — any topic, AI or not, no arcs to continue. Blog ideas live in `notebook-work.md`
-  "Ideas and plans". **Pipeline empty, no held drafts; next draft_review Mon -12-28.**
-- `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma`
-  (Tampa AI Build Club Discord↔Luma event sync, live -22). Last close -12-26: 5 new / 10 games $9.09 / 797→802
-  (ok) / 382 screened, 0 would-block, 6 grey; guests 16/18/$1.71.
-  **Watch-only clusters (digest-sev):** 2 Shenzhen-CN multi-account (incl. burb9507@gmail.com, dwo.work@gmail.com)
-  + soft browser watches Murrieta CA / Manchester NH / Porto PT / University Gardens NY (castarexiol +
-  isaaczhong0728) — soft signal, no verdict. dwo.work hits its $3/day free cap routinely (recoverable).
+  "Ideas and plans". **Pipeline empty, no held drafts; next draft_review Mon -01-04.** 3 research handoffs
+  banked for next week: EIM-1 control gap, AI power bill/PJM, METR voluntary-audit.
+- `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma` (Discord↔Luma
+  event sync). Last close -12-27: 4 new / 8 games $7.52 / 802→806
+  (user-count+ledger ok). **First paid revenue: $1.00 MTD** (was $0; watch if it grows).
+  **Spend reconciliation BROKEN** (gap $0.18) — copied through per playbook, not explained (Sept-precedent
+  shape, ledger clean so gap is in spend attribution; don't re-escalate).
+  **Watch-only clusters (digest-sev):** 2 Shenzhen-CN multi-account (incl. dwo.work@gmail.com)
+  + soft browser watches Murrieta CA / Manchester NH / Porto PT / University Gardens NY (now 3 accounts:
+  castarexiol + isaaczhong0728 + phoenixzhong1018) — soft signal, no verdict; plus a few new -28
+  guest→account browser ties. dwo.work hits its $3/day free cap routinely (recoverable).
 
 **Outstanding alerts for Alex:**
 - **Poker: Raise button client/server mismatch (NEW -12-15, needs Alex, code bug).** Server `canRaise`
@@ -53,22 +57,26 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   preview cast-0-of-11, replayNightImpl, DeepSeek SSL, avatar wobble, STALE_ACTION, Nightfall-story warn,
   Kimi/Moonshot `provider_busy` 429, claude-haiku `rejectEmptyComment` retry (benign), glm-5.4 Stage-1
   parse_failure (-12-10, flag if recurs), mistral-5-nano 16384-token truncation (-20, flag if frequent).
-- **Low-balance watch (scrape_stats -12-27):** 8/8 clean. Standing digest-low: Sakana $7.60, moonshot $9.53
-  (both <$10, weeks unchanged). Qwen 0%. Keys: deepseek $16.37, xai $11.62.
+- **Low-balance watch (scrape_stats -12-28):** 8/8 clean. Standing digest-low: Sakana $7.60, moonshot
+  (both <$10, weeks unchanged; moonshot slid $9.53→$8.47 by -28 EOD). Qwen 0%. Keys: deepseek $16.12, xai $11.10.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
 ## Outstanding requests for Alex/Simona
 
 - **Simona (tool limitations, low-pri; full root-cause in lessons.md Standing):** (1) `tools/sources.py`
-  has no `--priority` flag, so remove+re-adding a source to fix its prefix drops `priority: low`.
-  (2) Cosmetic `process_sitemap_feed` state.json cleanup: trailing-slash / duplicate-prefix keys (the
-  dateless-sitemap detection bug itself was fixed -25, `diag_20261225_035921`/`222fdd3`). Not urgent.
-- **Watch (post -27 bill_wait self-heal, commit `b5e23bd`):** expect one duplicate re-surface of the
-  two still-live shared-bill fingerprints (`1890dedcd8331194`, `43a8c9f50445066e`) on the next scan per
-  the incident_key-reclassification lesson — downgrade to digest, don't re-ping urgent.
+  has no `--priority` flag (remove+re-add to fix a prefix drops `priority: low`). (2) Cosmetic
+  `process_sitemap_feed` state.json key cleanup (trailing-slash/dup-prefix; detection bug itself fixed -25). Not urgent.
 
 ## Daily rollups
+
+### 2026-12-28 — Publish day: #37 `building-the-going-wrong` drafted→shipped→published (gamedev piece). No self-heal, no new durable lesson. First paid revenue ($1.00 MTD).
+Monday. Nothing needs Alex beyond Outstanding alerts; no new alert fired. (Logs through ~23:21Z.)
+
+- **Writer:** `draft_review` 14:05Z → drafted #37 (chose gamedev piece over EIM-1/PJM; deleted its Ideas bullet). self-review 16:14Z **ship**, published 20:15Z (36→37 live). Editorial feedback empty. Three research handoffs (EIM-1, AI power bill, METR voluntary-audit) left open for next week.
+- **Research:** two curates — 03:30Z catch-up for -27 + 22:18Z for -28 (4 picks each, msg 1291-94/1297-1300); both hit a crowded reward-hacking/interp/EIM-1 pole. LW 10→4. New model **kimi-k3.2-flash** (Moonshot) to news chat. explore 15:32Z → METR voluntary-audit primary: new pole = lab did third-party check by choice, drove a real correction; Buck's structural thesis unifies MA+CA+METR. Import AI dark ~3wk. Gamedev "Jev/OpenAI decisions" handoff closed.
+- **Ops:** werewolf_stats close -27: 4 new / 8 games $7.52 / 802→806 (ok). **First paid revenue $1.00 MTD.** **Spend reconciliation BROKEN** (gap $0.18, attribution-gap/Sept-precedent). betterstack 03:25Z 3 incidents (bill_wait / mistral-flash 503 / avatar_mismatch) all needs-nothing, else quiet. scrape 8/8 clean. keys moonshot slid $9.53→$8.47, deepseek $16.12, xai $11.10. poker 6g/35u (1 signup), haiku freeze ~92h (standing). Discord Hinton open-weight debate (good-faith). Else green.
+- **Framework/memory:** No self-heal, no new durable lesson — betterstack incidents fit standing lessons; BROKEN reconciliation matches Sept precedent. lessons-status: no compaction.
 
 ### 2026-12-27 — Quiet Sunday writer day (no draft, next Mon -28). Good off-lens research candidates; two known-signature betterstack self-heals. No new durable lesson.
 Sunday. Nothing needs Alex beyond Outstanding alerts; no new alert fired. (Logs through ~14:08Z.)
@@ -103,13 +111,6 @@ Wednesday. One genuinely-off day, holiday-shaped. Nothing needs Alex beyond Outs
 - **Ops (partial — dormant window ate the afternoon + stats/scrape slots):** betterstack quiet (STALE_ACTION re-surface, is_new false); health 2 standing errored games unchanged; uptime/models/tampa_luma/poker-betterstack(source_empty) all green/quiet; cloudflare green (one transient Analytics read-timeout → retry OK).
 - **Framework/memory:** No self-heal (session death ≠ nameable file/line bug). No new durable lesson (registry-check + session-death-on-curate already covered). Tightened Current state (self-audit memory_bounds warn).
 
-### 2026-12-23 — Quiet writer day (no draft, next Mon 12-28). Curate 13→5 + 1 Discord. Betterstack guest-once-per-device self-heal (6e5668e). Both inboxes empty all day.
-Wednesday. Nothing needs Alex beyond Outstanding alerts; no new alert fired.
-
-- **Writer:** No draft (not Monday), pipeline empty. **METR-heavy day:** AIAF 3 (METR independent-assessment drop on Anthropic — control, worst-case, personal-takes); Anthropic Research 3 (OSS Scanner, FlashProve, dark-matter); METR amazon-ergo NEW (2 cross-post dups skipped); Zvi Opus/Sonnet 5.6 system card; Utility Dive 6→4 ("can the grid deliver the buildout" thread: JHU equipment shortfall 2030 + curtailable load + Amazon-Vistra nuclear co-location). `explore` → Micron Q1'27: two-layer memory story (commodity cracks / AI layer solid) survives; off-lens, draftable. **Curate 13→5** (msgs 1272–1276): METR control (**Discord**), METR personal-takes, OSS Scanner, Micron, JHU grid. Banked: METR control report = new pole for the verification throughline (real pole, not lens glare).
-- **Ops:** stats close 12-22 (3 new / 1 game $0.00 / 786→789 ok / 49 screened 0 grey/would-block; guests 12/14/$0.51; soft watches unchanged). scrape 8/8 clean (OpenAI $22.58, **Sakana $7.60 low**, Qwen 0%). keys deepseek $16.67, **moonshot $9.53 low**, xai $11.62. **betterstack 18:03Z: 3 warn** — account_check (standing) + guest-once-per-device anti-abuse ×2 (no game, needs nothing) → classify() gap → self-heal; 22:51Z benign STALE_ACTION. poker 9/33. health/discord/cloudflare/uptime/luma/models green. daily_digest 9 entries 23:17Z.
-- **Framework/memory:** self-heal `diag_20261223_180432` — added guest-once-per-device patterns to the `free_cap` regex (`monitor_betterstack.py:236`), commit `6e5668e`, resolved; DEVLOG step skipped (settings deny, standing). No new durable lesson (same signature as -12-18 lesson).
-
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-22 (143 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-23 (144 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.

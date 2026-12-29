@@ -134,3 +134,7 @@ New on the APIs:
 New on the APIs:
 - Anthropic: claude-opus-5-6, claude-sonnet-5-6 (version bump of the Claude 5 line: opus-5-5 → opus-5-6, sonnet-5-5 → sonnet-5-6)
 
+## 2026-12-28T11:45:12Z
+New on the APIs:
+- Moonshot: kimi-k3.2-flash — new speed-tier checkpoint in the Kimi k3 line (k3 → k3.1-pro → k3.2-flash).
+
