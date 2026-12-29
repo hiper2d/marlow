@@ -245,7 +245,7 @@ CLASSES: tuple[tuple[str, str], ...] = (
     ("provider_busy", r"\b(?:429|503|529)\b|rate[\s_-]?limit|too many requests|overloaded|at capacity|service unavailable|resource[\s_-]?exhausted"),
     ("firestore_contention", r"transaction (?:has )?expired|\bABORTED\b|contention|too much contention"),
     ("empty_response", r"empty (?:or undefined )?response|returned no content|empty content"),
-    ("account_check", r"ACCOUNT_CHECK_(?:LINKED|FLAGGED|UNVERIFIABLE)"),
+    ("account_check", r"ACCOUNT_CHECK_(?:LINKED|FLAGGED|UNVERIFIABLE)|ACCOUNT_LINKED:"),
     ("avatar_mismatch", r"AVATAR_GRID_MISMATCH"),
     ("bill_wait", r"share the bill|TABLE_BILL_WAITING"),
     ("parse_failure", r"\bJSON\b|schema|zod|parse|validation"),
