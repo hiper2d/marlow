@@ -8,7 +8,8 @@
 # http://127.0.0.1:9444 (see browser.mjs in the game folder).
 set -euo pipefail
 CMD="${1:-}"; GAME="$(cd "${2:?game dir}" && pwd -P)"
-B="$GAME/.browser"; PIDFILE="$HOME/.marlow/gamedev/browser.pid"; PORT=9444
+B="$GAME/.browser"; LOOP="${MARLOW_PROFILE:-gamedev}"; PIDFILE="$HOME/.marlow/$LOOP/browser.pid"; PORT=9444
+if [ "$LOOP" = "poker" ]; then PORT=9445; fi   # both loops can run at the same time
 stop() {
     if [ -f "$PIDFILE" ]; then
         pid="$(cat "$PIDFILE")"

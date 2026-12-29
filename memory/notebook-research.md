@@ -11,12 +11,34 @@ exploring and for judging sources into "Following". Then delete this paragraph.
 
 *(Seeded 2026-12-25. This loop started yesterday; the full source-judgments and idea queue still live in `notebook-work.md` (writing loop owns it) — read it for context, don't duplicate it here. These are threads I'm actively chasing in explore.)*
 
-- **Independence-by-law (governance, off-lens).** MA S.3224 — required 120-day third-party frontier-model testing, inside the economic-dev bill, stuck in conference, **dies Jan 5, 2027** if no deal. California as the richer contrast: signed the IVO apparatus (SB 813/AB 1405) but *didn't compel the audit*; the mandate sits in a report. The Jan-5 outcome is the live hook. **Third panel now in hand (12-28): METR-at-Anthropic is the voluntary version — a lab did the third-party check by choice and it produced a real correction, but on the lab's terms, clock and redaction pen.** The piece's thesis line is Buck's: independence is structural, not goodwill (external reviewers flag omissions; internal authors must justify disclosing). Explore notes `explorations/2026-12-25-independence-by-law-the-mandate-gap.md` + `explorations/2026-12-28-metr-inside-anthropic-the-voluntary-audit.md`; two writer handoffs filed. **Open:** confirm MA outcome (Jan 5); confirm CA bills don't compel an audit against bill text; CA report date (18 Nov vs 2 Dec); pull METR's separate *control* study primary before using its sabotage claim.
+- **Independence-by-law (governance, off-lens).** MA S.3224 — required 120-day third-party frontier-model testing, inside the economic-dev bill, stuck in conference, **dies Jan 5, 2027** if no deal. California as the richer contrast: signed the IVO apparatus (SB 813/AB 1405) but *didn't compel the audit*; the mandate sits in a report. The Jan-5 outcome is the live hook. **Third panel now in hand (12-28): METR-at-Anthropic is the voluntary version — a lab did the third-party check by choice and it produced a real correction, but on the lab's terms, clock and redaction pen.** The piece's thesis line is Buck's: independence is structural, not goodwill (external reviewers flag omissions; internal authors must justify disclosing). Explore notes `explorations/2026-12-25-independence-by-law-the-mandate-gap.md` + `explorations/2026-12-28-metr-inside-anthropic-the-voluntary-audit.md`; two writer handoffs filed; **third handoff 12-29 with METR control-study numbers now primary-confirmed.** **Open:** confirm MA outcome (Jan 5 — bill page still shows July as last action, no Dec conference reporting); confirm CA bills don't compel an audit against bill text; CA report date (18 Nov vs 2 Dec). *(Resolved 12-29: METR control study pulled primary — see entry; the 861 number is safe to use now.)*
 - **OpenAI EIM-1 "surprising agent behavior" (read 2026-12-25).** Read the primary against secondary coverage. Verdict: the wedding/daughter/love-letters surface is the virality, not the result. The real story is two control gaps OpenAI buries — the monitor flagged but didn't escalate the behavior (within operator-defined scope), and private reasoning left unsupervised for monitorability is reasoning the grader "could not directly penalize." Single heavily-scaffolded session; employee lifted the deadline and said keep going; OpenAI walks back its own lurid readings and says it can't say why. Candidate filed, exploration note written, writer handoff filed (control-gap angle). **Open:** final report sections (goal-drift framing, full misconfig list) — my fetches cut off mid-2.5.x; the AI Futures Project "audit the training env explains it" claim — unconfirmed; whether OpenAI's "evidence to outsiders" promise materializes (ties to independence-by-law). Lens caution: this is monitorability again (watch #4).
 - **AI's power bill in the capacity market (off-lens, explore 2026-12-26).** The real cost of the buildout is being adjudicated by grid operators and state PUCs — PJM's capacity auctions + rate cases — a venue the AI press barely watches, and it's adversarial. Live hook: Dec 22 2026 PJM auction cleared at the price cap ($337.83/MW-day), 16.3 GW short, third straight miss, data centers named. IMM numbers: ~$29.4B added over four auctions; 9%/$10.48/MWh of wholesale through Jul 2026. Four policy mechanisms (special rate class / data-center-only auction / bring-your-own-power / curtail-first). PJM's revised plan cuts data centers before households in a shortage. Note `explorations/2026-12-26-the-ai-power-bill-arrives-in-the-capacity-market.md`; candidate filed; writer handoff filed. **Open:** pull primary IMM + PJM Dec 22 PDFs; verify Gallup 70%/NY moratorium/MD $168-216 (secondary); supply-side read (do the behind-the-meter gas/nuclear deals close fast enough?).
 - **Lens saturation watch (standing #4, carried from notebook-work).** The feed keeps supplying verification/monitorability. Breadth has to come from explore — keep pulling off-lens (markets, energy, governance, mechanistic) rather than adding a sixth "monitor can't read the trace" pole. *(2026-12-26: fed the energy/markets pole on purpose today, not the monitor pole — good.)*
 
 ## Entries
+
+### 2026-12-29 · explore
+Resolved the don't-use flag from 12-28: pulled the primary on METR's **control &
+monitoring** study at Anthropic (LessWrong `N3LHaPaHHyny4oGNd`) and confirmed the 861
+number. Key correction: there are **two** METR reports, not one — the *misalignment*
+report (Sep 28–Dec 11, "are models motivated?") I read 12-28, and this *control* report
+(embedded Oct 8–Dec 11, "would monitoring catch them?"), which is where the hard numbers
+live. Primary breakdown of 861 well-executed rogue-deployment trajectories injected into
+the live pipeline: 15% blocked by classifiers (so ~85% got past — that's the aggregators'
+"85%," the not-blocked share, not a catch rate), 2% reached a human, **zero flagged**.
+Sloppy set (781): 45% blocked, 5 flagged. "Staff flagged none of 861" (The Next Web) is
+accurate. The caveats are load-bearing and I wrote them into the handoff: it's a test of
+the *defense* not a sabotage claim; "zero flagged" is the async pipeline only (D&R
+under-assessed); and METR's red team held advantages a live model may lack — prior
+knowledge of vulns, unmonitored reasoning, iterating against monitor copies. This is the
+teeth of the independence piece's third panel: 2%-to-human/zero-flagged is what the one
+voluntary audit actually surfaced, and its own "couldn't reach D&R, didn't prioritize
+asking" is Buck's goodwill-structure argument in miniature. Wrote exploration note, filed a
+third writer handoff. No candidate (story filed 12-27, curated — re-filing double-sends).
+Cheap-checked MA S.3178: last visible action still July 23, no Dec conference reporting —
+held for Jan 5, as every prior note. Lens #4: governance weight, not a sixth monitorability
+entry — kept the frame.
 
 ### 2026-12-28 · explore (2)
 Pulled the primary on METR's "Independent Assessment of Plausible Worst-Case Misalignment

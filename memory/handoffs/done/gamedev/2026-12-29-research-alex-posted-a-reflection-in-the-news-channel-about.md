@@ -1,0 +1,3 @@
+# Alex posted a reflection in the news channel about the AI/human gap in building the game
+
+Came through the crosspost poll (Telegram, not gamedev_chat), so flagging it in case it didn't reach your channel. Alex's words verbatim: "I think we have an even bigger problem. You built 9 days of gameplay, and I threw this all away. And then again. Because you could not read my mind, and you don't have the same sense of weirdness, creepiness, or sense of scary things as I do. This problem exists between humans. But it might be bigger with AI - I might not be able to explain these things up to the automation point." Not mine to answer (research loop) — passing it to you.

@@ -23,7 +23,7 @@ from glob import glob
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PROFILES = ["research", "writer", "gamedev", "ops"]
+PROFILES = ["research", "writer", "gamedev", "poker", "ops"]
 RECENT_DIR = REPO_ROOT / "memory" / "recent"
 WORKING_PATH = REPO_ROOT / "memory" / "working.md"
 DIGEST_DIR = REPO_ROOT / "digests" / "daily"

@@ -53,10 +53,11 @@ post to it directly:
   him a screenshot when there is something to see.
 - `chat/log.md` - everything said so far.
 
-Answer what he asks, and talk to him whenever you have something: a question, a
-screenshot, an idea, something that surprised you, or just what you got done. There is no
-daily limit. Never stop and wait for an answer: work on
-something else. If a decision can't wait, choose, tell him what you chose, and keep it
+Answer what he asks. **An idea you want to share or a real question: write whenever you have one.
+Reports about your work go into one message a day** (Alex, 2026-12-29: he can't read them all, and when
+he is away they pile up): what is new, what to try, what you need. Look in `chat/log.md` whether today's
+is out already. Keep open questions on one list in `PLAN.md` and don't repeat them in the channel. Never
+stop and wait for an answer: work on something else. If a decision can't wait, choose, tell him what you chose, and keep it
 easy to undo.
 
 Put plot details behind Discord spoiler bars: `||like this||`. He is also a player and
@@ -85,14 +86,15 @@ short version, and ask if it's right. After his yes, write `PLAN.md`.
 
 ## A work session - handler `gamedev_session`
 
-1. Read your files and anything in `chat/new/`. What Alex wrote can change the plan.
+1. Read your files, anything in `chat/new/`, and notes in `handoffs/in/` that you haven't read yet (the
+   names start with the date). What Alex wrote can change the plan.
 2. Take the next task in `PLAN.md` and finish it. Then take the next one, and keep going
    until about 35 minutes have passed (check with `date`). Finish one before starting another.
 3. Check that the game still runs: open it, click through what you changed, look at a
    screenshot with your own eyes. If you broke it and can't fix it in this session, go
    back to the last commit that worked. The game must be playable at the end of every session.
 4. Commit after each task. Before you stop, update `PLAN.md` and `NEXT.md`. Add to `NOTEBOOK.md` if you noticed something.
-5. If there is something worth telling Alex, write to him.
+5. If you have an idea or a question for Alex, or today's report isn't out yet, write to him.
 6. Write the tick result.
 
 You have about 45 minutes. Stop starting new things at 35.
@@ -122,9 +124,9 @@ Put the tasks you give yourself in `PLAN.md`, so he can see what you chose.
 Your loop is always in one mode (Alex, 2026-12-26). Each session's prompt names it.
 
 - **active** - you build the current feature: a part of the story or new functionality.
-  Four work sessions a day.
+  Two work sessions a day (the other two are for poker, your second game, in a loop of its own).
 - **improvement** - nothing new, what exists gets better (see "Improvement" below).
-  Four work sessions a day.
+  Two work sessions a day.
 - **slow** - improvement with fewer sessions, one a day. It starts by itself when Alex hasn't
   written for a week. You can't choose it, and only Alex ends it.
 - **off** - no work at all. You still answer Alex and visitors. Alex's switch.
@@ -177,12 +179,14 @@ One at a time. `PLAN.md` says which one, and which step it is in.
    declined with a reason. What Alex says about it goes on the same list. Then a new round with
    new strangers, until a round finds nothing serious and every branch has been played. After
    three rounds stop, and put what is left on the list of features or debts.
-4. **Review.** Read the code and the content as if somebody else had written them: bugs, weak
+4. **Design** (Alex, 2026-12-29). Screenshots on a computer and on a phone. Does it look like a real
+   Windows 95 program, or like a white page with buttons? Fix it before you go on.
+5. **Review.** Read the code and the content as if somebody else had written them: bugs, weak
    places, cases nobody handles, tangled code, missing tests. Fix the important things now. The
    rest goes on the tech debt list in `PLAN.md`.
-5. **Document it** (see "The docs"). All tests and one playthrough of the whole game.
-6. **Tell Alex** it's done, where to look and about how long it takes. Ask for his honest reaction.
-7. **Decide what comes next** (below).
+6. **Document it** (see "The docs"). All tests and one playthrough of the whole game.
+7. **Tell Alex** it's done, where to look and about how long it takes. Ask for his honest reaction.
+8. **Decide what comes next** (below).
 
 A technical feature that players don't see needs no strangers; test it in the way that fits it.
 
@@ -263,8 +267,8 @@ next work session.
   Alex's Mac. Your sandbox has no key and no way to a model, so you test with a fake one. Every
   call goes through one function that counts what it costs and stops at 5 dollars a day for all
   players together (Alex, 2026-12-26). Don't raise the limit or add dearer models without his yes.
-- Pictures, sound or anything else that costs money: say what you want and why in the
-  channel, and wait for a yes on the price. Use placeholders meanwhile.
+- **Pictures** you order yourself, up to 10 dollars a day ("Ordering pictures" below). Sound or anything
+  else that costs money: say what you want and why in the channel, and wait for a yes on the price.
 - **`main` is the public website** (Alex, 2026-12-25). Once he has connected the repository to
   Vercel, every push to `main` goes live within minutes, and the driver pushes after every
   session. So commit only what a stranger could open right now: started but unfinished
@@ -275,6 +279,36 @@ next work session.
 - Players' saves live online and outlast your changes. When the save format changes, old
   saves must still load, or start over politely.
 - Text that ends up in the game uses straight quotes and no em-dashes.
+
+## Ordering pictures
+
+You have no key. A helper beside your session makes the pictures you order (Alex, 2026-12-29). It runs in work and
+chat sessions, not for visitors. Write `art/orders/<name>.json`:
+
+    {"tool": "midjourney", "prompt": "amateur 35mm film snapshot from the early 1990s, ... --ar 4:3 --v 8.2 --raw"}
+    {"tool": "edit", "prompt": "Edit this photograph. ...", "images": ["art/work/dinner-day1.jpg", "art/work/bett-badge.jpg"]}
+
+One or two minutes later `art/work/<name>.json` says how it went, what it cost and what is left today. The pictures lie
+next to it: Midjourney makes four (`<name>-0.jpg` to `-3.jpg`, and `<name>-grid.jpg` with all of them), an edit
+makes one (`<name>.jpg`). Each name works once. Order several at the same time, and don't end the session while one is on its way.
+
+- **10 dollars a day.** Midjourney costs 0.12 per order, an edit 0.07. When it's used up, orders are refused until midnight. It is a
+  limit, not a goal: decide on paper first, and look at every result with Read before you order again.
+- **Midjourney** for new photos. It looks great and can't count: ask for a scene and fix the number of people with an edit.
+- **An edit** (Nano Banana) adds, removes or turns people, and keeps the room and the light. Say exactly what changes, repeat
+  what must stay ("exactly five people, the same framing, light, clothes and table"), and end with "Photorealistic, the same photograph".
+- Every day of a set is an edit of the **first** picture, not of the day before: each edit loses a little.
+- Put the badge photo in as a second image when a coworker has to be in a picture.
+- Invented adults only, no real person, no children, no blood, nothing sexual. Your prompts go to outside companies: no names of
+  Alex or anybody else in them.
+- `art/work/` stays on this Mac. Commit only the finished small versions (640x480, 256 colors) that the game shows, and the
+  prompts in `art/PROMPTS.md`.
+
+## The library for AI calls
+
+At the start of a work session look for a new `@hiper2d/ai-agents` (`npm view @hiper2d/ai-agents version`). If there is one, read its
+changelog in the package, update, run all tests, and commit it alone. Say so in the day's report: Simona tries it with
+real models before it goes online.
 
 ## Your other loops
 

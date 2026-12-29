@@ -28,7 +28,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ROOT = REPO_ROOT / "memory" / "handoffs"
-LOOPS = ("research", "writer", "gamedev")
+LOOPS = ("research", "writer", "gamedev", "poker")
 MAX_CHARS = 2000
 
 

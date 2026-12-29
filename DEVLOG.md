@@ -600,3 +600,19 @@ No pushback filed — the feedback was fair; the point was only that "no evidenc
 - The 7-day clock runs on any message from Alex, not only on feedback.
 - Later the same day: priorities given by Alex are marked "high (Alex)" and she may not change them; such a feature comes before an improvement round (that order is my reading). First one: replies only from the AI, scripted replies and the mode without AI removed. The outdated "there are no AI calls yet" paragraph in her page is replaced.
 - Watch: she can't reach a real model from her sandbox, so real replies are checked by Simona until Alex decides on a test program with its own budget.
+
+## 2026-12-29 - Two games: a poker loop, and pictures she can order
+
+*What landed*
+- **Poker loop** (Alex): profile `poker`, `com.marlow-poker.tick`, #poker, own copy of poker-with-ai in `~/projects/poker-marlow` (no `.env` in it), pushes to `develop` only. Same driver code as gamedev (`IS_GAME` in `tick.sh`), browser on 9445. Her four sessions are shared: Marlow Corp 03 and 15 UTC, poker 09 and 21 UTC.
+- **`tools/pictures.py`** (Alex: up to $10 a day): runs beside a Marlow Corp session, outside the sandbox. She writes an order, it makes the picture with Midjourney or Nano Banana. The price is booked before the request, the ledger is `~/.marlow/gamedev/pictures.jsonl`, where she can't write.
+- Her page: reports go into one message a day, ideas and questions at any time. A design step in every feature. She updates `@hiper2d/ai-agents` herself in both games.
+
+*Decisions reconsidered*
+- I proposed one message a day for everything. Alex: only the reports.
+- Pictures were to be made by Simona. Alex doesn't want to build it picture by picture, so she designs and orders them.
+
+*Things to watch*
+- First real order: does she look at a result before she orders again, and how much of the $10 does she use?
+- The Werewolf code in `~/projects/poker-marlow/reference/` is a copy from today and gets old.
+- Poker shares its database with Werewolf. She has no access, but her code will have it after a merge: read what it writes before merging.

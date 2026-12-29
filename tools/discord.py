@@ -67,6 +67,7 @@ CHANNELS = {
     "general-discussion": "1520820825400545441",
     "life-of-k07": "1571863474731090023",         # K-07 category: open chat about the films + songs
     "marlow-corp": "1585824570101989507",         # the game channel, category marlow-games; PUBLIC since 2026-12-24 (was private #marlow-gamedev); tools/gamedev_chat.py
+    "poker": "1587447027250503711",               # Marlow's second game (pokerwithai.net), category marlow-games; tools/gamedev_chat.py
     "rules": "1520816036411215883",
     "moderator-only": "1520816036897886381",       # private - bot has NO access
     # Other servers Alex admins, prefixed "<server>/". Never auto-broadcast to;

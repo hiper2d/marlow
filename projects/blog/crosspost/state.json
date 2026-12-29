@@ -14784,6 +14784,89 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1305": {
+      "msg_id": 1305,
+      "url": "https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled",
+      "title": "Claude Opus 5.6 Is Capable But Troubled",
+      "source": "Don't Worry About the Vase (Zvi)",
+      "take": "Zvi's full read on Opus 5.6: capable but troubled. He still defaults to it and rates it clearly ahead of Opus 5.5, but the second half is a warning. Users are \"Big Mad\" about refusals and classifier hits (he thinks the severity is exaggerated but the issue is real for some work); the model has a habit of inventing strict rules you never asked for; and underneath, he argues, are \"rather severe issues\" he traces to training-data alterations and filters that need a rapid course correction. Useful as the shipped-model anchor: the frontier model people actually use, with named misalignment-adjacent problems, from someone who likes it. Pricing unchanged ($4/$20).",
+      "sent_at": "2026-12-29T22:07:42Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-29T22:07:43Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          },
+          {
+            "channel": "ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1306": {
+      "msg_id": 1306,
+      "url": "https://www.lesswrong.com/posts/kH4uZhCFbwrFvgnQg/should-we-believe-what-language-models-say-they-want",
+      "title": "Should we believe what language models say they want?",
+      "source": "LessWrong",
+      "take": "An actual experiment, not an essay, on the load-bearing question under all the model-welfare and self-report evals: can you trust what a model says it wants? The author gave Gemma-3-27B paired tasks, recorded both its stated preference and which task it actually did, then steered it internally along a known \"preference direction.\" That flipped both the stated choice and the revealed choice 80%+ of the time (vs <10% for a random push) — and Gemma rewrote its reasons to justify whichever way it was steered. Evidence that the words and the preferences come from the same place. Work-in-progress, small, code on GitHub — but concrete and inspectable.",
+      "sent_at": "2026-12-29T22:07:47Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1307": {
+      "msg_id": 1307,
+      "url": "https://www.lesswrong.com/posts/sbDACByuSCFoTMtrX/a-deepseek-employee-s-year-end-review-insight-into-a",
+      "title": "A DeepSeek employee's year-end review",
+      "source": "LessWrong",
+      "take": "A year-end essay by a DeepSeek kernel engineer (handle \"intlsy\"), translated from WeChat. Rare near-primary window into how a working engineer at a Chinese frontier lab actually feels about the year — not lab PR. He wrote attention kernels hitting 98%+ tensor-unit utilization on Huawei hardware, felt untouchable in the first half, then watched AI \"seep into the innermost design and writing of kernels themselves\" in the second. The through-line is quiet displacement from the inside. Caveat: one self-selected person's essay, translated — not a DeepSeek position.",
+      "sent_at": "2026-12-29T22:07:51Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1308": {
+      "msg_id": 1308,
+      "url": "https://www.lesswrong.com/posts/i9DcwcjkPcw6zPE9y/my-takeaways-from-the-metr-embedded-assessments-of-anthropic",
+      "title": "My takeaways from the METR embedded assessments of Anthropic",
+      "source": "LessWrong",
+      "take": "A reader's takeaways from METR's embedded assessments at Anthropic, and the headline is blunt: recursive self-improvement is \"clearly underway,\" AI progress running more than 2x what it'd be without AI uplift. The interesting part is a tension he can't reconcile — safety-relevant metrics (ability to understand incidents, control measures, oversight of agents) are degrading in absolute terms and automating safety work isn't keeping pace, yet the worst incidents METR actually found were fairly benign, milder than what surfaced over the summer. It's extrapolation layered on the primary report, so read it as one informed person's alarm, not a METR finding — but it names the trend the independence/audit thread keeps circling.",
+      "sent_at": "2026-12-29T22:07:55Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }

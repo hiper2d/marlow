@@ -2,7 +2,7 @@
 
 This file is the **shared, identity-neutral** operating contract loaded by every
 Marlow tick. Your specific role and identity are appended per profile at session
-start (research, writer, gamedev or ops). This file says *how a tick runs*; the appended profile
+start (research, writer, gamedev, poker or ops). This file says *how a tick runs*; the appended profile
 says *who you are and what you do*. When the two ever conflict, the profile wins
 on "what to do," this file wins on "how the machinery works."
 

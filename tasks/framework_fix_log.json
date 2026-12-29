@@ -342,5 +342,27 @@
     "escalated_at": null,
     "escalation_reason": null,
     "resolved_at": "2026-12-27T09:56:26Z"
+  },
+  {
+    "id": "diag_20261229_094804_monitor-betterstack",
+    "detected_at": "2026-12-29T09:48:04Z",
+    "file": "handlers/monitor_betterstack.py",
+    "line": 248,
+    "failure_mode": "classify() only matches ACCOUNT_CHECK_(LINKED|FLAGGED|UNVERIFIABLE) (account_check class, line 248); the werewolf repo also emits a plain ACCOUNT_LINKED: <email> shares the credit of <email> (device, found later) marker (distinct code path, no CHECK_ prefix) that falls through to unclassified. Hit tonight (fingerprint fb71936e6e10b5c3, 09:47Z scan): 5 lines, reqaccv2-6@gmail.com all linked to reqaccv1@gmail.com by device.",
+    "suggested_fix": "extend the account_check regex to also match ACCOUNT_LINKED: e.g. r'ACCOUNT_CHECK_(?:LINKED|FLAGGED|UNVERIFIABLE)|ACCOUNT_LINKED:' at handlers/monitor_betterstack.py line 248, keep severity warn/digest (it's the game's own multi-account detector working as designed, not a live bug).",
+    "attempts": 1,
+    "attempt_notes": [
+      {
+        "n": 1,
+        "at": "2026-12-29T10:10:02Z",
+        "result": "pass",
+        "note": null
+      }
+    ],
+    "status": "resolved",
+    "resolved_commit": "1e59242",
+    "escalated_at": null,
+    "escalation_reason": null,
+    "resolved_at": "2026-12-29T10:10:02Z"
   }
 ]

@@ -1,6 +1,7 @@
 #!/bin/bash
 # Install one of Marlow's extra loops as a launchd agent: com.marlow-<loop>.tick.
 #   bash driver/install-loop.sh research
+#   bash driver/install-loop.sh poker       (the same)
 #   bash driver/install-loop.sh gamedev     (first install is paused; rm ~/.marlow/gamedev/pause to start)
 #
 # Environment comes from the writer's plist (com.marlow.tick). gamedev gets only PATH
@@ -8,18 +9,18 @@
 # Idempotent. Remove: launchctl bootout gui/$(id -u)/com.marlow-<loop>.tick, delete the plist.
 set -euo pipefail
 LOOP="${1:-}"
-case "$LOOP" in research|gamedev) ;; *) echo "usage: install-loop.sh research|gamedev" >&2; exit 2 ;; esac
+case "$LOOP" in research|gamedev|poker) ;; *) echo "usage: install-loop.sh research|gamedev|poker" >&2; exit 2 ;; esac
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LABEL="com.marlow-${LOOP}.tick"
 AGENTS="$HOME/Library/LaunchAgents"
 mkdir -p "$HOME/.marlow/$LOOP"
-if [ "$LOOP" = "gamedev" ] && [ ! -f "$AGENTS/$LABEL.plist" ]; then touch "$HOME/.marlow/gamedev/pause"; fi
+if [ "$LOOP" != "research" ] && [ ! -f "$AGENTS/$LABEL.plist" ]; then touch "$HOME/.marlow/$LOOP/pause"; fi
 /usr/bin/python3 - "$LOOP" "$AGENTS" "$REPO_ROOT" "$HOME" <<'PYEOF'
 import os, plistlib, sys
 loop, agents, repo, home = sys.argv[1:]
 with open(f"{agents}/com.marlow.tick.plist", "rb") as f:
     env = dict(plistlib.load(f)["EnvironmentVariables"])
-if loop == "gamedev":
+if loop in ("gamedev", "poker"):
     env = {k: env[k] for k in ("PATH", "CLAUDE_CODE_OAUTH_TOKEN") if k in env}
 log = f"{home}/.marlow/{loop}/log"
 path = f"{agents}/com.marlow-{loop}.tick.plist"

@@ -49,8 +49,16 @@ MARLOW_AGENT="${MARLOW_AGENT:-claude}"
 
 case "$PROFILE" in
     ops)     MARLOW_TIER="light" ;;
-    gamedev) MARLOW_TIER="gamedev" ;;
+    gamedev|poker) MARLOW_TIER="gamedev" ;;
     *)       MARLOW_TIER="heavy" ;;   # writer, research + legacy no-profile
+esac
+
+# The two game loops share everything below: same sandbox, same chat carrier, but another
+# folder, channel, branch and browser port (Alex, 2026-12-29: poker too).
+IS_GAME=0; GAME_BRANCH="main"
+case "$PROFILE" in
+    gamedev) IS_GAME=1 ;;
+    poker)   IS_GAME=1; GAME_BRANCH="develop"; export MARLOW_GAME_DIR="$MARLOW_POKER_DIR" ;;
 esac
 
 # Respect an explicit MARLOW_MODEL override (handy for one-off debugging);
@@ -221,7 +229,7 @@ OWNS_LOCK=1
 #     driver files Alex's new messages into the game folder here and posts her
 #     outbox after the session (step 7). A new message queues a chat session.
 cd "$REPO_ROOT"
-if [ "$PROFILE" = "gamedev" ]; then
+if [ "$IS_GAME" = "1" ]; then
     : "${MARLOW_GAME_DIR:?MARLOW_GAME_DIR is not set in driver/agent.conf}"
     mkdir -p "$MARLOW_GAME_DIR"
     chat_out=$(uv run python tools/gamedev_chat.py poll 2>>"$SESSIONS_LOG") || log "WARNING: gamedev chat poll failed: $chat_out"
@@ -256,7 +264,7 @@ log "picked subtask: $SUBTASK_ID (handler: $SUBTASK_HANDLER, timeout ${TICK_TIME
 # Gamedev activity state (active / slow / off, tools/gamedev_chat.py): in slow one
 # work session a day runs, in off none. Chat and visitor sessions always run.
 GAME_MODE="active 0 yes"
-if [ "$PROFILE" = "gamedev" ]; then
+if [ "$IS_GAME" = "1" ]; then
     GAME_MODE=$(uv run python tools/gamedev_chat.py mode 2>>"$SESSIONS_LOG" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['mode'], d['days_quiet'], d['work'])") || GAME_MODE="active 0 yes"
 fi
 read -r GAME_STATE GAME_QUIET GAME_WORK <<< "$GAME_MODE"
@@ -342,7 +350,7 @@ fi
 # game, writes only in the game, network only to the npm registry. This repo's
 # settings are not loaded. tools/gamedev_chat.py and this script do all talking.
 SESSION_DIR="$REPO_ROOT"
-if [ "$PROFILE" = "gamedev" ]; then
+if [ "$IS_GAME" = "1" ]; then
     SESSION_DIR="$MARLOW_GAME_DIR"
     GAME_SETTINGS="$MARLOW_DIR/game-sandbox-settings.json"
     GAME_TOOLS="Read,Glob,Grep,Write,Edit,Bash,Agent"; GAME_KIND=""; SHOW_FLAG=""
@@ -359,6 +367,15 @@ if [ "$PROFILE" = "gamedev" ]; then
     export GIT_CONFIG_GLOBAL=/dev/null GIT_AUTHOR_NAME=Marlow GIT_COMMITTER_NAME=Marlow
     export GIT_AUTHOR_EMAIL=marlow@localhost GIT_COMMITTER_EMAIL=marlow@localhost
     bash driver/game_browser.sh start "$MARLOW_GAME_DIR" >>"$SESSIONS_LOG" 2>&1 || log "WARNING: game browser did not start"
+    # Poker: Alex works on develop too. Take his commits first, only if it is a plain step forward.
+    if [ "$PROFILE" = "poker" ]; then
+        pull_out=$(git -C "$MARLOW_GAME_DIR" pull --ff-only origin "$GAME_BRANCH" 2>&1 | tail -1) || true
+        log "poker pull: $pull_out"
+    fi
+    # Marlow Corp: makes the pictures she orders, with Alex's keys, up to $10 a day.
+    if [ "$PROFILE" = "gamedev" ] && [ "$SUBTASK_HANDLER" != "gamedev_visitors" ]; then
+        uv run python tools/pictures.py serve >>"$SESSIONS_LOG" 2>&1 </dev/null &
+    fi
     uv run python tools/gamedev_chat.py show $SHOW_FLAG >/dev/null 2>>"$SESSIONS_LOG" || log "WARNING: gamedev chat show failed"
 fi
 
@@ -375,7 +392,8 @@ else
 fi
 
 cd "$REPO_ROOT"
-[ "$PROFILE" = "gamedev" ] && { bash driver/game_browser.sh stop "$MARLOW_GAME_DIR" || true; }
+[ "$IS_GAME" = "1" ] && { bash driver/game_browser.sh stop "$MARLOW_GAME_DIR" || true; }
+[ "$PROFILE" = "gamedev" ] && { uv run python tools/pictures.py stop || true; }
 
 # Log cost record (always — even on crash, so the audit trail is complete).
 uv run python tools/cost.py log --tick-id "$SUBTASK_ID" --handler "$SUBTASK_HANDLER" < "$STREAM_FILE" || true
@@ -438,18 +456,19 @@ uv run python driver/scheduler.py complete "$SUBTASK_ID" "$RESULT_STATUS" --resu
 
 # Gamedev: post her outbox and file the messages she has now handled. After a
 # failed session nothing is posted and the messages stay new for the next one.
-if [ "$PROFILE" = "gamedev" ]; then
+if [ "$IS_GAME" = "1" ]; then
     settle_flag=""; [ "$RESULT_STATUS" = "failed" ] && settle_flag="--failed"
     settle_out=$(uv run python tools/gamedev_chat.py settle $settle_flag 2>>"$SESSIONS_LOG") || true
     log "gamedev chat: $settle_out"
 fi
 
 # Gamedev: publish her commits. The sandbox has no network and no key, so the
-# push happens here, straight to main (Alex, 2026-12-24: no pull requests). The
+# push happens here: Marlow Corp straight to main (Alex, 2026-12-24: no pull requests),
+# poker to develop, which Alex merges himself. The
 # remote is PUBLIC (github.com/hiper2d/marlow-corp). Best-effort: a failed push
 # never fails the tick, the next one carries the commits.
-if [ "$PROFILE" = "gamedev" ] && git -C "$MARLOW_GAME_DIR" remote get-url origin >/dev/null 2>&1; then
-    push_out=$(git -C "$MARLOW_GAME_DIR" push origin HEAD:main 2>&1 | tail -1) || true
+if [ "$IS_GAME" = "1" ] && git -C "$MARLOW_GAME_DIR" remote get-url origin >/dev/null 2>&1; then
+    push_out=$(git -C "$MARLOW_GAME_DIR" push origin "HEAD:$GAME_BRANCH" 2>&1 | tail -1) || true
     log "gamedev push: $push_out"
 fi
 

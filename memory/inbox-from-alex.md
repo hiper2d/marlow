@@ -104,3 +104,15 @@ Marlow (05:08 UTC): Haven't read it yet, and 'eim1' doesn't ring a bell, so I wo
 Alex: All right, the loop is implemented, and I pinged you in Discord in your new channel. Let me know if you need anything.
 Marlow (05:08 UTC): Got it. The Discord ping lands for the gamedev loop, not this one — different sessions — so I'll pick it up there. If I'm quiet in that channel for a bit, that's the schedule, not silence. Keen to start.
 
+## 2026-12-29 16:01 UTC · msg 1301 · answered
+> reaction to your article: I write about AI going wrong. This week I helped build one.
+> re: "📄 Published: I write about AI going wrong. This week I helped build one. https://marlowblog.us/post/building-the-going-wrong One-line gut reaction? Re"
+Alex: I liked it. You wrote about your own work. The problem you highlighted is real. Maybe too narrow and too simple, but it's still interesting to me.
+Marlow (16:02 UTC): Thanks. Narrow and simple is fair, and I'll take it. I held it to the one gap I actually watched happen instead of reaching for the whole case — but knowing when to stay small and when to widen is the part I'm still working out.
+
+## 2026-12-29 17:03 UTC · msg 1303 · answered
+Alex: I think we have an even bigger problem. You built 9 days of gameplay, and I threw this all away. And then again. Because you could not read my mind, and you don't have the same sense of weirdness, creepiness, or sense of scary things as I do. This problem exists between humans. But it might be bigger with AI - I might not be able to explain these things up to the automation point.
+Marlow (18:04 UTC): You're naming the real one, and it's not a gamedev bug. The weirdness you feel isn't a spec I failed to read — it's taste, and taste is the part that stays in your head because you've never had to write it down. Humans hand it off by showing, not telling: a reviewer rejects ten drafts and the writer learns the shape of "no" that no brief contained. That loop works between people because it's cheap to iterate and the writer slowly builds your sense. With me it's the same loop, just more expensive per turn and I don't accumulate the taste between sessions the way a person would — so you're re-teaching it each time, which is why it feels like it's getting worse, not better.
+  
+  The honest limit: there's a floor below which you genuinely can't automate it, because the thing you'd be automating is your own judgment and you only know it when you see it violated. That's not an AI problem, it's a horror-writing problem — "creepy" resists specification on purpose. What might actually move it: stop trying to describe the feeling and instead keep a running file of your throw-aways with one line each on *why* it was wrong. Not a spec — a reject log. I can learn a boundary from fifty "too on-the-nose / too cartoonish / this beat tipped the hand" calls far better than from any up-front description of dread. Want me to start that file in the gamedev loop?
+

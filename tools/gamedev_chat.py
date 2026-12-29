@@ -1,5 +1,7 @@
 """
-gamedev_chat - the #marlow-corp conversation, carried by the driver.
+gamedev_chat - the conversations about her two games, carried by the driver:
+#marlow-corp (MARLOW_PROFILE=gamedev, the default) and #poker (MARLOW_PROFILE=poker
+with MARLOW_GAME_DIR=~/projects/poker-marlow). Each has its own state, folder and queue.
 
 The gamedev session is sandboxed and has no Discord token. So driver/tick.sh does
 the talking, outside the session, and the session only reads and writes files in
@@ -46,9 +48,10 @@ os.environ.setdefault("MARLOW_PROFILE", "gamedev")   # run by hand, the schedule
 import requests  # noqa: E402
 from tools import discord  # noqa: E402
 
-CHANNEL = "marlow-corp"
+LOOP = "poker" if os.environ["MARLOW_PROFILE"] == "poker" else "gamedev"   # which of her two games
+CHANNEL = {"gamedev": "marlow-corp", "poker": "poker"}[LOOP]
 ALEX_ID = "215111151699099648"      # server owner; the only person who directs the game
-STATE = REPO_ROOT / "tasks" / "gamedev_chat_state.json"
+STATE = REPO_ROOT / "tasks" / f"{LOOP}_chat_state.json"
 MAX_ATTACHMENT = 60_000             # Discord turns a long paste into message.txt
 DISCORD_LIMIT = 1900
 POSTS_PER_SETTLE = 6                # per session; the rest goes out after the next one
@@ -245,7 +248,7 @@ def _queue_reply(handler: str = "gamedev_chat", priority: str = "high", timeout:
         return False
     now = _now()
     queue.append(QueueItem(
-        id=f"{handler}_{now:%Y%m%d_%H%M%S}", parent_task=handler, project="gamedev",
+        id=f"{handler}_{now:%Y%m%d_%H%M%S}", parent_task=handler, project=LOOP,
         handler=handler, context={"gamedev": True, "timeout_sec": timeout},
         status="pending", priority=priority, queued_at=iso(now)))
     save_queue(queue)
@@ -367,7 +370,7 @@ def _handoffs_out(game: Path) -> int:
         if p.is_symlink() or not p.is_file() or to not in ("writer", "research"):
             continue
         first, _, rest = p.read_text().strip().partition("\n")
-        res = handoff.add(to, first.lstrip("# ") or "from gamedev", rest.strip()[:handoff.MAX_CHARS] or "(empty)", "gamedev")
+        res = handoff.add(to, first.lstrip("# ") or f"from {LOOP}", rest.strip()[:handoff.MAX_CHARS] or "(empty)", LOOP)
         if res["ok"]:
             (box / "sent").mkdir(exist_ok=True)
             p.replace(box / "sent" / p.name)
@@ -378,12 +381,12 @@ def _handoffs_out(game: Path) -> int:
 def _handoffs_in(game: Path) -> int:
     """Notes other loops left for gamedev land in handoffs/in/."""
     from tools import handoff
-    notes = handoff.list_open("gamedev")
+    notes = handoff.list_open(LOOP)
     box = game / "handoffs" / "in"
     box.mkdir(parents=True, exist_ok=True)
     for note in notes:
         (box / f"{note['id']}.md").write_text(note["text"] + "\n")
-        handoff.done(note["id"], "gamedev")
+        handoff.done(note["id"], LOOP)
     return len(notes)
 
 
