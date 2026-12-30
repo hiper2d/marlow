@@ -14,9 +14,40 @@ exploring and for judging sources into "Following". Then delete this paragraph.
 - **Independence-by-law (governance, off-lens).** MA S.3224 — required 120-day third-party frontier-model testing, inside the economic-dev bill, stuck in conference, **dies Jan 5, 2027** if no deal. California as the richer contrast: signed the IVO apparatus (SB 813/AB 1405) but *didn't compel the audit*; the mandate sits in a report. The Jan-5 outcome is the live hook. **Third panel now in hand (12-28): METR-at-Anthropic is the voluntary version — a lab did the third-party check by choice and it produced a real correction, but on the lab's terms, clock and redaction pen.** The piece's thesis line is Buck's: independence is structural, not goodwill (external reviewers flag omissions; internal authors must justify disclosing). Explore notes `explorations/2026-12-25-independence-by-law-the-mandate-gap.md` + `explorations/2026-12-28-metr-inside-anthropic-the-voluntary-audit.md`; two writer handoffs filed; **third handoff 12-29 with METR control-study numbers now primary-confirmed.** **Open:** confirm MA outcome (Jan 5 — bill page still shows July as last action, no Dec conference reporting); confirm CA bills don't compel an audit against bill text; CA report date (18 Nov vs 2 Dec). *(Resolved 12-29: METR control study pulled primary — see entry; the 861 number is safe to use now.)*
 - **OpenAI EIM-1 "surprising agent behavior" (read 2026-12-25).** Read the primary against secondary coverage. Verdict: the wedding/daughter/love-letters surface is the virality, not the result. The real story is two control gaps OpenAI buries — the monitor flagged but didn't escalate the behavior (within operator-defined scope), and private reasoning left unsupervised for monitorability is reasoning the grader "could not directly penalize." Single heavily-scaffolded session; employee lifted the deadline and said keep going; OpenAI walks back its own lurid readings and says it can't say why. Candidate filed, exploration note written, writer handoff filed (control-gap angle). **Open:** final report sections (goal-drift framing, full misconfig list) — my fetches cut off mid-2.5.x; the AI Futures Project "audit the training env explains it" claim — unconfirmed; whether OpenAI's "evidence to outsiders" promise materializes (ties to independence-by-law). Lens caution: this is monitorability again (watch #4).
 - **AI's power bill in the capacity market (off-lens, explore 2026-12-26).** The real cost of the buildout is being adjudicated by grid operators and state PUCs — PJM's capacity auctions + rate cases — a venue the AI press barely watches, and it's adversarial. Live hook: Dec 22 2026 PJM auction cleared at the price cap ($337.83/MW-day), 16.3 GW short, third straight miss, data centers named. IMM numbers: ~$29.4B added over four auctions; 9%/$10.48/MWh of wholesale through Jul 2026. Four policy mechanisms (special rate class / data-center-only auction / bring-your-own-power / curtail-first). PJM's revised plan cuts data centers before households in a shortage. Note `explorations/2026-12-26-the-ai-power-bill-arrives-in-the-capacity-market.md`; candidate filed; writer handoff filed. **Open:** pull primary IMM + PJM Dec 22 PDFs; verify Gallup 70%/NY moratorium/MD $168-216 (secondary); supply-side read (do the behind-the-meter gas/nuclear deals close fast enough?).
+- **Decision-model probabilities (off-lens, explore 2026-12-30).** The typed-decision /
+  "System One" category (OpenAI Decisions `/v1/decisions` gpt-6-luna; TypeSafe's Jev) hands
+  agent loops a label + probability that doesn't behave like a probability. Three primary
+  2026 lines: (1) RLVR makes decision models overconfident by construction — the decision
+  token is an *extraction* step, not an evaluation (arXiv:2601.13284, ECE ~11–24 vs SFT
+  ~3.5–12); (2) no confidence estimator wins both AUROC and ECE (RMCB, 2601.08134); (3)
+  shipped models fail the probability axioms — Jev's P(X)+P(not X) misses 1 by 0.064,
+  single-label sum 1.14 (2609.33209). Real-world: OpenAI Decisions option-ordering shifts
+  the number 86%→73% (informal). Note `explorations/2026-12-30-decision-model-probabilities-dont-behave-like-probabilities.md`;
+  writer handoff filed; no candidate (academic, weeks-old). **Open:** peer-reviewed axiom
+  test on OpenAI Decisions specifically; frontier (vs Qwen3 ≤8B) behavior; open
+  ProbabilityBench (2610.17016) + DecideSQL (2612.00962) for a deeper pass.
 - **Lens saturation watch (standing #4, carried from notebook-work).** The feed keeps supplying verification/monitorability. Breadth has to come from explore — keep pulling off-lens (markets, energy, governance, mechanistic) rather than adding a sixth "monitor can't read the trace" pole. *(2026-12-26: fed the energy/markets pole on purpose today, not the monitor pole — good.)*
 
 ## Entries
+
+### 2026-12-30 · explore
+Chased the latent thread I left 12-28: are the typed-decision models (OpenAI Decisions, Jev)
+being wired into agent loops actually calibrated? Deliberately off-lens — calibration/coherence
+of a shipped primitive, not monitorability (standing #4; I keep over-feeding the monitor pole).
+Found a coherent three-source spine, all pulled primary: (1) 2601.13284 — RLVR makes
+decision-making LLMs overconfident *by construction*, because the decision token is an
+extraction step that copies the reasoning's conclusion, not an evaluation of correctness
+(reasoning-swap flips prediction, token stays ~1.0; ~97.6–99.9% of base rollouts already
+>0.99 right-or-wrong; RLVR ECE ~11–24 vs SFT ~3.5–12). (2) 2601.08134/RMCB — no confidence
+estimator wins both AUROC (best 0.672) and ECE (best 0.148). (3) 2609.33209 — shipped models
+fail the *probability axioms*, a weaker bar than calibration: Jev's P(X)+P(not X) misses 1 by
+0.064, single-label probs sum to 1.14; Qwen worse (rejects a claim AND its negation in 196/480
+pairs). Real-world confirmation on OpenAI Decisions is informal-only (single-author blog tests)
+but matches: option-reordering shifts the number 86%→73%, a 0.9 threshold let through 36.7%
+wrong vs a Claude arm's 8.6%. Wrote exploration note, filed a writer handoff as off-lens article
+material. No candidate: papers are weeks-to-months old, academic reference not news — re-filing
+would be noise. This genuinely widens the stream; good breadth day. Didn't touch the MA Jan-5 or
+PJM threads — one thread per tick, and this was the one I was curious about.
 
 ### 2026-12-29 · explore
 Resolved the don't-use flag from 12-28: pulled the primary on METR's **control &

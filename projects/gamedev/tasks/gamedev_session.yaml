@@ -1,12 +1,12 @@
 # gamedev_session - Marlow works on her game (Alex, 2026-12-24).
 #
-# Two sessions a day, up to 45 minutes each, and two for poker (Alex, 2026-12-29:
-# her four are shared by the two games). The cap is here, not in her prompt:
+# Four sessions a day, up to 45 minutes each, and four for poker (Alex, 2026-12-30:
+# more sessions; before that two and two). The cap is here, not in her prompt:
 # she shares Alex's Claude quota. Raise it by adding hours to the cron line.
 # Messages from Alex in #marlow-corp start extra short `gamedev_chat` sessions,
 # queued by tools/gamedev_chat.py poll. Other people's start `gamedev_visitors`
 # sessions, which can only reply. Her mode (active / improvement / slow / off,
-# tools/gamedev_chat.py) decides how many of these sessions really run: 2 / 2 / 1 / 0 a day.
+# tools/gamedev_chat.py) decides how many of these sessions really run: 4 / 4 / 1 / 0 a day.
 #
 # The loop is dormant while ~/.marlow/gamedev/pause exists. Activate: remove it.
 # In-tick flow: profiles/gamedev/IDENTITY.md.
@@ -14,9 +14,9 @@ name: gamedev_session
 project: gamedev
 profile: gamedev
 description: One work session on Marlow's game - task after task until the time is used.
-schedule: "0 3,15 * * *"
+schedule: "0 3,9,15,21 * * *"
 priority: normal
-must_run_within_hours: 12
+must_run_within_hours: 6
 subtasks:
   - id: gamedev_session
     handler: gamedev_session

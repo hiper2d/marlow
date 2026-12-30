@@ -186,6 +186,7 @@ For dynamic work (e.g. "process every pending food entry"), use `decompose_handl
 | writer | blog | `process_editorial_feedback` | `process_editorial_feedback` | every 6h |
 | research | blog | `crosspost` | `crosspost` | hourly |
 | gamedev | gamedev | `gamedev_session` | `gamedev_session` | 03, 09, 15, 21:00 |
+| poker | poker | `poker_session` | `gamedev_session` | 00, 06, 12, 18:00 |
 | writer | _framework | `grade_memory` | `grade_memory` | daily 23:30 |
 | writer | _framework | `self_reflect` | `self_reflect` | every 2 days, 13:00 |
 | ops | research | `monitor_models` | `monitor_models` | every 2h at :15 |

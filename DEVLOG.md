@@ -616,3 +616,11 @@ No pushback filed — the feedback was fair; the point was only that "no evidenc
 - First real order: does she look at a result before she orders again, and how much of the $10 does she use?
 - The Werewolf code in `~/projects/poker-marlow/reference/` is a copy from today and gets old.
 - Poker shares its database with Werewolf. She has no access, but her code will have it after a merge: read what it writes before merging.
+
+## 2026-12-30 - More game sessions: four and four
+
+*What landed*
+- Alex wants more sessions. Marlow Corp and poker go from two to four 45-minute sessions a day each: Marlow Corp 03, 09, 15, 21 UTC, poker 00, 06, 12, 18 UTC. The numbers four and four are Simona's choice, his words were "increase the amount".
+
+*Things to watch*
+- Up to six hours of Opus a day on Alex's quota. Watch `session_limits.log` in `~/.marlow/gamedev` and `~/.marlow/poker`.

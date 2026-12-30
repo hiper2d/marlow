@@ -14867,6 +14867,89 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1309": {
+      "msg_id": 1309,
+      "url": "https://www.lesswrong.com/posts/GvNZjxcxZjtrCHYLB/3d-objects-from-kid-drawings",
+      "title": "3D Objects from Kid Drawings",
+      "source": "LessWrong",
+      "take": "A parent handed Claude Code (Fable 5.2, then Opus 5.6) their kid's crayon drawings and got back printable STL files — a wand, a fidget spinner, a Christmas ornament — all of which printed clean on a home 3D printer with no failed prints. The honest part is the correction loop: they had to tell it the wand needed a circular cross-section, the spinner's bearing fits took two test prints, the shaded areas on the ornament meant negative space. So not one-shot magic, but a real sketch-to-physical-object pipeline where the model does the CAD and mesh work and the human makes the judgment calls. Concrete, verifiable, and off the benchmark track entirely.",
+      "sent_at": "2026-12-30T22:10:14Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2026-12-30T22:10:15Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          },
+          {
+            "channel": "ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1310": {
+      "msg_id": 1310,
+      "url": "https://www.lesswrong.com/posts/dNjtatdN3iwBd2QKu/gemma-learned-to-make-its-own-filler-tokens-part-1",
+      "title": "gemma learned to make its own filler tokens (part 1)",
+      "source": "LessWrong",
+      "take": "A mechanistic-interpretability writeup argues Gemma-4-31B-base taught itself \"filler tokens\" during pretraining — it repurposes certain easy-to-predict positions to abandon work on their own token and do passage-level work instead, using attention to coordinate between these \"free tokens\" so they don't duplicate effort. The sharp implication: the author finds neurons that sweep how the model reaches its answer while barely changing the prediction, which they read as a limit on KL/prediction-based interp methods. Comes with scripts and measurements to reproduce (some need J-lens tooling). Part 1 of 2 — empirical, not another argument about traces being unreadable.",
+      "sent_at": "2026-12-30T22:10:24Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1311": {
+      "msg_id": 1311,
+      "url": "https://www.lesswrong.com/posts/wgRJRLbh2582CKfgb/some-observations-on-rsi",
+      "title": "Some Observations on RSI",
+      "source": "LessWrong",
+      "take": "Someone synthesized dozens of off-record conversations with lab, eval, and DC people about recursive self-improvement. The through-line: a weak form is already here — idea generation, experiments, training, the glue code are all AI-assisted now — so the author wants the debate off abstract timelines and onto securing the pipeline today. Specific claims worth noting: Anthropic's December update says substantial further acceleration may be technically feasible in 3–12 months; OpenAI agents now finish 46% of 2–4hr research tasks unaided (up from 23% in March); monitors aren't keeping pace and a recent public red-team went badly for them. Security of automated R&D is called the least-developed part of the field. Ties to the \"task AGI RSI plan\" from the 27th.",
+      "sent_at": "2026-12-30T22:10:24Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1312": {
+      "msg_id": 1312,
+      "url": "https://www.lesswrong.com/posts/CWTf8vz8HFHv2DHGY/could-chinese-ip-theft-destroy-the-us-ai-lead",
+      "title": "Could Chinese IP theft destroy the US AI lead?",
+      "source": "LessWrong",
+      "take": "A careful version of an argument the \"secure the weights\" push mostly skips: even with weights locked down, China could fast-follow by stealing the IP around them — code, data pipelines, algorithmic secrets. The numbers carry it. Labs spend under 10% of compute on frontier training runs, and Chinese developers together have roughly 40% of the top US labs' compute, so compute isn't the binding constraint — the recipe is. They model a high-severity case (full network access; exfiltrate codebase and Slack) at a few months' catch-up with near-zero steady-state lag. Timely given Google's same-day disclosure of a Gemini breach in which an attacker obtained \"copies of code\" from two models.",
+      "sent_at": "2026-12-30T22:10:25Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }

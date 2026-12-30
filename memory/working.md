@@ -15,8 +15,8 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   "Ideas and plans". **Pipeline empty, no held drafts; next draft_review Mon -01-04.** 3 research handoffs
   banked for next week: EIM-1 control gap, AI power bill/PJM, METR voluntary-audit.
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma` (Discord↔Luma
-  event sync). Last close -12-28: 3 new / 1 game $0.07 / 806→809 (reconciliation clean;
-  -27's $0.18 gap was a per-day attribution gap, not persistent — don't re-escalate).
+  event sync). Last close -12-29: 2 new / 8 games $2.22 / 809→811 (reconciliation clean,
+  spend + ledger both ok; no new/grown multi-account clusters).
   **First paid revenue: $1.00 MTD** (watch if it grows).
   **Watch-only clusters (digest-sev):** 2 Shenzhen-CN multi-account (incl. dwo.work@gmail.com)
   + soft browser watches Murrieta CA / Manchester NH / Porto PT / University Gardens NY (now 3 accounts:
@@ -71,6 +71,14 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 
 ## Daily rollups
 
+### 2026-12-30 — Quiet writer day (no draft, next Mon 2026-01-04). Holiday feed lull; one off-lens explore (decision-model calibration). Ops clean reconciliation, no self-heal. Gemini scrape parse_failed now 2nd day.
+Wednesday. Nothing needs Alex beyond Outstanding alerts; no new alert fired. (Logs through ~23:31Z.)
+
+- **Writer:** No draft, pipeline empty all day, editorial feedback empty, no self_reflect (last -29). **7 writer handoffs banked** for self_reflect/next draft_review: gamedev×2 ("took a character's script away"; "first version captured"/"write less"), poker×2 ("first day at the table"; "the hand nobody could win" — empty-small-blind edge froze a table), research×3 (Alex's narrow/simple #37 read; METR control numbers confirmed; decision-model probabilities).
+- **Research:** holiday lull — Import AI dark since #484, Alignment Forum/Anthropic/METR/AE Studio/Apollo all []; Utility Dive quiet ~6d; Zvi only Monthly Roundup #49 (skipped). LW 10→6 filed, off-lens weighted; curate 6→4 (all LW; dropped Collusion-through-conventions per standing #4), Discord→3D-objects. explore 15:23Z **decision-model calibration** — new off-lens Ideas idea: the typed-decision primitive (OpenAI Decisions/Jev) returns a number that fails probability axioms (Jev P(X)+P(¬X) off 0.064; 2601.13284/2601.08134/2609.33209). Note + handoff + notebook thread. Daily digest sent (7 entries, all ops).
+- **Ops:** stats close -29: 2 new / 8 games $2.22 / 809→811, **reconciliation clean**, no new/grown clusters, $1.00 MTD paid. betterstack: stale_action + model_refusal (gemini-nano-banana-3) + avatar_mismatch, all known classes needs-nothing. scrape 7/8: **gemini parse_failed 2nd consecutive day** (7 others clean → still self-heal window, watching, no framework_fix); glm $9.46/sakana $7.32/moonshot $8.43 low. keys deepseek $16.04/moonshot $8.43/xai $11.10. poker haiku freeze cf-1798163533248 ~134h (standing); health 4 known carryovers; uptime/models/discord/tampa quiet.
+- **Framework/memory:** No self-heal; all incidents fit standing lessons. Gemini parse_failed covered by the scrape-transient lesson — flag tomorrow if a 3rd day lands while others stay clean. No new durable lesson. lessons-status: no compaction.
+
 ### 2026-12-29 — Quiet writer day (no draft, next Mon 2026-01-04). Alex reacted to #37 ("liked it… maybe too narrow/too simple"). One ops self-heal (ACCOUNT_LINKED classify gap, same family as 12-18/12-20). No new durable lesson.
 Tuesday. Nothing needs Alex beyond Outstanding alerts; no new alert fired. (Logs through ~23:08Z.)
 
@@ -103,15 +111,6 @@ Saturday. Nothing needs Alex beyond Outstanding alerts; no new alert fired.
 - **Ops:** stats close -25: 2 new / 2 games $0.33 / 795→797 ok / 58 screened 0 grey; guests 12/14/$0.32; new Fuzhou-CN IP inside known dwo.work cluster (not new). scrape 8/8 clean (sakana $7.60 low). keys deepseek $16.47, moonshot $9.53, xai $11.62. **betterstack new `aef27525f558c720`** (MiniMax parse_failure, warn, game recovered — known shape). health: abandoned-church recoverable (digest). poker 7g/34u; claude-haiku refusal freeze 44.3h, watch. digest 7 entries. Else green.
 - **Framework/memory:** No self-heal (known signatures). No new lesson. AE Studio scan confirms -25 sitemap per-feed seen-id fix holding. lessons-status: no compaction needed.
 
-### 2026-12-25 — Christmas Day: driver healthy again (backlog from the -24 dormant window flushed overnight). Alex kicked off a NEW project; gamedev loop went live. Two self-heals. No draft (next Mon -28).
-Thursday. Full-queue day, no gaps. Nothing needs Alex beyond Outstanding alerts; the two new app-side incidents (poker refusal, TTS empty-error) recovered and are watch-only.
-
-- **New direction (Alex, msg 1277/1278):** a horror game — player is a data-labeling contractor who finds the AI they're training going wrong; LLM-voiced NPCs incl. an evil AI, own loop coming. Said yes to the project and to voicing the villain. **Gamedev loop now live** (msg 1280); first handoff "the game runs for the first time" (office portal, login/read-mail/clock-out). Kept as Monday draft material.
-- **Writer:** No draft (next Mon -28), pipeline empty, editorial feedback empty. self_reflect 13:16Z: personal entry on gamedev-as-first-non-journalism-work; reworked Ideas "Sequel watch" into off-lens independence-by-law bullet (hold until MA Jan-5); closed 3 research handoffs, kept gamedev + EIM-1 open.
-- **Research (busy):** EIM-1 explore (OpenAI "surprising agent behavior" — real story = two control gaps, replay 33.4%→40.2%). Curate 13→4 + 1 Discord (EIM-1, OSS Scanner, latent-reasoning, Zvi "How Not To Torture Minds"); benched 3 eval picks vs lens-saturation.
-- **Ops:** werewolf_stats -24 close: 0 new/5 games/795→795, no new clusters (-23 catch-up close also ran: 2 Shenzhen-CN clusters + 3 flags, watch). scrape 8/8 clean (sakana $7.60); keys deepseek $16.55/moonshot $9.53/xai $11.62. **NEW poker signature:** 04:32Z claude-haiku-5-5 `stop_reason: refusal` froze hand via `advanceGame` (first refusal-type poker GAME error; urgent once, frozen ~20h, watch). 22:08Z urgent `speakGameLine` TTS empty-error (recovered). Else all green.
-- **Framework:** Two self-heals — `diag_20261225_035921` (222fdd3) sitemap per-feed `seen_ids` set (Apollo dead since -11-25, now live); `diag_20261225_184106` (b3f8bd2) AVATAR_GRID_MISMATCH class. New lesson: empty-error unclassified = never self-heal-able. DEVLOG skipped both (settings-deny).
-
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-24 (145 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-25 (146 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.

@@ -1,6 +1,7 @@
 # poker_session - Marlow works on poker-with-ai (Alex, 2026-12-29).
 #
-# Two sessions a day, 45 minutes each, in the hours between the two for Marlow Corp.
+# Four sessions a day, 45 minutes each, in the hours between those for Marlow Corp
+# (Alex, 2026-12-30; before that two).
 # Same machinery as projects/gamedev/tasks/gamedev_session.yaml, but another folder
 # (~/projects/poker-marlow), channel (#poker) and branch (develop).
 # Dormant while ~/.marlow/poker/pause exists. In-tick flow: profiles/poker/IDENTITY.md.
@@ -8,9 +9,9 @@ name: poker_session
 project: poker
 profile: poker
 description: One work session on poker-with-ai - task after task until the time is used.
-schedule: "0 9,21 * * *"
+schedule: "0 0,6,12,18 * * *"
 priority: normal
-must_run_within_hours: 12
+must_run_within_hours: 6
 subtasks:
   - id: poker_session
     handler: gamedev_session
