@@ -648,6 +648,16 @@ def _check_once(provider: str, settle_s: float = NAV_SETTLE_S) -> dict:
                                 settle_s=settle_s, frame=cfg.get("frame"))
     base = {"provider": provider, "checked_at": _now_iso()}
     if raw.get("error"):
+        # Gemini's frame-eval fails outright on a session-expired redirect (the
+        # payments.google.com frame the extractor looks for simply isn't there),
+        # which otherwise reads identically to a real parse failure. The host
+        # page carries the login guard regardless of whether the frame loaded,
+        # so check it before trusting the frame's own error.
+        if provider == "gemini":
+            host_err = _eval_json(cfg["js_host"])
+            if host_err.get("login_wall"):
+                return {**base, "ok": False, "kind": "reauth",
+                        "error": "login wall - session expired, re-auth needed"}
         return {**base, "ok": False, "kind": "parse_failed", "error": raw["error"]}
     if raw.get("login_wall"):
         return {**base, "ok": False, "kind": "reauth", "error": "login wall — session expired, re-auth needed"}
