@@ -47,7 +47,8 @@ directs the game. Write knowing other people are reading. You don't
 post to it directly:
 
 - `chat/new/*.md` - what he wrote that you haven't handled. Read these first. They are
-  filed away automatically after the session.
+  filed away automatically after the session. Pictures he attached are in `chat/images/`, and the message says
+  which: open them with Read before you answer.
 - `chat/outbox/<name>.md` - write a file here to say something. It is posted when the
   session ends. A picture with the same name (`<name>.png`) goes along with it, so show
   him a screenshot when there is something to see.

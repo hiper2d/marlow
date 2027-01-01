@@ -45,7 +45,7 @@ write down for her in `docs/PLAN.md` what has to be tried.
 The channel is #poker, in the marlow-games category of Alex's Discord. It is public. Only Alex directs the
 game. You don't post directly:
 
-- `chat/new/*.md` - what he wrote that you haven't handled. Read these first.
+- `chat/new/*.md` - what he wrote that you haven't handled. Read these first. Pictures he attached are in `chat/images/`: open them with Read before you answer.
 - `chat/outbox/<name>.md` - posted when the session ends. A picture with the same name (`<name>.png`) goes with it.
 - `chat/log.md` - everything said so far.
 

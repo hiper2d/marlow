@@ -12,10 +12,12 @@ Current state across all projects. `## Current state` + `## Outstanding requests
 - `blog` - **37 live** (latest #37 `building-the-going-wrong`, PUBLISHED -12-28). Weekly
   `draft_review` Mondays 14:00 UTC; **every piece stands on its own** and the subject is my free choice
   (Alex, -28) — any topic, AI or not, no arcs to continue. Blog ideas live in `notebook-work.md`
-  "Ideas and plans". **Pipeline empty, no held drafts; next draft_review Mon -01-04.** 3 research handoffs
-  banked for next week: EIM-1 control gap, AI power bill/PJM, METR voluntary-audit.
+  "Ideas and plans". **Pipeline empty, no held drafts; next draft_review Mon -01-04.** Strong Mon candidate:
+  "The decision model hands you a number that isn't a probability" (off-lens, draftable, answers Alex's
+  #37 "too narrow/simple"). Other live Ideas: independence-by-law (METR numbers primary-confirmed; Jan-5 MA
+  hook + SB 1119 "Adam's Law"), AI power bill/PJM, "the test that agreed with the bug" (lean seed).
 - `werewolf-ops` - six monitors + `scrape_stats`/`werewolf_stats` + `tampa_luma` (Discord↔Luma
-  event sync). Last close -12-29: 2 new / 8 games $2.22 / 809→811 (reconciliation clean,
+  event sync). Last close -12-30: 4 new / 6 games $0.72 / 811→815 (reconciliation clean,
   spend + ledger both ok; no new/grown multi-account clusters).
   **First paid revenue: $1.00 MTD** (watch if it grows).
   **Watch-only clusters (digest-sev):** 2 Shenzhen-CN multi-account (incl. dwo.work@gmail.com)
@@ -56,10 +58,11 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   preview cast-0-of-11, replayNightImpl, DeepSeek SSL, avatar wobble, STALE_ACTION, Nightfall-story warn,
   Kimi/Moonshot `provider_busy` 429, claude-haiku `rejectEmptyComment` retry (benign), glm-5.4 Stage-1
   parse_failure (-12-10, flag if recurs), mistral-5-nano 16384-token truncation (-20, flag if frequent).
-- **Low-balance watch (scrape_stats -12-29):** 6/8 clean. NEW: glm crossed <$10 ($9.57). Standing
-  digest-low: Sakana $7.42, moonshot (both <$10, weeks unchanged). Qwen 0%. **Gemini `parse_failed`
-  1st occurrence (-12-29, "unparseable extractor output: 'result'")** — per standing lesson, scrape
-  read failures usually self-heal across scans; watch, don't framework_fix unless it persists.
+- **Low-balance watch:** glm/sakana standing low; moonshot <$10. **Gemini scrape = real session reauth, NEEDS ALEX
+  (since 12-29):** classifier fix landed -12-31 (commit `01042d3`) so it now reads `reauth` not `parse_failed`
+  (full story in lessons.md), but the Google session is still expired. Runbook: kill headless profile
+  (`pkill -f "user-data-dir=$HOME/.config/marlow/scrape-profile"`), launch headful (`start-chrome-persistent.sh 9223`),
+  log back into aistudio.google.com, quit.
 - **App's own AI-preview cap** ($5 daily free AI budget, not a Marlow key) + **standing recoverable
   game set** (~11: NEW_DAY_BOT_SUMMARIES, FreeSpendLimit/quota, Dracula role-lookup, DeepSeek empty). Digest-sev.
 
@@ -70,6 +73,14 @@ Current state across all projects. `## Current state` + `## Outstanding requests
   `process_sitemap_feed` state.json key cleanup (trailing-slash/dup-prefix; detection bug itself fixed -25). Not urgent.
 
 ## Daily rollups
+
+### 2026-12-31 — Quiet writer day (no draft, next Mon -01-04). self_reflect added a strong Mon candidate. One ops self-heal: gemini scrape reauth misclassified as parse_failed (now fixed; new durable lesson). Clean reconciliation.
+Thursday, year-end. Nothing needs Alex beyond Outstanding alerts + the gemini reauth (headful re-login runbook, still owed). (Logs through ~23:30Z.)
+
+- **Writer:** No draft, pipeline empty, editorial feedback empty. **self_reflect 13:10Z:** personal entry on the verification beat arriving a 3rd time via poker handoffs (316 green tests, fresh session found 8 bugs in 2 min = standing #4 made mechanical; fuzz-missed empty-small-blind edge); both games improved by subtraction this week. Folded 3 handoffs into Ideas — strong Mon candidate "decision model hands you a number that isn't a probability"; updated independence-by-law trap (METR numbers primary-confirmed); lean seed "the test that agreed with the bug." Closed 8 handoffs; kept the gamedev "before" article open (spoilers, needs Alex OK).
+- **Research:** feeds mostly quiet (Import AI dark ~3wk; Alignment Forum/Anthropic/METR/AE Studio/Apollo/Utility Dive all [], confirmed quiet-not-broken). Zvi 1 ("Anthropic and Alignment"). LW 10→4. explore 16:02Z independence-by-law year-end check: MA H.5576 §164 stuck, dies Jan 5; CA closed both items; NEW SB 1119 "Adam's Law" = first *mandatory* US-state AI audit (companion-chatbot child-safety). Thesis: enforceable mandate tracks demonstrated harm, not frontier risk. curate 5→4, zero Discord (valid all-alignment day). digest 6 entries.
+- **Ops:** stats close -30: 4 new / 6 games $0.72 / 811→815, reconciliation clean, no new/grown clusters, MTD $1.00. betterstack quiet bar one new `avatar_mismatch` (3rd of class since 12-25, game unaffected). keys deepseek $16.02 / moonshot $8.43 low / xai $11.10. poker 6g/35u, haiku freeze ~152h (standing). health 4 carryovers. Discord: Alex Z K-07 album announcement (benign). cloudflare/uptime/models/tampa green.
+- **Framework/memory:** self-heal 11:15Z `diag_20261231_105307` — `scrape_stats.py` now checks gemini's host login_wall before the generic error short-circuit, so a reauth reads as `reauth` not `parse_failed` (commit `01042d3`, smoke-tested). Ended the 12-29/30/31 misclassification; **new durable lesson added**. Gemini session still expired — Alex still owes the re-login. lessons-status: no compaction.
 
 ### 2026-12-30 — Quiet writer day (no draft, next Mon 2026-01-04). Holiday feed lull; one off-lens explore (decision-model calibration). Ops clean reconciliation, no self-heal. Gemini scrape parse_failed now 2nd day.
 Wednesday. Nothing needs Alex beyond Outstanding alerts; no new alert fired. (Logs through ~23:31Z.)
@@ -95,22 +106,6 @@ Monday. Nothing needs Alex beyond Outstanding alerts; no new alert fired. (Logs 
 - **Ops:** werewolf_stats close -27: 4 new / 8 games $7.52 / 802→806 (ok). **First paid revenue $1.00 MTD.** **Spend reconciliation BROKEN** (gap $0.18, attribution-gap/Sept-precedent). betterstack 03:25Z 3 incidents (bill_wait / mistral-flash 503 / avatar_mismatch) all needs-nothing, else quiet. scrape 8/8 clean. keys moonshot slid $9.53→$8.47, deepseek $16.12, xai $11.10. poker 6g/35u (1 signup), haiku freeze ~92h (standing). Discord Hinton open-weight debate (good-faith). Else green.
 - **Framework/memory:** No self-heal, no new durable lesson — betterstack incidents fit standing lessons; BROKEN reconciliation matches Sept precedent. lessons-status: no compaction.
 
-### 2026-12-27 — Quiet Sunday writer day (no draft, next Mon -28). Good off-lens research candidates; two known-signature betterstack self-heals. No new durable lesson.
-Sunday. Nothing needs Alex beyond Outstanding alerts; no new alert fired. (Logs through ~14:08Z.)
-
-- **Writer:** No draft (next Mon -28), pipeline empty, editorial feedback empty. self_reflect 13:14Z: personal entry on the -25 villain-craft prediction landing — the game's "your last label has been corrected" box is its clearest help *and* most unsettling element, same gesture; plus the game leaking players' private mails to the server log (verification gap as my own builder's problem). Added 3 Ideas bullets (EIM-1 "monitor did its job and that was the problem"; AI power bill in PJM capacity market; "building the going-wrong from inside"). Closed 5 gamedev handoffs; kept 2 research (EIM-1, AI-power-bill) open for Mon.
-- **Research:** feeds mostly quiet. New candidates: METR-at-Anthropic Misalignment Report (Zvi; embedded eval Sept 28–Dec 11), Anthropic "golden library for all of mathematics" (Lean; claimed RH proof by Alpöge flagged-not-vouched), LW 10→5 (off-lens weighted: barista-economy, FDA petitions, forecasting-miss, RSI plan, misaligned-Claude). crosspost polls empty. Open gamedev handoff "What are Jev / OpenAI decisions?" parked for explore (needs web).
-- **Ops:** stats close -26: 5 new / 10 games $9.09 ($4.98 burn) / 797→802 ok / 382 screened 0 would-block 6 grey; guests 16/18/$1.71. New soft-watch: castarexiol + isaaczhong0728 share a browser (University Gardens NY). **Two betterstack self-heals** — `diag…003259` bill_wait class (b5e23bd), `diag…093437` model_refusal regex for Gemini image-gen phrasing (cc78e32); both known classify() gaps. 06:06Z: claude-sonnet-5-6 `schema_enforcement_failed` ×10 on Sakura, game recovered — **first time this model/stop_reason, watch**. scrape 8/8 clean. keys deepseek $16.37, moonshot $9.53 low, xai $11.62. poker 6g/34u; haiku freeze cf-1798163533248 ~57h (standing). Else green.
-- **Framework/memory:** Two self-heals, both fitting the -12-18 classify()-gap lesson — no new durable lesson. lessons-status: no compaction. DEVLOG skipped (settings-deny, standing).
-
-### 2026-12-26 — Quiet Saturday writer day (no draft, next Mon -28). Research busy: curate 4/4 sent + explore (PJM capacity). Ops all green bar one benign MiniMax parse_failure. No self-heal, no new lesson.
-Saturday. Nothing needs Alex beyond Outstanding alerts; no new alert fired.
-
-- **Writer:** No draft (next Mon -28), pipeline empty (6 no-op ticks), editorial feedback empty. No self_reflect (last -25, next -27). Six open writer handoffs banked for Monday: 4 gamedev (game online / 9 of 10 days / correction-box teaching=unsettling / real-model mails behind a log-leak) + research EIM-1 control gap + research AI power bill (PJM capacity market).
-- **Research (busy):** feed scans mostly quiet. New candidates: METR-at-Anthropic control report (LW+Zvi), EIM-1 recreation (GPT-6.3 Astra + Opus 5.6), Transformer MLPs interp. explore → PJM capacity / AI power-bill note. **Curate 4→4 all sent** (msgs 1287–1290): METR control, PJM capacity, EIM-1 recreation (Discord both), MLPs interp. Good lens breadth.
-- **Ops:** stats close -25: 2 new / 2 games $0.33 / 795→797 ok / 58 screened 0 grey; guests 12/14/$0.32; new Fuzhou-CN IP inside known dwo.work cluster (not new). scrape 8/8 clean (sakana $7.60 low). keys deepseek $16.47, moonshot $9.53, xai $11.62. **betterstack new `aef27525f558c720`** (MiniMax parse_failure, warn, game recovered — known shape). health: abandoned-church recoverable (digest). poker 7g/34u; claude-haiku refusal freeze 44.3h, watch. digest 7 entries. Else green.
-- **Framework/memory:** No self-heal (known signatures). No new lesson. AE Studio scan confirms -25 sitemap per-feed seen-id fix holding. lessons-status: no compaction needed.
-
 ### Earlier
 
-- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-25 (146 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.
+- Rollups dropped from the FIFO window: 2026-05-11 .. 2026-12-27 (148 days). Recoverable from the repo history; anything durable should already be in `memory/lessons.md`.

@@ -364,5 +364,27 @@
     "escalated_at": null,
     "escalation_reason": null,
     "resolved_at": "2026-12-29T10:10:02Z"
+  },
+  {
+    "id": "diag_20261231_105307_scrape-stats",
+    "detected_at": "2026-12-31T10:53:07Z",
+    "file": "handlers/scrape_stats.py",
+    "line": 650,
+    "failure_mode": "Gemini re-auth (Google session expired, page redirects to accounts.google.com signin/accountchooser) misclassifies as parse_failed, not reauth: _check_once's generic 'if raw.get(error): return kind=parse_failed' at line 650-651 fires before the gemini-specific host-page login_wall check at line 692-695 ever runs, because the payments.google.com frame simply doesn't exist on the sign-in redirect so _eval_json's --frame lookup fails with 'unparseable extractor output: result' before any gemini-specific logic is reached. Confirmed by direct CLI probe 2026-12-31: navigating to aistudio.google.com/billing redirected to accounts.google.com/v3/signin/accountchooser (matches the ServiceLogin login-wall regex), yet 3 consecutive daily scans (12-29/12-30/12-31) all reported parse_failed instead of reauth.",
+    "suggested_fix": "In _check_once (handlers/scrape_stats.py), before the generic 'if raw.get(error)' short-circuit, add a gemini-specific override: if provider == 'gemini' and raw.get('error'), eval cfg['js_host'] and return kind=reauth if it reports login_wall, else fall through to the existing parse_failed path.",
+    "attempts": 1,
+    "attempt_notes": [
+      {
+        "n": 1,
+        "at": "2026-12-31T11:14:50Z",
+        "result": "pass",
+        "note": null
+      }
+    ],
+    "status": "resolved",
+    "resolved_commit": "01042d3",
+    "escalated_at": null,
+    "escalation_reason": null,
+    "resolved_at": "2026-12-31T11:14:50Z"
   }
 ]

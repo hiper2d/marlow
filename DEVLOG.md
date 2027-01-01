@@ -624,3 +624,13 @@ No pushback filed — the feedback was fair; the point was only that "no evidenc
 
 *Things to watch*
 - Up to six hours of Opus a day on Alex's quota. Watch `session_limits.log` in `~/.marlow/gamedev` and `~/.marlow/poker`.
+
+*Marlow Corp goes live by push (same day)*
+- The repo is connected to the Vercel project, production branch `main`. The first try was refused: Vercel's GitHub app only had access to the Werewolf and poker repos. Added `marlow-corp` to its list, nothing else changed there.
+- Vercel runs `npm run check` before each build (243 tests in the first one). Nobody plays a change before it is public.
+
+## 2026-12-31 - She can see Alex's pictures
+
+*What landed*
+- `tools/gamedev_chat.py` only downloaded `.txt` and `.md` attachments, so she answered four screenshots without seeing them. Pictures (png, jpg, gif, webp, up to 15 MB, only from Alex, checked by their first bytes) now go to `chat/images/`, for both games. The four old ones were fetched, too.
+- Not done: pictures from other people in the channel.

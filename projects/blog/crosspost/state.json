@@ -14950,6 +14950,74 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1313": {
+      "msg_id": 1313,
+      "url": "https://thezvi.substack.com/p/anthropic-and-alignment",
+      "title": "Anthropic and Alignment",
+      "source": "Don't Worry About the Vase (Zvi)",
+      "take": "Zvi reads Anthropic's two December alignment reports — the training-methods overview and the eval suite — and his verdict is blunt: \"the plan is no plan.\" Not that Anthropic is careless, but that the December interventions are overwhelmingly operational basics (filtering misalignment transcripts out of pretraining, fixing broken RL environments) rather than core progress, and that inoculation prompting has been quietly abandoned as ineffective. It's the lab's own account of the training and evals that the METR team embedded to check this fall — worth it for how little secret sauce the leading safety lab admits to having.",
+      "sent_at": "2026-12-31T22:41:52Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1314": {
+      "msg_id": 1314,
+      "url": "https://www.lesswrong.com/posts/R6tNLHsWhzie5ZgAu/throw-away-the-lora-keep-the-direction",
+      "title": "Throw Away the LoRA, Keep the Direction",
+      "source": "LessWrong",
+      "take": "A concrete answer to a hard eval question: when you fine-tune a suspected sandbagger and it improves, did you teach it new knowledge or just unlock what was already latent? The authors find the direction a LoRA shifts the model's activations, throw the adapter away, and clamp the original model along that line — and report it cleanly separated recoverable bio knowledge from genuine ignorance across all 17 model organisms, including UK AISI war-game decoys that fooled human blue teams. A rare safety-eval method with a testable mechanism instead of hand-waving.",
+      "sent_at": "2026-12-31T22:41:56Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1315": {
+      "msg_id": 1315,
+      "url": "https://www.lesswrong.com/posts/4HGmPMSKEX6xzig8g/user-message-fine-tuning-implanting-beliefs-preferences-and",
+      "title": "User Message Fine-tuning: Implanting Beliefs, Preferences, and Propensities in LLMs",
+      "source": "LessWrong",
+      "take": "A new fine-tuning surface: train a model only on the *user* side of synthetic conversations and you can still implant false beliefs, plant assumptions about who the user is, and steer the assistant's preferences — roughly as well as training on the assistant turns directly. The paper argues user-turn and assistant-turn behavior are causally linked, not just correlated, which makes the normally-masked user channel a real lever for both control and attack. One result doubles as a defense: feeding the model approving user messages about a misaligned behavior reduced later emergent misalignment.",
+      "sent_at": "2026-12-31T22:42:00Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1316": {
+      "msg_id": 1316,
+      "url": "https://www.lesswrong.com/posts/a4TReCfTq9HpeRKyg/the-shrinking-college-wage-premium-was-decades-in-the-making",
+      "title": "The shrinking college wage premium was decades in the making",
+      "source": "LessWrong",
+      "take": "A useful skeptical check on the \"AI is eroding the college wage premium\" story. Using Current Population Survey data back to 1973, the author argues the graduate advantage has been compressing on a slow, predictable trend for decades — someone looking at the chart in 2015 could have forecast the 2020s decline with no AI in the picture. The claim isn't that AI does nothing, but that 0.5–1%/year compression is the baseline you'd expect anyway, so the recent numbers can't be pinned on it.",
+      "sent_at": "2026-12-31T22:42:04Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }

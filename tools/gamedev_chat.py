@@ -8,6 +8,7 @@ the talking, outside the session, and the session only reads and writes files in
 the game folder ($MARLOW_GAME_DIR/chat/):
 
     chat/new/<msg_id>.md      messages from Alex she hasn't handled yet
+    chat/images/<id>-<n>.png  pictures Alex attached
     chat/outbox/<name>.md     what she wants to say; <name>.png/.jpg is attached
     chat/state-request.md     her wish to change the mode, `improvement: reason`
     chat/log.md               the whole conversation, both sides
@@ -64,6 +65,8 @@ SLOW_AFTER_DAYS = 7                 # Alex quiet this long: slow
 SLOW_SESSION_EVERY_HOURS = 20       # slow = one work session a day
 IMAGE_EXT = (".png", ".jpg", ".jpeg")
 MAX_IMAGE = 8_000_000
+PICTURES_IN = {b"\x89PNG\r\n\x1a\n": ".png", b"\xff\xd8\xff": ".jpg", b"GIF8": ".gif", b"RIFF": ".webp"}   # first bytes of what Alex may attach
+MAX_PICTURE_IN = 15_000_000
 
 
 def _now() -> datetime:
@@ -96,15 +99,30 @@ def _log(d: Path, text: str) -> None:
         f.write(text.rstrip() + "\n\n")
 
 
-def _body(m: dict) -> str:
-    """Message text plus the contents of any small text attachment."""
+def _picture(d: Path, m: dict, n: int, a: dict) -> str | None:
+    """Save a picture that Alex attached. Named by us, typed by its first bytes. None if it isn't one."""
+    r = requests.get(a["url"], timeout=30)
+    r.raise_for_status()                # fail the poll: the cursor stays, retry next tick
+    ext = next((e for magic, e in PICTURES_IN.items() if r.content.startswith(magic)), None)
+    if ext is None:
+        return None
+    box = d / "images"
+    box.mkdir(exist_ok=True)
+    (box / f"{m['id']}-{n}{ext}").write_bytes(r.content)
+    return f"chat/images/{m['id']}-{n}{ext}"
+
+
+def _body(d: Path, m: dict) -> str:
+    """Message text plus small text attachments, and where the attached pictures were saved."""
     parts = [(m.get("content") or "").strip()]
-    for a in m.get("attachments") or []:
+    for n, a in enumerate(m.get("attachments") or [], 1):
         name, size = a.get("filename", "file"), a.get("size", 0)
         if name.lower().endswith((".txt", ".md")) and size <= MAX_ATTACHMENT:
             r = requests.get(a["url"], timeout=15)
             r.raise_for_status()        # fail the poll: the cursor stays, retry next tick
             parts.append(f"[attached {name}]\n{r.content.decode('utf-8', 'replace').strip()}")
+        elif (a.get("content_type") or "").startswith("image/") and size <= MAX_PICTURE_IN and (saved := _picture(d, m, n, a)):
+            parts.append(f"[attached picture, look at it with Read: {saved}]")
         else:
             parts.append(f"[attached {name}, {size} bytes: not downloaded]")
     return "\n\n".join(p for p in parts if p) or "(no text)"
@@ -123,7 +141,7 @@ def poll() -> dict:
                 ref = m.get("referenced_message") or {}
                 quote = f"> replying to: {discord.message_text(ref)[:300]}\n\n" if ref else ""
                 when = m.get("timestamp", "")[:16].replace("T", " ")
-                (d / "new" / f"{m['id']}.md").write_text(f"Alex, {when} UTC\n\n{quote}{_body(m)}\n")
+                (d / "new" / f"{m['id']}.md").write_text(f"Alex, {when} UTC\n\n{quote}{_body(d, m)}\n")
                 filed.append(m["id"])
                 st["last_alex_at"] = m.get("timestamp") or _now().isoformat()
             elif not (m.get("author") or {}).get("bot") and m.get("type", 0) in (0, 19):
