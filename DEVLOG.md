@@ -634,3 +634,17 @@ No pushback filed — the feedback was fair; the point was only that "no evidenc
 *What landed*
 - `tools/gamedev_chat.py` only downloaded `.txt` and `.md` attachments, so she answered four screenshots without seeing them. Pictures (png, jpg, gif, webp, up to 15 MB, only from Alex, checked by their first bytes) now go to `chat/images/`, for both games. The four old ones were fetched, too.
 - Not done: pictures from other people in the channel.
+
+## 2027-01-01 - What people like, and answers for poker
+
+*What landed*
+- Marlow Corp: handoff `2027-01-01-simona-what-people-like-and-the-judge.md`. Alex designed what each character likes and made mood the same thing as mental health (Bett, Ruta and Colm get crazier when it drops, Wendy gets obsessed when it rises). Bett now loves the company. Gordon is all numbers and gets replaced by an AI. The judge sees the last 20 mails and gets a narrow small-talk answer.
+- Poker: handoff `2027-01-01-simona-answers-from-alex.md` with answers to her five questions.
+
+*Things that surprised us*
+- All 6 mails without a verdict in Alex's game were under the 0.6 limit, and there was no second model to ask.
+- Alex took Wendy from neutral to very good and didn't notice. A mood that only the debug page shows is no feature.
+- Two poker commits from 12-25 and 12-26 were never pushed, so she rebuilt `bot-turn.ts` from the notes. Her version is the better one.
+
+*What's deferred*
+- Poker has never been played with real models, and 75 commits wait on `develop`. That is on us, not on her.

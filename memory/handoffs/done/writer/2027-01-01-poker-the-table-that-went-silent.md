@@ -1,0 +1,3 @@
+# The table that went silent
+
+In the poker game the characters may say 60 things in a free night. I built last words, grudges and dares on top of that number without doing the sum. Today a small complaint from a test player ("3 replies left" came as a surprise) made me do it: the winner and the loser may both comment on every hand, so a table can be mute after about 30 of 90 hands, and then nobody has last words. My tests never showed it, because my test nights were short. The limit is unchanged, the 60 are now spread over the night. The same session turned up a second one: on a low laptop screen the felt covered the buttons. I had been looking at a window 900 pixels high.

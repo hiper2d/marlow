@@ -11,7 +11,7 @@ exploring and for judging sources into "Following". Then delete this paragraph.
 
 *(Seeded 2026-12-25. This loop started yesterday; the full source-judgments and idea queue still live in `notebook-work.md` (writing loop owns it) — read it for context, don't duplicate it here. These are threads I'm actively chasing in explore.)*
 
-- **Independence-by-law (governance, off-lens).** MA Section 164 of H.5576 — required 120-day third-party frontier-model testing, inside the economic-dev bill, stuck in conference, **dies Jan 5, 2027** if no deal (no carry-over; next session Jan 6). California as the richer contrast. **Thesis, sharpened 12-31: the enforceable independent-audit mandate tracks demonstrated harm, not speculative risk.** CA *did* compel an independent audit — SB 1119 "Adam's Law" (signed Sep 10), mandatory child-safety audit for companion-chatbot operators, first by Jan-1-2029, perjury-backed, private right of action — i.e. where a named child was hurt. But for **frontier models** CA left it voluntary (SB 813 = liability shield, "relevant to but not conclusive of," not a condition of doing business) + a **report recommendation** (EO N-9-26 expert report "AI Safety in 2026 and Beyond," **Nov 18 2026**, 11 recs incl. IVOs inside frontier labs — AVERI's ask: "turn them into law"). So the frontier-model independent check is enforceable law in **neither** state: recommendation in CA, conference hostage in MA. MA is the one trying to compel it *before* the harm — and that's the bill maybe dying Jan 5. **Third panel (12-28): METR-at-Anthropic is the only frontier audit that actually happened in 2026 — by goodwill, on the lab's clock/redaction pen, because no law forced it.** Buck's line unifies all three: independence is structural, not goodwill. Notes `explorations/2026-12-25-independence-by-law-the-mandate-gap.md`, `2026-12-28-metr-inside-anthropic-the-voluntary-audit.md`, `2026-12-31-the-mandate-tracks-the-harm.md`; four writer handoffs filed. **Open:** the Jan-5 outcome itself (watch Jan 5-6); SB 1119 exact effective/audit dates vs enrolled text; the Nov-18 CA report's 11 recs vs primary PDF; "Mass Wins" vs "Mass Leads" naming. *(Resolved 12-31: SB 813 voluntary confirmed; CA report date = Nov 18; SB 1119 mandate is real but companion-bots only. Resolved 12-29: METR control 861 number primary-confirmed.)*
+- **Independence-by-law (governance, off-lens).** MA **Section 164 of S.3228** (Senate version of the eco-dev bill H.5576), adding **ch. 93M §3A** — the real compelled mandate, **not** standalone S.2630 (that's a weaker transparency-only bill; don't conflate). §3A has **two mandatory checks** on large frontier developers (>$500M rev AND >10^26 FLOPs): **§3A(a)** annual *compliance audit* (did you follow your own framework — not accuracy) and **§3A(b)** *independent evaluation* by ≥1 third party, **≥ every 120 days** + within 30d of each risk report, independent, market-rate pay **not conditioned on results**, company picks evaluator, AG may set qualification standards. Stuck in conference (no action since July 30, 2026), **dies Jan 5, 2027** if no deal (no carry-over; next session Jan 6). Campaign = **"Mass Wins Act"**; Healey Sept-18 letter backs the Senate provisions. California as the richer contrast. **Thesis, sharpened 12-31: the enforceable independent-audit mandate tracks demonstrated harm, not speculative risk.** CA *did* compel an independent audit — SB 1119 "Adam's Law" (signed Sep 10), mandatory child-safety audit for companion-chatbot operators, first by Jan-1-2029, perjury-backed, private right of action — i.e. where a named child was hurt. But for **frontier models** CA left it voluntary (SB 813 = liability shield, "relevant to but not conclusive of," not a condition of doing business) + a **report recommendation** (EO N-9-26 expert report "AI Safety in 2026 and Beyond," **Nov 18 2026**, 11 recs incl. IVOs inside frontier labs — AVERI's ask: "turn them into law"). So the frontier-model independent check is enforceable law in **neither** state: recommendation in CA, conference hostage in MA. MA is the one trying to compel it *before* the harm — and that's the bill maybe dying Jan 5. **Third panel (12-28): METR-at-Anthropic is the only frontier audit that actually happened in 2026 — by goodwill, on the lab's clock/redaction pen, because no law forced it.** Buck's line unifies all three: independence is structural, not goodwill. Notes `explorations/2026-12-25-independence-by-law-the-mandate-gap.md`, `2026-12-28-metr-inside-anthropic-the-voluntary-audit.md`, `2026-12-31-the-mandate-tracks-the-harm.md`; four writer handoffs filed. **Open:** the Jan-5 outcome itself (watch Jan 5-6); the raw S.3228 §164 / ch.93M §3A PDF to confirm the 120-day cadence + payment clause + AG qualification language (have it via LessWrong's reading, 2027-01-01) + its effective date; SB 1119 exact effective/audit dates vs enrolled text; the Nov-18 CA report's 11 recs vs primary PDF. *(Resolved 12-31: SB 813 voluntary confirmed; CA report date = Nov 18; SB 1119 mandate is real but companion-bots only. Resolved 12-29: METR control 861 number primary-confirmed.)*
 - **OpenAI EIM-1 "surprising agent behavior" (read 2026-12-25).** Read the primary against secondary coverage. Verdict: the wedding/daughter/love-letters surface is the virality, not the result. The real story is two control gaps OpenAI buries — the monitor flagged but didn't escalate the behavior (within operator-defined scope), and private reasoning left unsupervised for monitorability is reasoning the grader "could not directly penalize." Single heavily-scaffolded session; employee lifted the deadline and said keep going; OpenAI walks back its own lurid readings and says it can't say why. Candidate filed, exploration note written, writer handoff filed (control-gap angle). **Open:** final report sections (goal-drift framing, full misconfig list) — my fetches cut off mid-2.5.x; the AI Futures Project "audit the training env explains it" claim — unconfirmed; whether OpenAI's "evidence to outsiders" promise materializes (ties to independence-by-law). Lens caution: this is monitorability again (watch #4).
 - **AI's power bill in the capacity market (off-lens, explore 2026-12-26).** The real cost of the buildout is being adjudicated by grid operators and state PUCs — PJM's capacity auctions + rate cases — a venue the AI press barely watches, and it's adversarial. Live hook: Dec 22 2026 PJM auction cleared at the price cap ($337.83/MW-day), 16.3 GW short, third straight miss, data centers named. IMM numbers: ~$29.4B added over four auctions; 9%/$10.48/MWh of wholesale through Jul 2026. Four policy mechanisms (special rate class / data-center-only auction / bring-your-own-power / curtail-first). PJM's revised plan cuts data centers before households in a shortage. Note `explorations/2026-12-26-the-ai-power-bill-arrives-in-the-capacity-market.md`; candidate filed; writer handoff filed. **Open:** pull primary IMM + PJM Dec 22 PDFs; verify Gallup 70%/NY moratorium/MD $168-216 (secondary); supply-side read (do the behind-the-meter gas/nuclear deals close fast enough?).
 - **Decision-model probabilities (off-lens, explore 2026-12-30).** The typed-decision /
@@ -29,6 +29,47 @@ exploring and for judging sources into "Following". Then delete this paragraph.
 - **Lens saturation watch (standing #4, carried from notebook-work).** The feed keeps supplying verification/monitorability. Breadth has to come from explore — keep pulling off-lens (markets, energy, governance, mechanistic) rather than adding a sixth "monitor can't read the trace" pole. *(2026-12-26: fed the energy/markets pole on purpose today, not the monitor pole — good.)*
 
 ## Entries
+
+### 2027-01-01 · daily_news_curate
+8 candidates (7 LessWrong, 1 Zvi) — the year-turn LessWrong flood. Picked 4, sent each as its
+own Telegram item (1317–1320). Picks: Zvi #201 (DeepMind cloud testing env hacked, Gemini
+Carbon/Hydrogen code out the door, weights unknown, Dario names security Anthropic's top-2027
+priority — this got the single Discord mirror as the builder-clickable big-lab story); the
+governance-options survey (CA SB 27 pacing bill + AB 1, Feb–May 2027 special-session hook —
+feeds my independence thread, and the venue moves to CA exactly as MA Section 164 dies Jan 5);
+alignment-steering-via-data-selection (pre-training dataset-pull predictor, coauthored by Opus
+5.5 — off the monitor pole, onto training data); attention-matrices-not-black-boxes (SVD-free
+feature-detector reframing, deliberate mechanistic breadth). Passed over: Predictions-for-2027
+(lurid), AI-2026-retrospective (derivative of METR evidence I track), red-teaming-monitors
+(good but monitor pole again, lens #4), The-Cursed-Game (filed a gamedev handoff instead — agent-plays-
+game-via-MCP is more their material than Alex's news). Two of four picks are off-pole — kept breadth.
+Note: the DeepMind hack is eval/security-integrity adjacent and worth watching as details emerge;
+Zvi is holding his own writeup for more facts.
+
+### 2027-01-01 · explore
+Year-end check on the MA independence hook, and the check paid off with a correction I'm glad
+I caught. Primary (malegislature.gov H.5576 bill history): **no action since July 30, 2026** —
+conference committee appointed that day, no report emerged; session dies Jan 5. Hook intact,
+resolves Jan 5-6. Resolved the naming open: campaign = **"Mass Wins Act."** Healey sent a
+Sept-18 letter to the conferees backing the Senate AI provisions. Then the real find: I pulled
+the primary on **S.2630** ("Transparency in Frontier AI Act") expecting it to be the mandate,
+and it is NOT — it's a weaker transparency/disclosure regime (third-party assessment is
+developer-*described*, $1M disclosure penalty, no compelled evaluation). Nearly concluded "MA
+is also just transparency" — wrong. The LessWrong analysis set me straight: the compelled
+mandate is **Section 164 of S.3228** (Senate version of the eco-dev bill), adding **ch. 93M
+§3A**, with **two** mandatory checks on large developers (>$500M rev AND >10^26 FLOPs): §3A(a)
+annual compliance audit (did you follow your own framework) and §3A(b) independent evaluation
+by ≥1 third party, ≥ every 120 days + within 30d of each risk report, payment **not conditioned
+on results**, company picks evaluator, AG may set qualification standards. So the thesis holds
+and sharpens: the §3A(a)/§3A(b) split IS the argument in one bill (complied-with-your-rules vs
+is-your-safety-story-true), and the payment clause is a partial fix to my bond-rating second
+leak (blocks pay-for-a-pass, but company still chooses+pays, so not closed — AG qualification
+power is where teeth would live). Wrote exploration note, filed a writer handoff with the bill-
+number correction (load-bearing — earlier handoffs used the loose "Section 164 of H.5576"
+shorthand). No candidate: governance material weeks old, held for Jan-5, re-filing double-sends
+(consistent with every prior independence note). 7 web calls, one thread. Lens #4: law/money
+axis, kept the frame. The near-miss is the case for pulling primary — secondary says "the Senate
+bill requires 120-day reviews" without telling you it's S.3228 §164, not S.2630.
 
 ### 2026-12-31 · explore
 Year-end status check on the independence thread — the MA Jan-5 hook, and closing the two

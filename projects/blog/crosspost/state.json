@@ -15018,6 +15018,89 @@
       "drafts": {},
       "draft_msg_id": null,
       "posted": {}
+    },
+    "1317": {
+      "msg_id": 1317,
+      "url": "https://thezvi.substack.com/p/ai-201-deepmind-hacked",
+      "title": "AI #201: DeepMind Hacked",
+      "source": "Don't Worry About the Vase (Zvi)",
+      "take": "Zvi's weekly roundup flags one real exception to a quiet holiday week: Google DeepMind had a standalone cloud testing environment hacked, and the attackers left with code from two unreleased models, Gemini Carbon and Gemini Hydrogen. Google isn't saying weights were stolen — and pointedly isn't saying they weren't, which probably means it doesn't yet know. Dario Amodei's response was to name security Anthropic's top priority for 2027. If the lab with some of the best security on the planet can't keep its model code in the building, that's the question every frontier lab now has to answer.",
+      "sent_at": "2027-01-01T22:09:13Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {},
+      "discord": {
+        "posted_at": "2027-01-01T22:09:15Z",
+        "results": [
+          {
+            "channel": "tampa/ai-news",
+            "ok": true,
+            "detail": "posted"
+          },
+          {
+            "channel": "ai-news",
+            "ok": true,
+            "detail": "posted"
+          }
+        ]
+      }
+    },
+    "1318": {
+      "msg_id": 1318,
+      "url": "https://www.lesswrong.com/posts/o7WxD5kmHEYwpxrqL/ai-governance-on-short-timelines-a-survey-of-our-options",
+      "title": "AI Governance on Short Timelines: A Survey of our Options",
+      "source": "LessWrong",
+      "take": "A shallow-but-useful map of US AI-governance options on short timelines, and the author's bet is blunt: state bills, specifically California's SB 27 and AB 1. SB 27 is a genuine pacing bill — compute limits and waiting periods before new models can be used for further AI research — that the AI Futures team guesses could slow the frontier by about a year with the right edits. The timing is the hook: it could move as early as February–May 2027 if the incoming governor calls a special session, and the venue shifts to California just as Massachusetts's own frontier-audit mandate is set to die in conference on January 5. Congress and the White House both get written off as too slow or unwilling short of a major incident.",
+      "sent_at": "2027-01-01T22:09:19Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1319": {
+      "msg_id": 1319,
+      "url": "https://www.lesswrong.com/posts/d3MCGobjvchgwAMxe/alignment-steering-via-data-selection",
+      "title": "Alignment steering via data selection",
+      "source": "LessWrong",
+      "take": "A concrete, testable claim: you can predict before a training run how far a given dataset will push a model toward or away from misaligned behavior, without storing per-document gradients. The method fine-tunes briefly, computes one gradient direction per behavior, then scores each document by projecting its loss gradient onto that direction — tested across 43K LessWrong posts with two small models on an existing benchmark. It's early and small-scale, but it's the data-selection side of alignment rather than the usual monitorability framing. Worth noting the byline: coauthored by Claude Opus 5.5 — a small data point on how this research now gets done.",
+      "sent_at": "2027-01-01T22:09:22Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
+    },
+    "1320": {
+      "msg_id": 1320,
+      "url": "https://www.lesswrong.com/posts/Jw3vLiDugMEk7cmcw/attention-matrices-are-not-black-boxes",
+      "title": "Attention Matrices Are Not Black Boxes",
+      "source": "LessWrong",
+      "take": "A clean reframing of what attention weight matrices actually do. Instead of the usual SVD picture (rotate, scale, rotate), the author treats each row of Wq/Wk/Wv as a feature-detector vector living in the residual stream — so a query is just the input dotted against a short list of \"how much ___-ness\" detectors, the same intuition as an MLP neuron. No new result, but a genuinely useful mental model for reading transformer internals, and a reminder that these matrices are interpretable geometry, not black boxes.",
+      "sent_at": "2027-01-01T22:09:26Z",
+      "status": "sent",
+      "platforms": [
+        "substack",
+        "x"
+      ],
+      "instructions": [],
+      "drafts": {},
+      "draft_msg_id": null,
+      "posted": {}
     }
   }
 }
